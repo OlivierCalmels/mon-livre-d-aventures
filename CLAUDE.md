@@ -27,3 +27,9 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 - L'enfant peut être passager : les missions doivent se faire à pied, sans qu'il ait son propre vélo.
 - Ne jamais afficher une réponse sans que l'enfant la demande.
 - `vincennes/enigmes-animaux.md` garde la première série (animaux), appréciée : la réutiliser plutôt que la supprimer.
+
+## Histoire
+
+- Chaque trajet a une raison, donnée par l'histoire : pourquoi aller de ce lieu au suivant. À Vincennes, on suit Filou la pie, voleuse du mot magique.
+- Le texte dépend du couple « départ>arrivée » (`FIL`) : si une promenade change l'ordre des étapes, ajouter le texte manquant.
+- Deux ou trois phrases courtes, lisibles à 7 ans, sans donner la réponse d'une énigme.

@@ -67,6 +67,7 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
 .rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0;font-weight:800}
+.fil{font-weight:700}.fil svg{float:left;width:64px;margin:2px 12px 4px 0;background:var(--water);border-radius:12px;padding:5px}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
 .sac div{display:flex;gap:5px}.sac i{font:800 19px/32px Grandstander,sans-serif;width:29px;height:33px;text-align:center;border-radius:8px;border:2px dashed var(--ink)}.sac i.l{background:var(--sun);color:#12301f;border-style:solid;border-color:#12301f}
 </style>
@@ -125,9 +126,24 @@ const M=[['Le grand tour, 10 km',[0,1,2,3,4,5,6,7],'grand-tour'],['La route du c
 // La dernière étape d'une promenade remplace son énigme par celle-ci. Les autres donnent les lettres.
 const FINALE={a:'SESAME',t:'MESAES',
  q:'Remets toutes tes lettres dans l’ordre.\nDans un vieux conte, Ali Baba dit ce mot devant un rocher.\nEt le rocher s’ouvre sur une grotte pleine d’or !\nQuel est le mot magique ?',h:'« … , ouvre-toi ! » Il commence par SE.'};
-const FINS={7:{s:'Te voilà au petit temple rond. En dessous, il y a une grotte et une cascade. C’est là que le vieux garde du bois a caché son trésor. Mais il faut le mot magique…',
+// Le fil de l'histoire : Filou la pie s'enfuit d'un lieu à l'autre. Un texte par trajet « départ>arrivée ».
+const DEBUT={0:'Un rameur l’a vue ce matin, posée sur une barque.',5:'Un cycliste l’a vue ce matin, perchée tout en haut de l’obélisque.'};
+const FIL={
+'0>1':'Une plume noire et blanche flotte près d’une barque : Filou est passée par là ! Elle a filé vers le grand rocher. De là-haut, elle surveille tout le bois.',
+'1>2':'Voler avec un sac plein de lettres, ça donne soif ! Filou a quitté le rocher pour aller boire au lac de Saint-Mandé.',
+'1>6':'Du haut du rocher, Filou a vu quelque chose briller de l’autre côté du lac : une grande roue dorée, sous un toit pointu. Vite, à la pagode !',
+'2>3':'Les oiseaux du lac ont tout raconté. Filou leur a demandé : « Où cache-t-on les trésors des rois ? » Au château, bien sûr !',
+'3>4':'La tour est trop bien gardée : Filou n’a rien trouvé. Mais elle a entendu un secret. Les moines du lac des Minimes cachaient des choses précieuses…',
+'3>5':'La tour est trop bien gardée : Filou n’a rien trouvé. Mais elle a vu une pointe en or briller au milieu du bois. Une pie ne résiste jamais à ce qui brille !',
+'4>5':'Au-dessus des arbres, une pointe en or brille au soleil. Une pie ne résiste jamais à ce qui brille ! Filou a foncé dessus.',
+'5>3':'La pointe en or est trop bien accrochée ! Mais de là-haut, Filou a vu la tour d’un roi. Et où il y a un roi, il y a peut-être un trésor…',
+'5>6':'La pointe en or est trop bien accrochée ! Mais de là-haut, Filou a vu briller encore plus gros : une grande roue dorée, à l’autre bout du bois, sur la pagode.',
+'6>7':'La roue est bien trop lourde pour une pie ! Fatiguée, Filou cherche une cachette pour la nuit. Juste en face, sur l’île, il y a une grotte…',
+'7>0':'Raté ! Filou vient de s’envoler de la grotte. Elle a traversé l’eau pour se reposer sur une barque, bercée par le lac.'};
+const PIE='<path d="M-2 4-30 20-26 9-10-4z" fill="#12301f"/><path d="M-12 0Q-10-16 6-17 20-17 20-4 18 10 2 10-10 9-12 0z" fill="#12301f"/><path d="M-4 3Q8-4 17 0 14 10 3 10-4 9-4 3z" fill="#fff"/><path d="M-9-3Q-2-12 7-6 0 4-15 6z" fill="#3b7fd4"/><circle cx="17" cy="-14" r="9" fill="#12301f"/><path d="M25-17 37-12 25-10z" fill="#ffb52e"/><circle cx="19.500" cy="-16" r="2.600" fill="#fff"/><path d="M2 10v8M8 10v8" stroke="#ffb52e" stroke-width="2.500"/>';
+const FINS={7:{s:'Chut… Filou dort dans la grotte, la tête sous l’aile. À côté d’elle, voilà le coffre du vieux garde ! Elle l’a trouvé, mais elle ne peut pas l’ouvrir : toutes les lettres du mot magique sont dans ta sacoche.',
   m:'Approche-toi de la grotte avec l’adulte. Dis tout haut « Sésame, ouvre-toi ! », puis touche le bouton. Le coffre est tout près…'},
- 4:{s:'Autrefois, des moines vivaient ici. Le vieux garde du bois a caché son trésor tout près de leur lac. Mais il faut le mot magique…',
+ 4:{s:'Filou est là, perchée sur une branche ! Près de l’eau, elle a trouvé le coffre du vieux garde. Mais elle ne peut pas l’ouvrir : toutes les lettres du mot magique sont dans ta sacoche.',
   m:'Choisis le plus gros arbre près du lac et pose ta main dessus. Dis tout haut « Sésame, ouvre-toi ! », puis touche le bouton. Le coffre est tout près…'}};
 const $=i=>document.getElementById(i),K='mot-perdu-v1';
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -172,23 +188,24 @@ function scene(){
  ${g(62,-44,'<path d="M18 372h40q-6 14-20 14T18 372z" fill="#a4572a"/>')}
  <g stroke="#fff" fill="none" stroke-linejoin="round"><path d="M34 92V52" stroke-width="5" stroke-linecap="round"/><path d="M34 34 46 58H22z" fill="#ffd23f" stroke="none"/><path d="M27 22V4L41 22V4" stroke-width="4.5" stroke-linecap="round"/></g>
  <path d="${route(act().map(i=>S[i]))}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" stroke-linejoin="round"/>`}
+const pie=()=>{const A=act(),p=A.indexOf(st.c),s=S[A[Math.min(A.length-1,!st.parti?0:st.ok.includes(st.c)?p+1:p)]];return`<g transform="translate(${s.x+([0,2,7].includes(S.indexOf(s))?34:-40)} ${Math.max(s.y-26,34)})" pointer-events="none"><g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round">${PIE.replace(/fill="[^"]+"/g,'')}</g>${PIE}</g>`};
 function map(){
- $('map').innerHTML=scene()+`${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${act().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`;
+ $('map').innerHTML=scene()+`${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${act().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`+pie();
 }
 const photo=i=>`<div class="box"><h3>La photo souvenir</h3>${ph[i]?`<img class="ph" src="${ph[i].url}" alt="Ta photo de l’étape">`:'<p>Étape réussie, ça mérite une photo !</p>'}${pmsg?`<p class="msg">${pmsg}</p>`:''}<div class="acts"><label class="go">${ph[i]?'Changer la photo':'Prendre une photo'}<input type="file" id="cam" accept="image/*"></label>${ph[i]&&!CADRE?'<button data-sv>Enregistrer dans Photos</button>':''}</div></div>`;
 // Avant la première énigme : rejoindre le départ.
-const depart=()=>{const i=act()[0],s=S[i];return`<p class="k">Avant de commencer</p><h2>En route vers le départ</h2><p>Le vieux garde du bois a perdu son mot magique. Ses lettres se sont envolées autour des lacs et du château. Retrouve-les toutes !</p>
+const depart=()=>{const i=act()[0],s=S[i];return`<p class="k">Avant de commencer</p><h2>En route vers le départ</h2><p>Cette nuit, Filou la pie a volé le mot magique du vieux garde du bois. Sans ce mot, son coffre au trésor reste fermé !</p><p>Mais le sac de Filou est percé : elle perd des lettres partout. Et à chaque arrêt, elle laisse une énigme pour te retarder. Suis-la !</p><p>${DEBUT[i]||''}</p>
  <p class="q">Rendez-vous à ${s.p.startsWith('l’')||s.p.startsWith('la ')?s.p:s.p.replace(/^le /,'au ').replace('à au','au')}.</p><div class="acts"><a class="go" ${nav(s)}>Ouvrir l’itinéraire</a><button data-bou="${i}">Boussole</button><button data-parti>Je suis arrivée !</button></div><div id="bou"></div><p class="sac">La première énigme t’attend là-bas.</p>`};
 function panel(){
  if(!st.parti){$('panel').innerHTML=depart().replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');return}
  const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN;
  let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2><p>${s.s}</p>`;
  if(done){
-  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
+  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Filou s’excuse : elle voulait seulement voir ce qui brille. Le vieux garde lui pardonne, et il te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;
   h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A[pos+1],skip=!s.r||j!==(s.vers??(i+1)%8);
-   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div></div>`}
+   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3>${FIL[i+'>'+j]?`<p class="fil"><svg viewBox="-32 -28 72 50" aria-hidden="true">${PIE}</svg>${FIL[i+'>'+j]}</p>`:''}<p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
  else{
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
