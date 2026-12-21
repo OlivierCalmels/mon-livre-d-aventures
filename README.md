@@ -30,6 +30,10 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 
 À la dernière étape, `tresor()` affiche un coffre par-dessus la caméra, placé avec le gyroscope. Safari sur iPhone n'a pas WebXR : c'est donc fait sans bibliothèque, et cela marche hors ligne.
 
+## Page admin
+
+Paramètres > « Tester l'application » ouvre `admin/` : hors ligne, stockage, GPS, boussole, caméra, coffre, photo, page A4 et itinéraire. Les essais n'effacent pas la vraie progression. `capteurs.js` contient la boussole et le coffre, communs au jeu et à cette page.
+
 ## Ajouter un lieu
 
 1. Copier `vincennes/` sous un autre nom et changer les étapes `S`, les promenades `M`, la clé `K` et le nom du dossier dans `livre-en-cours`.

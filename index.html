@@ -44,7 +44,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 .ret{flex:none;width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:14px}.ret svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .lieu h2{font-size:34px;margin-bottom:8px}.lieu>p{max-width:62ch;margin-bottom:20px}
 .pro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
-.pro article{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pro .et{position:absolute;top:10px;right:10px;width:48px;height:48px;padding:0;display:grid;place-items:center;border:2px solid #12301f;border-radius:14px;background:#fff;cursor:pointer}.pro .et svg{width:28px;height:28px;background:none;fill:none;stroke:#12301f;stroke-width:2;stroke-linejoin:round}.pro .et[aria-pressed=true] svg{fill:#ffd23f}.lieu+.lieu{margin-top:38px}
+.pro article{position:relative;background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .pro svg{display:block;width:100%;height:150px;background:#2c7a4b}
 .pro .c{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}.pro h3{font-size:25px}.pro p{margin:0}
 .pro .n{font:800 20px/1.2 Grandstander,sans-serif;color:var(--hot)}
@@ -58,7 +59,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 </style></head><body>
 <main id="v-accueil"><div class="in">
 <div class="tx"><h1>Mon livre d'aventures</h1><p>Des balades à énigmes. Choisis un chapitre, prends ton vélo et ouvre l'œil&nbsp;!</p>
-<div class="act"><a class="b f" href="#aventures">Lancer une aventure</a><a class="b" href="#conseils">Conseils pour l'adulte</a></div></div>
+<div class="act"><a class="b f" id="fav1" hidden></a><a class="b f" id="lancer" href="#aventures">Lancer une aventure</a><a class="b" href="#conseils">Conseils pour l'adulte</a></div></div>
 <svg viewBox="0 0 400 290" role="img" aria-label="Un livre ouvert d'où sortent un château, des arbres et un vélo">
 <path d="M18 200Q110 168 200 204 290 168 382 200L396 262Q290 232 200 268 110 232 4 262Z" fill="#c9341c"/>
 <path d="M28 192Q112 160 200 196V256Q112 222 14 250Z" fill="#fff"/><path d="M372 192Q288 160 200 196V256Q288 222 386 250Z" fill="#f1f6e6"/>
@@ -80,6 +81,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 <li>Le casque est obligatoire avant 12 ans. Avant 8 ans, un enfant peut rouler au pas sur le trottoir.</li>
 <li>Traversez les routes ouvertes aux voitures à pied, vélo à la main.</li></ul></div>
 <div><h3>Le téléphone</h3><ul>
+<li>L'étoile sur une promenade la met en favori&nbsp;: elle passe en premier, et un bouton l'ouvre dès l'accueil.</li>
+<li>Avant de partir, ouvrez Paramètres puis «&nbsp;Tester l'application&nbsp;» pour vérifier la boussole, la caméra et le mode hors ligne.</li>
 <li>Le jeu commence par le trajet jusqu'au départ. Touchez «&nbsp;Je suis arrivée&nbsp;» sur place pour voir la première énigme.</li>
 <li>Le jeu se rouvre là où vous l'avez laissé. La flèche en haut à gauche ramène au choix des aventures.</li>
 <li>Les itinéraires s'ouvrent dans Google Maps, à vélo, depuis votre position. Ils demandent du réseau, même si le jeu est hors ligne.</li>
@@ -117,15 +120,26 @@ const LIEUX=[{nom:'Bois de Vincennes',dossier:'vincennes/',cle:'mot-perdu-v1',
 const PAUSE=10,ALLURES=[['À vélo, enfant',8],['À vélo électrique',16],['À pied',3.5]];
 const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
 const $=i=>document.getElementById(i),etat=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const lieux=()=>{$('lieux').innerHTML=LIEUX.map(l=>`<section class="lieu"><h2>${l.nom}</h2><p>${l.texte}</p><div class="pro">${l.promenades.map(p=>{
+// Favoris : adresses des promenades, la dernière étoilée en premier.
+const favoris=()=>{const f=etat('livre-favoris');return Array.isArray(f)?f:[]};
+const TOUTES=LIEUX.flatMap(l=>l.promenades.map(p=>({l,p,u:l.dossier+'#'+p.slug})));
+const favs=()=>favoris().map(u=>TOUTES.find(x=>x.u===u)).filter(Boolean);
+const carte=(l,p)=>{
  const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(s.parti||n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
- return `<article><svg viewBox="0 30 600 460" aria-hidden="true">${l.decor}<path d="M${pts.map((q,k)=>(p.etapes[k]===6&&p.etapes[k-1]===1?'262 340L':'')+q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
+ return `<article><button class="et" data-fav="${u}" aria-pressed="${favoris().includes(u)}" aria-label="${p.nom}, favori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button><svg viewBox="0 30 600 460" aria-hidden="true">${l.decor}<path d="M${pts.map((q,k)=>(p.etapes[k]===6&&p.etapes[k-1]===1?'262 340L':'')+q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
  <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape et le retour au départ.</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
- <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`}).join('')}</div></section>`).join('')};
+ <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`};
+const lieux=()=>{const f=favs(),dans=p=>f.some(x=>x.p===p);
+ $('lieux').innerHTML=(f.length?`<section class="lieu"><h2>Mes favoris</h2><p>${f.length>1?'La dernière promenade étoilée est en premier.':'La promenade à faire en premier.'}</p><div class="pro">${f.map(x=>carte(x.l,x.p)).join('')}</div></section>`:'')
+ +LIEUX.map(l=>{const reste=l.promenades.filter(p=>!dans(p));return reste.length?`<section class="lieu"><h2>${l.nom}</h2><p>${l.texte}${f.length?'':' Touche une étoile pour mettre une promenade en favori.'}</p><div class="pro">${reste.map(p=>carte(l,p)).join('')}</div></section>`:''}).join('')};
+const raccourci=()=>{const x=favs()[0],a=$('fav1');a.hidden=!x;$('lancer').classList.toggle('f',!x);$('lancer').textContent=x?'Toutes les aventures':'Lancer une aventure';if(x){a.href=x.u;a.textContent='★ '+x.p.nom}};
+$('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const u=b.dataset.fav,f=favoris(),mis=!f.includes(u);
+ try{localStorage.setItem('livre-favoris',JSON.stringify(mis?[u,...f]:f.filter(x=>x!==u)))}catch(e){}
+ lieux();if(mis)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.querySelector(`[data-fav="${u}"]`)?.focus({preventScroll:true})});
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;
  if(b.dataset.sur)location.href=b.dataset.u;else{b.dataset.sur=1;b.textContent='Effacer les réponses et les photos ?'}});
 const vue=()=>{const v=['aventures','conseils'].find(x=>'#'+x===location.hash)||'accueil';
- for(const x of['accueil','aventures','conseils'])$('v-'+x).hidden=x!==v;if(v==='aventures')lieux();scrollTo(0,0)};
+ for(const x of['accueil','aventures','conseils'])$('v-'+x).hidden=x!==v;if(v==='aventures')lieux();if(v==='accueil')raccourci();scrollTo(0,0)};
 addEventListener('hashchange',vue);addEventListener('pageshow',e=>{if(e.persisted)vue()});vue();
 }
-</script><script src="parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script></body></html>
+</script><script src="parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script><script src="admin-lien.js"></script></body></html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tester l'application</title><meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icone-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/icone-180.png">
+<meta name="theme-color" content="#2c7a4b"><link rel="stylesheet" href="../fonts/polices.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650);--ok:light-dark(#1f6b3c,#8fdc9f);--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Grandstander,Nunito,sans-serif;line-height:1.1;margin:0}p{margin:0}[hidden]{display:none!important}a{color:inherit}
+main{max-width:760px;margin:auto;padding:12px 16px 48px}
+.bar{display:flex;align-items:center;gap:12px;min-height:46px;padding-right:58px}.bar h1{font-size:28px}
+.ret{flex:none;width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:14px}.ret svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.int{margin:18px 0}#bilan{font:800 24px/1.2 Grandstander,sans-serif;margin-bottom:6px}
+section{border-top:2px solid var(--line);padding:18px 0;display:grid;gap:10px}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}h2{font-size:22px}.e{font-weight:800;white-space:nowrap}.e.ok{color:var(--ok)}.e.ko{color:var(--hot)}
+.res{font-weight:700;white-space:pre-line;overflow-wrap:anywhere}.res:empty{display:none}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+button,.b{position:relative;display:inline-flex;align-items:center;font:800 16px/1.2 Nunito,sans-serif;min-height:46px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}.b input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+button:focus-visible,a:focus-visible,.b:focus-within{outline:4px solid var(--sun);outline-offset:2px}
+#vue{display:block;max-width:100%;max-height:260px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><div class="bar"><a class="ret" href="../#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tester l'application</h1></div>
+<div class="int"><p id="bilan" role="status"></p><p>À faire sur le téléphone de la balade, dehors si possible. Rien ici ne touche à la vraie progression.</p></div>
+<div id="tests"></div>
+<section><h2>Rapport</h2><p>À coller dans la conversation si quelque chose ne marche pas.</p><div class="act"><button id="copier">Copier le rapport</button><button id="vider">Effacer les résultats</button></div><p class="res" id="copie" role="status"></p></section></main>
+<script src="../capteurs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),CLE='livre-tests';
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),LL='48.83393,2.44520'; // l'obélisque
+let R={};try{R=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+const nav=IOS?`href="comgooglemaps://?saddr=&daddr=${LL}&directionsmode=bicycling"`:`target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LL)}&travelmode=bicycling&dir_action=navigate"`;
+const juger=i=>`<button data-oui="${i}">Ça marche</button><button data-non="${i}">Problème</button>`;
+// identifiant, nom, consigne, boutons, zone d'affichage
+const T=[
+ ['hors','Hors ligne','Toute l’application est copiée sur le téléphone.','<button data-f="hors">Vérifier</button>'],
+ ['stock','Mémoire','La progression et les photos peuvent être gardées.','<button data-f="stock">Vérifier</button>'],
+ ['gps','GPS','Position et précision. Acceptez la demande.','<button class="main" data-f="gps">Tester</button>'],
+ ['bous','Boussole','La flèche doit viser l’obélisque et bouger quand vous tournez.','<button class="main" data-f="bous">Ouvrir ou fermer</button>','<div id="bou"></div>'],
+ ['coffre','Caméra et coffre','Tournez sur vous-même, touchez le coffre, puis prenez la photo.','<button class="main" data-f="coffre">Chercher le coffre</button>'],
+ ['photo','Photo et enregistrement','Prenez une photo, puis choisissez « Enregistrer l’image ».','<label class="b main">Prendre une photo<input type="file" id="cam" accept="image/*"></label><button data-f="partage" id="part" hidden>Enregistrer dans Photos</button>'+juger('photo'),'<img id="vue" alt="Photo de test" hidden>'],
+ ['itin','Itinéraire Google Maps','Doit s’ouvrir à vélo, depuis votre position.',`<a class="b main" ${nav}>Ouvrir l’itinéraire</a>`+juger('itin')],
+ ['page','Page souvenir A4','Une aventure finie avec des images de test : touchez « Créer ma page souvenir ».','<a class="b main" href="../vincennes/#demo">Ouvrir la démonstration</a>'+juger('page')],
+ ['jeu','Énigmes','Une partie d’essai, qui repart de zéro à chaque ouverture.','<a class="b main" href="../vincennes/#essai-recommencer">Jouer un essai</a>'+juger('jeu')]];
+$('tests').innerHTML=T.map(([i,n,d,b,z=''])=>`<section><div class="t"><h2>${n}</h2><span class="e" id="e-${i}"></span></div><p>${d}</p><div class="act">${b}</div>${z}<p class="res" id="r-${i}" role="status"></p></section>`).join('');
+const montrer=()=>{
+ for(const[i]of T){const r=R[i],e=$('e-'+i);e.textContent=r?r.ok?'OK':'Problème':'À tester';e.className='e '+(r?r.ok?'ok':'ko':'');$('r-'+i).textContent=r?.x||''}
+ const n=T.filter(([i])=>R[i]?.ok).length,k=T.filter(([i])=>R[i]&&!R[i].ok).length;
+ $('bilan').textContent=n===T.length?'Tout marche. Bonne balade !':`${n} test${n>1?'s':''} sur ${T.length} OK`+(k?`, ${k} problème${k>1?'s':''}`:'')};
+const noter=(i,ok,x='')=>{R[i]={ok,x};try{localStorage.setItem(CLE,JSON.stringify(R))}catch(e){}montrer()};
+const attendre=ms=>new Promise(f=>setTimeout(f,ms));
+let fichier=null,ecoute=0;
+const F={
+ async hors(){
+  const sw=navigator.serviceWorker;if(!sw)return noter('hors',false,'Ce navigateur ne permet pas le mode hors ligne.');
+  for(let k=0;k<30&&!sw.controller;k++)await attendre(500);
+  if(!sw.controller)return noter('hors',false,'La copie n’est pas encore prête. Rechargez la page.');
+  const r=await new Promise(f=>{const c=new MessageChannel();c.port1.onmessage=e=>f(e.data);setTimeout(f,15000,null);sw.controller.postMessage({},[c.port2])});
+  noter('hors',!!r?.complet,!r?'Pas de réponse. Rechargez la page.':r.complet?`Copie complète. Mode actuel : ${r.mode==='hors'?'hors ligne':'en ligne'}.`:'Copie incomplète. Dans Paramètres, touchez « Passer hors ligne » avec une bonne connexion.')},
+ async stock(){
+  try{
+   localStorage.setItem('livre-essai','1');if(localStorage.getItem('livre-essai')!=='1')throw 0;localStorage.removeItem('livre-essai');
+   const b=await new Promise((ok,non)=>{const r=indexedDB.open('livre-essai',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>non(r.error)});
+   const n=await new Promise((ok,non)=>{const t=b.transaction('t','readwrite'),s=t.objectStore('t');s.put({buf:new Uint8Array(5e5).buffer},1);const g=s.get(1);t.oncomplete=()=>ok(g.result.buf.byteLength);t.onerror=()=>non(t.error)});
+   b.close();indexedDB.deleteDatabase('livre-essai');if(n!==5e5)throw 0;
+   const p=await navigator.storage?.persisted?.().catch(()=>false),e=await navigator.storage?.estimate?.().catch(()=>null);
+   noter('stock',true,`Lecture et écriture OK.${e?.quota?` Place disponible : ${Math.round((e.quota-e.usage)/1e6).toLocaleString('fr-FR')} Mo.`:''}${p?' Stockage protégé.':IOS&&!navigator.standalone?' Ajoutez le jeu à l’écran d’accueil pour ne rien perdre.':''}`)
+  }catch(e){noter('stock',false,'Le téléphone refuse d’enregistrer. Vérifiez que la navigation privée est désactivée.')}},
+ gps(){
+  if(!navigator.geolocation)return noter('gps',false,'Pas de GPS sur cet appareil.');
+  $('r-gps').textContent='Recherche…';
+  navigator.geolocation.getCurrentPosition(p=>{const a=Math.round(p.coords.accuracy);noter('gps',a<=100,`Position trouvée, à ${a} m près.${a>100?' Trop imprécis : activez « Position exacte » ou essayez dehors.':''}`)},
+   e=>noter('gps',false,e.code===1?'Position refusée. Réglages > Confidentialité et sécurité > Service de localisation.':'Position introuvable. Essayez dehors.'),{enableHighAccuracy:true,timeout:25000})},
+ async bous(){
+  const n=++ecoute;await Capteurs.boussole('bous',LL);
+  for(let k=0;k<40;k++){
+   const e=Capteurs.etat();if(n!==ecoute||e.cible==null)return;
+   if(e.pos&&e.cap!=null)return noter('bous',true,'GPS et capteur d’orientation reçus. Tournez : la flèche doit suivre.');
+   if(e.souci)return noter('bous',false,e.souci);
+   await attendre(500)}
+  noter('bous',false,Capteurs.etat().pos?'GPS reçu, mais pas le capteur d’orientation : la flèche reste calée sur le nord. Fermez l’application, rouvrez-la et acceptez les mouvements.':'Le GPS ne répond pas. Essayez dehors.')},
+ coffre(){
+  let v=null;ecoute++;
+  Capteurs.tresor({trouve:x=>{v=x},photo:voir,fermer(){
+   if(!v)return noter('coffre',false,'Coffre non ouvert. Recommencez si c’était une erreur.');
+   noter('coffre',v.camera&&v.gyroscope,v.camera&&v.gyroscope?'Caméra et mouvements OK.':[v.camera?'':'La caméra ne répond pas ou a été refusée.',v.gyroscope?'':'Les mouvements ne répondent pas : le coffre se cherche au doigt.'].filter(Boolean).join(' '))}})},
+ async partage(){
+  if(navigator.canShare?.({files:[fichier]}))try{await navigator.share({files:[fichier]})}catch(e){}
+  else $('r-photo').textContent='Ce navigateur ne sait pas partager une image.'}};
+const voir=f=>{
+ fichier=f;const v=$('vue');if(v.src)URL.revokeObjectURL(v.src);
+ v.onload=()=>{$('r-photo').textContent='Photo lue. Essayez maintenant de l’enregistrer.'};v.onerror=()=>noter('photo',false,'Cette photo ne s’ouvre pas.');
+ v.src=URL.createObjectURL(f);v.hidden=false;$('part').hidden=false};
+$('cam').addEventListener('change',e=>{if(e.target.files[0])voir(e.target.files[0])});
+$('tests').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.f)F[d.f]();else if(d.oui)noter(d.oui,true,'Vérifié par vous.');else if(d.non)noter(d.non,false,'Signalé par vous.')});
+$('copier').addEventListener('click',async()=>{
+ const x=['Tests de Mon livre d’aventures',new Date().toLocaleString('fr-FR'),`Ouvert depuis : ${navigator.standalone||matchMedia('(display-mode:standalone)').matches?'écran d’accueil':'navigateur'}`,`Écran : ${innerWidth} x ${innerHeight}`,navigator.userAgent,...T.map(([i,n])=>`${n} : ${R[i]?(R[i].ok?'OK. ':'PROBLÈME. ')+R[i].x:'pas testé'}`)].join('\n');
+ try{await navigator.clipboard.writeText(x);$('copie').textContent='Rapport copié.'}catch(e){$('copie').textContent=x}});
+$('vider').addEventListener('click',()=>{R={};try{localStorage.removeItem(CLE)}catch(e){}montrer()});
+montrer();F.stock();F.hors();
+}
+</script><script src="../parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script></body></html>
