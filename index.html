@@ -7,6 +7,14 @@
 <link rel="icon" href="icons/icone-192.png">
 <link rel="apple-touch-icon" href="icons/icone-180.png">
 <meta name="theme-color" content="#2c7a4b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mon livre d'aventures">
+<meta property="og:description" content="Des balades à énigmes à faire en famille, à vélo ou à pied.">
+<meta property="og:url" content="https://oliviercalmels.github.io/mon-livre-d-aventures/">
+<meta property="og:image" content="https://oliviercalmels.github.io/mon-livre-d-aventures/apercu.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 // Une aventure est commencée : on y retourne directement. « Quitter » revient ici avec #aventures.
 try{
@@ -14,7 +22,7 @@ try{
   else{const u=JSON.parse(localStorage.getItem('livre-en-cours'))||(localStorage.getItem('mot-perdu-v1')&&'vincennes/');if(/^[a-z-]+\/$/.test(u||''))location.replace(u)}
 }catch(e){}
 </script>
-<link rel="stylesheet" href="fonts/polices.css">
+<link rel="stylesheet" href="fonts/polices.css"><link rel="stylesheet" href="impression.css" media="print">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650);--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot)}
 *{box-sizing:border-box;min-width:0}html,body{min-height:100%}
@@ -46,6 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-bottom:34px}.cols h3{font-size:22px;margin-bottom:8px}
 #conseils h2{font-size:30px;margin-bottom:16px}summary{font-weight:800;min-height:46px;cursor:pointer}
 @media(max-width:760px){#accueil .in{grid-template-columns:minmax(0,1fr)}#accueil{padding:64px 20px 20px}#accueil .in{gap:14px}#accueil p{margin:8px 0 16px}#accueil svg{max-width:min(420px,38svh);margin:auto}#accueil .tx{order:2}}
+@media print{.act,.ret,.bas .b{display:none!important}.vue,#accueil{padding:0!important}.pro svg{background:#2c7a4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pro article{border:1px solid #999;break-inside:avoid}.cols{display:block}.cols>div{margin-bottom:8mm}}
 </style></head><body>
 <main id="accueil"><div class="in">
 <div class="tx"><h1>Mon livre d'aventures</h1><p>Des balades à énigmes. Choisis un chapitre, prends ton vélo et ouvre l'œil&nbsp;!</p>

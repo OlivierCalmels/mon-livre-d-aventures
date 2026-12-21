@@ -4,10 +4,19 @@
 <title>Le mot perdu du bois de Vincennes</title>
 <meta name="description" content="Chasse au trésor à vélo dans le bois de Vincennes, pour un enfant d'environ 7 ans accompagné. Une carte illustrée, huit étapes, des énigmes à résoudre en touchant des lettres, des indices, des missions d'observation et un mot secret final. Jeu de piste, rallye vélo, parcours en famille.">
 <link rel="stylesheet" href="../fonts/polices.css">
+<link rel="stylesheet" href="../impression.css" media="print">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icone-192.png">
 <link rel="apple-touch-icon" href="../icons/icone-180.png">
 <meta name="theme-color" content="#2c7a4b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le mot perdu du bois de Vincennes">
+<meta property="og:description" content="Une chasse au trésor en famille, à vélo ou à pied : une carte, des énigmes et un mot secret à retrouver.">
+<meta property="og:url" content="https://oliviercalmels.github.io/mon-livre-d-aventures/vincennes/">
+<meta property="og:image" content="https://oliviercalmels.github.io/mon-livre-d-aventures/apercu.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--tree:light-dark(#1f6239,#0f3420);--water:light-dark(#8ad6f2,#2f7fa3);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot);--line:light-dark(#b5d39a,#3a6650)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,6 +26,8 @@ h1,h2,h3{font-family:Grandstander,Nunito,sans-serif;line-height:1.08;margin:0}p{
 button,.go{font:800 17px/1.2 Nunito,sans-serif;min-height:46px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 a{color:inherit}[hidden]{display:none!important}
+/* À l'impression : la carte garde son fond vert, et les lettres à remettre dans l'ordre restent visibles. */
+@media print{#quitter,.go,.acts{display:none!important}header{padding:0!important}.top{display:block!important}#map{background:#2c7a4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;border-radius:12px;max-width:105mm;margin:0 auto 5mm}.panel{padding:0!important}.tiles button{display:inline-block!important;opacity:1!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>

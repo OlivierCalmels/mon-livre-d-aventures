@@ -18,6 +18,7 @@
       --f:var(--pr-fond,light-dark(#fff,#1e2226));--e:var(--pr-encre,light-dark(#1b1f23,#f0f2f4));
       --a:var(--pr-accent,light-dark(#1f5fbf,#8fbcff));--ae:var(--pr-accent-encre,light-dark(#fff,#0b1a30))}
     *{box-sizing:border-box}
+    @media print{:host{display:none!important}}
     button{font:inherit;font-weight:700;min-height:46px;padding:10px 16px;border-radius:12px;cursor:pointer;
       border:2px solid var(--e);background:var(--f);color:var(--e)}
     button:focus-visible{outline:3px solid var(--a);outline-offset:2px}

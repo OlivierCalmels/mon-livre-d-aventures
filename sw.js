@@ -4,7 +4,7 @@
 const NOM = 'balades-enigmes'; // unique : tous les sites de oliviercalmels.github.io partagent le même stockage
 // Tous les fichiers du site. Un dossier s'écrit « dossier/ », pas « dossier/index.html ».
 const FICHIERS = [
-  './', 'vincennes/', 'parametres.js', 'qrcode.js', 'manifest.webmanifest', 'fonts/polices.css',
+  './', 'vincennes/', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest', 'fonts/polices.css',
   'fonts/grandstander-latin-700-normal.woff2', 'fonts/grandstander-latin-800-normal.woff2',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
   'fonts/nunito-latin-800-normal.woff2',
@@ -57,6 +57,12 @@ async function depuisCache(k) {
   if (r) return r;
   if (!k.endsWith('/') && await c.match(k + '/')) return Response.redirect(k + '/');
 }
+// Page inconnue ou absente de la copie.
+async function introuvable() {
+  const r = await (await caches.open(CACHE)).match(new URL('404.html', self.registration.scope).href);
+  return new Response(r ? await r.blob() : 'Page absente de la copie hors ligne.', {
+    status: 404, headers: { 'content-type': `text/${r ? 'html' : 'plain'}; charset=utf-8` } });
+}
 const date = r => r?.headers.get('last-modified');
 // Un fichier a changé en ligne : on renouvelle toute la copie d'un coup.
 async function suivre(k, r) {
@@ -73,8 +79,7 @@ self.addEventListener('fetch', e => {
 
   e.respondWith((async () => {
     const copie = await depuisCache(k);
-    if (await lireMode() === 'hors') return copie ?? new Response('Page absente de la copie hors ligne.', {
-      status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    if (await lireMode() === 'hors') return copie ?? introuvable();
 
     const net = fetch(request.url, { cache: 'no-cache' }).then(r => {
       if (r.redirected) return Response.redirect(r.url);
@@ -82,7 +87,7 @@ self.addEventListener('fetch', e => {
       return r;
     });
     e.waitUntil(net.catch(() => {}));
-    if (!copie) return net;
+    if (!copie) return page ? net.catch(introuvable) : net;
     // Réseau déjà reconnu comme lent : ne pas refaire attendre pour chaque fichier.
     if (!page && Date.now() < lentJusqua) return copie;
     const r = await Promise.race([net.catch(() => null), new Promise(f => setTimeout(f, ATTENTE, null))]);
