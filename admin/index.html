@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible,.b:focus-within{outline:4px solid var(--sun
 <main><div class="bar"><a class="ret" href="../#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tester l'application</h1></div>
 <div class="int"><p id="bilan" role="status"></p><p>À faire sur le téléphone de la balade, dehors si possible. Rien ici ne touche à la vraie progression.</p></div>
 <div id="tests"></div>
-<section><h2>Rapport</h2><p>À coller dans la conversation si quelque chose ne marche pas.</p><div class="act"><button id="copier">Copier le rapport</button><button id="vider">Effacer les résultats</button></div><p class="res" id="copie" role="status"></p></section></main>
+<section><h2>Rapport</h2><p>À coller dans la conversation si quelque chose ne marche pas.</p><div class="act"><button id="rapport">Copier le rapport</button><button id="vider">Effacer les résultats</button></div><p class="res" id="rapport-ok" role="status"></p></section></main>
 <script src="../capteurs.js"></script>
 <script>
 {
@@ -105,9 +105,9 @@ const voir=f=>{
  v.src=URL.createObjectURL(f);v.hidden=false;$('part').hidden=false};
 $('cam').addEventListener('change',e=>{if(e.target.files[0])voir(e.target.files[0])});
 $('tests').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.f)F[d.f]();else if(d.oui)noter(d.oui,true,'Vérifié par vous.');else if(d.non)noter(d.non,false,'Signalé par vous.')});
-$('copier').addEventListener('click',async()=>{
+$('rapport').addEventListener('click',async()=>{
  const x=['Tests de Mon livre d’aventures',new Date().toLocaleString('fr-FR'),`Ouvert depuis : ${navigator.standalone||matchMedia('(display-mode:standalone)').matches?'écran d’accueil':'navigateur'}`,`Écran : ${innerWidth} x ${innerHeight}`,navigator.userAgent,...T.map(([i,n])=>`${n} : ${R[i]?(R[i].ok?'OK. ':'PROBLÈME. ')+R[i].x:'pas testé'}`)].join('\n');
- try{await navigator.clipboard.writeText(x);$('copie').textContent='Rapport copié.'}catch(e){$('copie').textContent=x}});
+ try{await navigator.clipboard.writeText(x);$('rapport-ok').textContent='Rapport copié.'}catch(e){$('rapport-ok').textContent=x}});
 $('vider').addEventListener('click',()=>{R={};try{localStorage.removeItem(CLE)}catch(e){}montrer()});
 montrer();F.stock();F.hors();
 }
