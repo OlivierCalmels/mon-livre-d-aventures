@@ -10,7 +10,7 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 
 ## Paramètres et hors ligne
 
-- Le bouton en haut à droite ouvre les paramètres : date de la version affichée, comparaison avec la version en ligne, mode hors ligne, copie de l'adresse, QR code, réparation, signalement.
+- Le bouton en haut à droite ouvre les paramètres : date de la version affichée, comparaison avec la version en ligne, mode hors ligne, place utilisée, copie de l'adresse, QR code, réparation, signalement.
 - En ligne, la page lit la dernière version du site. Sans réponse au bout de 3 secondes, elle ouvre la copie enregistrée.
 - « Passer hors ligne » télécharge tout, puis n'ouvre plus que la copie, jusqu'à « Repasser en ligne ».
 - La progression est gardée dans le navigateur (`localStorage`), sur un seul appareil.

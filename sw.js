@@ -27,6 +27,11 @@ async function complet() {
   const c = await caches.open(CACHE);
   return (await Promise.all(FICHIERS.map(f => c.match(f)))).every(Boolean);
 }
+async function peser() {
+  const c = await caches.open(CACHE);
+  const t = await Promise.all((await c.keys()).map(async k => (await (await c.match(k)).blob()).size));
+  return t.reduce((a, b) => a + b, 0);
+}
 // On télécharge tout avant d'écrire, pour que la copie ne mélange jamais deux versions.
 const telecharger = () => encours ??= (async () => {
   const reps = await Promise.all(FICHIERS.map(async f => {
@@ -88,11 +93,11 @@ self.addEventListener('fetch', e => {
 });
 
 self.addEventListener('message', e => e.waitUntil((async () => {
-  const { mode, maj } = e.data;
+  const { mode, maj, taille } = e.data;
   let erreur = false;
   if (mode === 'hors' || maj) {
     try { await telecharger(); } catch { erreur = maj || !(await complet()); }
   }
   if (mode === 'auto' || (mode === 'hors' && !erreur)) await ecrireMode(mode);
-  e.ports[0].postMessage({ mode: await lireMode(), erreur, complet: await complet() });
+  e.ports[0].postMessage({ mode: await lireMode(), erreur, complet: await complet(), taille: taille && await peser() });
 })()));

@@ -2,11 +2,13 @@
    Copié depuis agents-skills/modeles. À placer à la racine du site, à côté de sw.js et qrcode.js, puis en fin de <body> :
    <script src="parametres.js" data-depot="compte/depot"></script>
    data-depot sert au signalement ; sans lui, le dépôt est déduit de l'adresse github.io.
+   data-base="nom" : base IndexedDB de la page (photos, documents), comptée dans la place utilisée.
    Couleurs réglables dans la page : --pr-fond, --pr-encre, --pr-accent, --pr-accent-encre. */
 {
   const racine = new URL('.', document.currentScript.src);
   const sw = navigator.serviceWorker;
   // https://compte.github.io/depot/ correspond au dépôt compte/depot ; à la racine, au dépôt compte.github.io.
+  const base = document.currentScript.dataset.base;
   const depot = document.currentScript.dataset.depot
     ?? (location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${racine.pathname.split('/')[1] || location.hostname}` : '');
   const hote = document.createElement('div');
@@ -46,6 +48,8 @@
     <h3>Hors ligne</h3>
     <p id="etat" role="status"></p>
     <button id="hl" class="plein" disabled>Passer hors ligne</button>
+    <h3>Place utilisée</h3>
+    <p id="place" role="status"></p>
     <h3>Partager</h3>
     <button id="copier" class="plein">Copier l’adresse de la page</button>
     <button id="voir-qr" class="plein" aria-expanded="false" aria-controls="qr">Afficher le QR code</button>
@@ -123,7 +127,7 @@
     $('etat').textContent = vers === 'hors' ? 'Téléchargement…' : 'Un instant…';
     await envoyer({ mode: vers });
     if (mode === 'auto') inscrire();
-    verifier();
+    verifier(); mesurer();
   };
   $('maj').onclick = async () => {
     $('maj').disabled = true;
@@ -137,6 +141,36 @@
     try { await navigator.clipboard.writeText(location.href); $('copie').textContent = 'Adresse copiée.'; }
     catch { $('copie').textContent = `Copie refusée par le navigateur. Voici l’adresse : ${location.href}`; }
   };
+
+  /* Place utilisée par ce site seul : navigator.storage.estimate() compterait tous ceux de la même adresse github.io. */
+  const poids = v => typeof v === 'string' ? v.length : v?.size ?? v?.byteLength
+    ?? (v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + poids(x), 0) : 8);
+  const lireBase = () => new Promise((ok, non) => {
+    const r = indexedDB.open(base);
+    r.onupgradeneeded = () => r.transaction.abort(); // la base n'existe pas encore : ne pas la créer à la place de la page
+    r.onerror = e => { e.preventDefault(); ok(0); };
+    r.onsuccess = () => {
+      const bd = r.result, tables = [...bd.objectStoreNames];
+      if (!tables.length) { bd.close(); return ok(0); }
+      const t = bd.transaction(tables); let n = 0;
+      for (const nom of tables) t.objectStore(nom).openCursor().onsuccess = e => {
+        const c = e.target.result; if (c) { n += poids(c.value); c.continue(); }
+      };
+      t.oncomplete = () => { bd.close(); ok(n); };
+      t.onabort = () => { bd.close(); non(t.error); };
+    };
+  });
+  const enClair = o => new Intl.NumberFormat('fr-FR', o < 1e6
+    ? { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 0 }
+    : { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(o < 1e6 ? Math.ceil(o / 1e3) : o / 1e6);
+  async function mesurer() {
+    try {
+      const copie = sw?.controller ? (await demander({ taille: true })).taille : 0;
+      const donnees = base ? await lireBase() : 0;
+      if (copie == null) throw 0;
+      $('place').textContent = `Copie hors ligne : ${enClair(copie)}.` + (base ? ` Photos et données : ${enClair(donnees)}.` : '');
+    } catch { $('place').textContent = 'Mesure impossible pour le moment.'; }
+  }
 
   /* QR code : dessiné sur place, sans service extérieur. */
   const cacherQr = () => {
@@ -200,7 +234,7 @@
   };
   $('signaler').onclick = preparerTicket;
 
-  $('ouvrir').onclick = () => { $('copie').textContent = $('aide').textContent = ''; cacherQr(); preparerTicket(); boite.showModal(); verifier(); };
+  $('ouvrir').onclick = () => { $('copie').textContent = $('aide').textContent = ''; cacherQr(); preparerTicket(); mesurer(); boite.showModal(); verifier(); };
   $('fermer').onclick = () => boite.close();
   boite.onclick = e => { if (e.target === boite) {
     const b = boite.getBoundingClientRect();

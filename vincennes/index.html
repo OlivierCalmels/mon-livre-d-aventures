@@ -260,4 +260,4 @@ $('panel').addEventListener('change',e=>{if(e.target.type==='file'&&e.target.fil
 (async()=>{try{if(ordre==='recommencer')await bd('readwrite',s=>s.delete(IDBKeyRange.bound(CK+'/0',CK+'/9')));for(let i=0;i<8;i++){const r=await bd('readonly',s=>s.get(CK+'/'+i));if(r)poser(i,r.buf,r.t)}draw();if(ordre==='album')$('album').scrollIntoView()}catch(e){}})();
 draw();
 }
-</script><script src="../parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures"></script></body></html>
+</script><script src="../parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script></body></html>
