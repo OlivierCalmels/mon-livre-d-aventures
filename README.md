@@ -29,7 +29,7 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 ## Ajouter un lieu
 
 1. Copier `vincennes/` sous un autre nom et changer les étapes `S`, les promenades `M`, la clé `K` et le nom du dossier dans `livre-en-cours`.
-2. Ajouter le lieu dans `LIEUX`, à la fin de `index.html`, et ses conseils dans la même page.
+2. Ajouter le lieu dans `LIEUX`, à la fin de `index.html`, et ses conseils dans la même page. Les durées à pied, à vélo enfant et à vélo électrique se calculent à partir de `km` et `etapes` (règle dans `CLAUDE.md`).
 3. Ajouter le dossier dans `FICHIERS`, en haut de `sw.js`.
 
 ## Essayer en local

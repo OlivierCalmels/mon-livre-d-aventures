@@ -40,6 +40,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 .pro svg{display:block;width:100%;height:150px;background:#2c7a4b}
 .pro .c{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}.pro h3{font-size:25px}.pro p{margin:0}
 .pro .n{font:800 20px/1.2 Grandstander,sans-serif;color:var(--hot)}
+.pro dl{margin:0}.pro dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:2px solid var(--line)}.pro dt{font-weight:700}.pro dd{margin:0;font-weight:800;white-space:nowrap}.pro .pau{font-size:15px}
 .jauge{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.jauge i{display:block;height:100%;background:var(--hot)}
 .pro .bas{margin-top:auto;display:grid;gap:9px}.pro small{font-size:15px;font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-bottom:34px}.cols h3{font-size:22px;margin-bottom:8px}
@@ -75,7 +76,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 <li>Les photos restent dans le jeu, sur ce téléphone. Pour les avoir aussi dans Photos&nbsp;: «&nbsp;Enregistrer dans Photos&nbsp;», puis «&nbsp;Enregistrer l'image&nbsp;».</li></ul></div></div>
 <h2>Bois de Vincennes</h2><div class="cols">
 <div><h3>Sur le parcours</h3><ul>
-<li>Départ près du métro Porte Dorée. Distances et durées sont estimées, et le parcours n'a pas été testé sur le terrain.</li>
+<li>Départ près du métro Porte Dorée. Distances et durées sont estimées (enfant à vélo&nbsp;: 8&nbsp;km/h, vélo électrique&nbsp;: 16&nbsp;km/h, à pied&nbsp;: 3,5&nbsp;km/h), et le parcours n'a pas été testé sur le terrain.</li>
 <li>Autour de l'obélisque, évitez l'anneau cyclable, où des cyclistes sportifs roulent vite.</li>
 <li>Sur l'île, descendez de vélo&nbsp;: sentiers étroits, piétons, et l'eau tout près.</li></ul></div>
 <div><h3>Les lieux</h3><ul>
@@ -91,14 +92,17 @@ const LIEUX=[{nom:'Bois de Vincennes',dossier:'vincennes/',cle:'mot-perdu-v1',
  points:[[60,345],[200,236],[150,92],[330,112],[520,205],[385,312],[292,440],[160,392]],
  decor:'<path d="M225 330Q262 385 214 432 150 480 82 440 34 400 76 352 140 292 225 330Z" fill="#8ad6f2"/><ellipse cx="112" cy="106" rx="42" ry="24" fill="#8ad6f2"/><path d="M548 158q38 30 14 72-22 24-42-4-10-52 28-68z" fill="#8ad6f2"/><path d="M112 384q46-34 96 2 6 30-44 34-56 0-52-36z" fill="#1f6239"/>',
  promenades:[
-  {num:2,slug:'tour-du-lac',nom:'Le tour du lac',km:3,duree:'environ 1 h',t:'Le lac, le Grand Rocher, la pagode et le petit temple. Idéal pour commencer.',etapes:[0,1,6,7]},
-  {num:1,slug:'route-du-chateau',nom:'La route du château',km:8,duree:'environ 2 h 15',t:'Le tour du lac, plus le château et l’obélisque.',etapes:[0,1,2,3,5,6,7]},
-  {num:0,slug:'grand-tour',nom:'Le grand tour',km:10,duree:'2 h 30 à 3 h',t:'Toutes les étapes, jusqu’au lac des Minimes.',etapes:[0,1,2,3,4,5,6,7]}]}];
+  {num:2,slug:'tour-du-lac',nom:'Le tour du lac',km:3,t:'Le lac, le Grand Rocher, la pagode et le petit temple. Idéal pour commencer.',etapes:[0,1,6,7]},
+  {num:1,slug:'route-du-chateau',nom:'La route du château',km:8,t:'Le tour du lac, plus le château et l’obélisque.',etapes:[0,1,2,3,5,6,7]},
+  {num:0,slug:'grand-tour',nom:'Le grand tour',km:10,t:'Toutes les étapes, jusqu’au lac des Minimes.',etapes:[0,1,2,3,4,5,6,7]}]}];
+// Durées estimées : trajet à la vitesse indiquée (km/h) + PAUSE minutes par étape, arrondi à 5 minutes.
+const PAUSE=10,ALLURES=[['À vélo, enfant',8],['À vélo électrique',16],['À pied',3.5]];
+const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
 const $=i=>document.getElementById(i),etat=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lieux=()=>{$('lieux').innerHTML=LIEUX.map(l=>`<section class="lieu"><h2>${l.nom}</h2><p>${l.texte}</p><div class="pro">${l.promenades.map(p=>{
  const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
  return `<article><svg viewBox="0 60 600 420" aria-hidden="true">${l.decor}<path d="M${[...pts,pts[0]].map(q=>q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
- <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${p.duree}</p><p>${p.t}</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:`<small>${N} étapes</small>`}
+ <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape.</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
  <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`}).join('')}</div></section>`).join('')};
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;
  if(b.dataset.sur)location.href=b.dataset.u;else{b.dataset.sur=1;b.textContent='Effacer les réponses et les photos ?'}});
