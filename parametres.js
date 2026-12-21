@@ -1,10 +1,14 @@
-/* Bouton « Paramètres » en haut à droite : date de mise à jour, mode hors ligne, copie de l'adresse, reprise de la position.
-   Copié depuis agents-skills/modeles. À placer à la racine du site, à côté de sw.js, puis en fin de <body> :
-   <script src="parametres.js"></script>
+/* Bouton « Paramètres » en haut à droite : date de mise à jour, hors ligne, partage, réparation, signalement, reprise de la position.
+   Copié depuis agents-skills/modeles. À placer à la racine du site, à côté de sw.js et qrcode.js, puis en fin de <body> :
+   <script src="parametres.js" data-depot="compte/depot"></script>
+   data-depot sert au signalement ; sans lui, le dépôt est déduit de l'adresse github.io.
    Couleurs réglables dans la page : --pr-fond, --pr-encre, --pr-accent, --pr-accent-encre. */
 {
   const racine = new URL('.', document.currentScript.src);
   const sw = navigator.serviceWorker;
+  // https://compte.github.io/depot/ correspond au dépôt compte/depot ; à la racine, au dépôt compte.github.io.
+  const depot = document.currentScript.dataset.depot
+    ?? (location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${racine.pathname.split('/')[1] || location.hostname}` : '');
   const hote = document.createElement('div');
   const vue = hote.attachShadow({ mode: 'open' });
   vue.innerHTML = `<style>
@@ -27,7 +31,11 @@
     header{display:flex;justify-content:space-between;align-items:center;gap:12px}
     #fermer{width:46px;padding:0;display:grid;place-items:center;border-color:transparent}
     h2{font-size:24px;line-height:1.2;margin:0}h3{font-size:17px;margin:20px 0 4px}p{margin:0 0 10px}
-    .plein{width:100%}#copie{margin:8px 0 0;overflow-wrap:anywhere}#copie:empty{display:none}.fort{background:var(--a);color:var(--ae);border-color:var(--a)}
+    .plein{width:100%}.plein+.plein{margin-top:10px}
+    .info{margin:8px 0 0;overflow-wrap:anywhere}.info:empty{display:none}
+    a{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;min-height:46px;padding:10px 16px;border-radius:12px;
+      border:2px solid var(--e);color:var(--e);text-decoration:none}a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+    #qr{margin:12px auto 0;width:min(240px,100%)}#qr svg{width:100%;height:auto;border-radius:10px}.fort{background:var(--a);color:var(--ae);border-color:var(--a)}
   </style>
   <button id="ouvrir" aria-haspopup="dialog" aria-label="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg><span id="point" hidden></span></button>
   <dialog aria-labelledby="titre">
@@ -40,7 +48,14 @@
     <button id="hl" class="plein" disabled>Passer hors ligne</button>
     <h3>Partager</h3>
     <button id="copier" class="plein">Copier l’adresse de la page</button>
-    <p id="copie" role="status"></p>
+    <button id="voir-qr" class="plein" aria-expanded="false" aria-controls="qr">Afficher le QR code</button>
+    <p id="copie" class="info" role="status"></p>
+    <div id="qr" hidden></div>
+    <h3>Un problème ?</h3>
+    <p>Réparer retélécharge tout le site. Ce que tu as enregistré est conservé.</p>
+    <button id="reparer" class="plein">Réparer</button>
+    <a id="signaler" class="plein" target="_blank" rel="noopener" hidden>Signaler un problème</a>
+    <p id="aide" class="info" role="status"></p>
   </dialog>`;
   document.body.append(hote);
   const $ = i => vue.getElementById(i), boite = vue.querySelector('dialog');
@@ -122,7 +137,70 @@
     try { await navigator.clipboard.writeText(location.href); $('copie').textContent = 'Adresse copiée.'; }
     catch { $('copie').textContent = `Copie refusée par le navigateur. Voici l’adresse : ${location.href}`; }
   };
-  $('ouvrir').onclick = () => { $('copie').textContent = ''; boite.showModal(); verifier(); };
+
+  /* QR code : dessiné sur place, sans service extérieur. */
+  const cacherQr = () => {
+    $('qr').hidden = true;
+    $('voir-qr').textContent = 'Afficher le QR code'; $('voir-qr').setAttribute('aria-expanded', false);
+  };
+  const charger = src => new Promise((ok, non) => {
+    const s = Object.assign(document.createElement('script'), { src, onload: ok, onerror: non });
+    document.head.append(s);
+  });
+  $('voir-qr').onclick = async () => {
+    if (!$('qr').hidden) return cacherQr();
+    try {
+      if (!window.qrcode) await charger(new URL('qrcode.js', racine));
+      const q = qrcode(0, 'M'); q.addData(location.href); q.make();
+      const n = q.getModuleCount(); let d = '';
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
+      $('qr').innerHTML = `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR code de cette page" shape-rendering="crispEdges"><path fill="#fff" stroke="none" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#000" stroke="none" d="${d}"/></svg>`;
+      $('qr').hidden = false;
+      $('voir-qr').textContent = 'Masquer le QR code'; $('voir-qr').setAttribute('aria-expanded', true);
+      $('qr').scrollIntoView({ block: 'nearest' });
+    } catch { $('copie').textContent = 'Le QR code n’a pas pu être chargé. Réessaie avec Internet.'; }
+  };
+
+  /* Réparer : tout est retéléchargé avant de remplacer la copie, donc un échec ne casse rien.
+     localStorage et IndexedDB (progression, photos) ne sont jamais touchés. */
+  $('reparer').onclick = async () => {
+    $('reparer').disabled = true;
+    $('aide').textContent = 'Téléchargement…';
+    try {
+      // « reload » contourne sw.js et le cache du navigateur.
+      const lire = async f => {
+        const r = await fetch(f, { cache: 'reload', signal: AbortSignal.timeout(20000) });
+        if (!r.ok) throw new Error(f);
+        return [f, new Response(await r.blob(), { headers: r.headers })];
+      };
+      if (sw) {
+        const code = await (await lire(new URL('sw.js', racine).href))[1].text();
+        const nom = code.match(/NOM = '([^']+)'/)[1];
+        const fichiers = [...code.match(/FICHIERS = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(m => new URL(m[1], racine).href);
+        const neufs = await Promise.all(fichiers.map(lire));
+        await caches.delete(nom); await caches.delete(nom + '-mode');
+        const c = await caches.open(nom);
+        await Promise.all(neufs.map(([f, r]) => c.put(f, r)));
+        const inscrit = await sw.getRegistration(racine);
+        if (inscrit?.scope === racine.href) await inscrit.unregister();
+      } else await lire(location.pathname);
+      try { sessionStorage.setItem('repare', 1); } catch {}
+      location.reload();
+    } catch {
+      $('aide').textContent = 'Réparation impossible : il faut une bonne connexion. Rien n’a été modifié.';
+      $('reparer').disabled = false;
+    }
+  };
+
+  /* Signaler : ouvre un ticket GitHub prérempli, que la personne relit avant de l'envoyer. */
+  $('signaler').hidden = !depot;
+  const preparerTicket = () => {
+    const corps = `## Que se passe-t-il ?\n\n\n## Que devrait-il se passer ?\n\n\n---\n- Page : ${location.origin + location.pathname}\n- Version affichée : ${dire(affichee)}\n- Mode : ${mode === 'hors' ? 'hors ligne' : 'en ligne'}, copie ${complet ? 'complète' : 'incomplète'}\n- Écran : ${innerWidth} × ${innerHeight}\n- Navigateur : ${navigator.userAgent}`;
+    $('signaler').href = `https://github.com/${depot}/issues/new?${new URLSearchParams({ title: `Problème sur « ${document.title} »`, body: corps })}`;
+  };
+  $('signaler').onclick = preparerTicket;
+
+  $('ouvrir').onclick = () => { $('copie').textContent = $('aide').textContent = ''; cacherQr(); preparerTicket(); boite.showModal(); verifier(); };
   $('fermer').onclick = () => boite.close();
   boite.onclick = e => { if (e.target === boite) {
     const b = boite.getBoundingClientRect();
@@ -146,6 +224,14 @@
     verifier();
   }
   addEventListener('online', verifier);
+  try {
+    if (sessionStorage.getItem('repare')) {
+      sessionStorage.removeItem('repare');
+      $('ouvrir').click();
+      $('aide').textContent = 'C’est réparé : tout le site a été retéléchargé.';
+      $('aide').scrollIntoView({ block: 'nearest' });
+    }
+  } catch {}
 
   /* Reprise de la position dans la page. Le reste de l'état est enregistré par la page elle-même. */
   const CLE = 'position:' + location.pathname;
