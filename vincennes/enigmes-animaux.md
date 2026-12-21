@@ -2,7 +2,7 @@
 
 Première série : animaux et devinettes. À réutiliser dans une autre aventure ou comme variante.
 
-## Les barques : CANARD
+## Les barques : CANARD (utilisée à Saint-Mandé)
 
 Je marche, je nage et je vole.
 Quand il pleut, je suis content.
