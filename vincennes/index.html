@@ -71,9 +71,9 @@ header p{margin:10px 0 12px;max-width:62ch}
 .par{padding:36px 16px 48px}.par h2{font-size:32px;margin-bottom:18px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
 .cols h3{font-size:21px;margin-bottom:8px}ul{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
-.par details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}summary{font-weight:800;min-height:44px;cursor:pointer}
+.ad{margin:0 0 22px!important;border:0!important;padding:0!important}.ad>summary{font-size:20px;margin-bottom:12px}.par details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}summary{font-weight:800;min-height:44px;cursor:pointer}
 </style>
-<section class="par"><div class="in"><h2>Pour l'adulte qui accompagne</h2><div class="cols">
+<section class="par"><div class="in"><details class="ad"><summary>Réservé à l'adulte : à lire avant de partir</summary><div class="cols">
 <div><h3>Avant de partir</h3><ul>
 <li>Glissez un petit trésor dans votre sac&nbsp;: il «&nbsp;apparaîtra&nbsp;» à la grotte, à la dernière étape.</li>
 <li>Comptez 2&nbsp;h&nbsp;30 à 3&nbsp;h pour le grand tour avec les pauses, 1&nbsp;h pour le tour du lac. Distances et durées sont estimées.</li>
@@ -91,7 +91,7 @@ header p{margin:10px 0 12px;max-width:62ch}
 <li>Le jeu retient l'étape, les réponses, les indices et les missions sur ce téléphone.</li>
 <li>Ce parcours n'a pas été testé sur le terrain&nbsp;: un passage peut être en travaux.</li></ul></div></div>
 <details><summary>Voir toutes les solutions</summary><ol id="sol"></ol></details>
-<p><button id="reset">Recommencer le jeu</button> <span id="rs"></span></p></div></section>
+</details><p><button id="reset">Recommencer le jeu</button> <span id="rs"></span></p></div></section>
 <script>
 {
 const S=[
@@ -104,7 +104,7 @@ const S=[
  q:'J’ai des moustaches mais je ne suis pas un chat.\nJ’ai des nageoires mais je ne suis pas un poisson.\nJ’ai de petites oreilles, et on me confond avec le phoque.\nQui suis-je ?',h:'Mon nom commence par O et finit par RIE.',
  m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue Daumesnil vélo à la main, puis rejoins le petit lac par le bois.'},
 {n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',x:150,y:92,lx:60,ly:52,a:'UN',t:'XUEDN',
- s:'Le bois a quatre lacs. Trois ont été creusés par des hommes : Daumesnil, Gravelle et les Minimes. Celui-ci est installé sur un vrai étang d’autrefois.',
+ s:'Le bois a quatre lacs : Daumesnil, Saint-Mandé, Gravelle et les Minimes. On les croit tous naturels, mais la plupart ont été creusés avec des pelles et des pioches !',
  q:'Le bois a 4 lacs. 3 ont été inventés par des hommes.\nCombien étaient déjà là, tout seuls ?\nÉcris le nombre en lettres.',h:'Calcule 4 − 3.',
  m:'Fais un tour du lac sans poser le pied par terre. Attention aux promeneurs !',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
 {n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',x:330,y:112,lx:360,ly:78,a:'ROI',t:'EIROLN',
@@ -129,7 +129,7 @@ const S=[
  m:'Entre dans la grotte avec l’adulte et dis le mot magique tout haut. Puis ferme les yeux…',r:''}];
 const M=[['Grand tour, 10 km',[0,1,2,3,4,5,6,7]],['Sans les Minimes, 8 km',[0,1,2,3,5,6,7]],['Tour du lac, 3 km',[0,1,6,7]]];
 const $=i=>document.getElementById(i),K='mot-perdu-v1';
-let st={m:0,c:0,ok:[],mi:[],h:[],w:[]},w=[],msg='',arm=0;
+let st={m:0,c:0,ok:[],mi:[],h:[],w:[]},w=[],msg='',arm=0,sure=0;
 try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.ok))st={...st,...o};w=st.w}catch(e){}
 const save=()=>{st.w=w;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const act=()=>M[st.m][1],has=i=>st.ok.includes(i)||!act().includes(i),ready=()=>[0,1,2,3,4,5,6].every(has);
@@ -154,7 +154,7 @@ function panel(){
  if(done){
   h+=last?`<div class="won"><b>★</b><h2 style="margin:0">COURAGE !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won"><b>${s.a[0]}</b><p style="margin:0">Bravo, c’était <strong>${s.a}</strong> ! La lettre <strong>${s.a[0]}</strong> file dans ta sacoche.</p></div>`;
-  h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep" ${st.mi.includes(i)?'open':''}><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A[pos+1],skip=j!==i+1;
    h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}${j===7&&skip?' '+S[6].r:''}</p><div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${s.ll}&destination=${S[j].ll}&travelmode=bicycling">Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
@@ -162,7 +162,7 @@ function panel(){
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
-  <div class="acts"><button data-del>Effacer une lettre</button><button data-hint>${st.h.includes(i)?'Donner la réponse':'Un indice'}</button>${i===0?`<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.ll}">Point de départ</a>`:''}</div>`}
+  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===0?`<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.ll}">Point de départ</a>`:''}</div>`}
  $('panel').innerHTML=h;
 }
 function draw(){
@@ -172,14 +172,15 @@ function draw(){
  const n=[0,1,2,3,4,5,6].filter(has).length;
  $('cnt').textContent=`${n} lettre${n>1?'s':''} sur 7`+(st.m?` (les étapes non jouées offrent la leur)`:'')+(st.mi.length?`, ${st.mi.length} mission${st.mi.length>1?'s':''} bonus`:'');
 }
-const goto=i=>{st.c=i;w=[];msg='';save();draw();if(innerWidth<821)$('panel').scrollIntoView({block:'start'})};
+const goto=i=>{st.c=i;sure=0;w=[];msg='';save();draw();if(innerWidth<821)$('panel').scrollIntoView({block:'start'})};
 const win=()=>{if(!st.ok.includes(st.c))st.ok.push(st.c);w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
   if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.'}}}
  else if('del'in d){w.pop();msg=''}
- else if('hint'in d){msg='';if(st.h.includes(st.c))win();else st.h.push(st.c);save()}
+ else if('hint'in d){msg='';st.h.push(st.c);save()}
+ else if('rep'in d){if(sure){sure=0;win()}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
  else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];save()}
  else if(d.next!=null)return goto(+d.next);
  save();draw()});
