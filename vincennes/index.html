@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../icons/icone-180.png">
 <meta name="theme-color" content="#2c7a4b">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--tree:light-dark(#1f6239,#0f3420);--water:light-dark(#8ad6f2,#2f7fa3);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650)}
+:root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--tree:light-dark(#1f6239,#0f3420);--water:light-dark(#8ad6f2,#2f7fa3);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot);--line:light-dark(#b5d39a,#3a6650)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -22,7 +22,7 @@ a{color:inherit}[hidden]{display:none!important}
 <style>
 header{background:var(--wood);color:#fff;padding:22px 16px 0}
 .in{max-width:1180px;margin:auto}
-h1{font-size:clamp(32px,6vw,50px);max-width:14em}
+h1{font-size:clamp(32px,6vw,50px);max-width:14em;padding-right:54px}
 header p{margin:10px 0 12px;max-width:62ch}
 .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start;padding-bottom:26px}
 #map{display:block;width:100%;height:auto;touch-action:manipulation}
@@ -30,7 +30,6 @@ header p{margin:10px 0 12px;max-width:62ch}
 #map .n text{font-size:22px;fill:#12301f;stroke:none;text-anchor:middle}
 #map .n{cursor:pointer}#map .n circle{fill:#fff;stroke:#12301f;stroke-width:3}
 #map .n.ok circle{fill:#bfe58f}#map .n.on circle{fill:var(--sun);stroke-width:5}#map .n.off{opacity:.35}
-.hl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;font-size:15px}.hl button{font-size:15px;background:#fff;color:#12301f;border-color:#fff}.hl button[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}.hl button:disabled{opacity:.6}
 .modes{display:flex;flex-wrap:wrap;gap:8px}.modes button{border-color:#fff;background:transparent;color:#fff;font-size:15px}
 .modes button[aria-pressed=true]{background:var(--sun);color:#12301f;border-color:var(--sun)}
 .panel{background:var(--card);color:var(--ink);border-radius:22px;padding:22px}
@@ -39,7 +38,6 @@ header p{margin:10px 0 12px;max-width:62ch}
 <header><div class="in">
 <h1>Le mot perdu du bois de Vincennes</h1>
 <p>Le vieux garde du bois a perdu son mot magique. Ses lettres se sont envolées autour des lacs et du château. En selle&nbsp;: retrouve-les toutes&nbsp;!</p>
-<div class="hl"><button id="hl" aria-pressed="false">Passer hors ligne</button><span id="hl-etat" role="status"></span></div>
 <div class="modes" id="modes" role="group" aria-label="Longueur du parcours"></div>
 <div class="top"><svg id="map" viewBox="0 0 600 520" role="group" aria-label="Carte simplifiée des huit étapes"></svg>
 <main class="panel" id="panel" aria-live="polite"></main></div>
@@ -197,4 +195,4 @@ $('reset').addEventListener('click',()=>{if(!arm){arm=1;$('rs').textContent='Tou
 $('sol').innerHTML=S.map(s=>`<li>${s.n} : <strong>${s.a}</strong></li>`).join('');
 draw();
 }
-</script><script src="../hors-ligne.js"></script></body></html>
+</script><script src="../parametres.js"></script></body></html>
