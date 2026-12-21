@@ -56,6 +56,7 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
 .rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0;font-weight:800}
+.bou{display:flex;gap:16px;align-items:center;margin:4px 0 8px}.bou svg{flex:none;width:118px}.bou circle{fill:var(--bg);stroke:var(--ink);stroke-width:4}.bou path{fill:var(--hot);transition:transform .15s linear}.bou p{margin:0;font-size:16px}.bou strong{display:block;font:800 30px/1.1 Grandstander,sans-serif}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
 .sac div{display:flex;gap:5px}.sac i{font:800 19px/32px Grandstander,sans-serif;width:29px;height:33px;text-align:center;border-radius:8px;border:2px dashed var(--ink)}.sac i.l{background:var(--sun);color:#12301f;border-style:solid;border-color:#12301f}
 </style>
@@ -71,51 +72,51 @@ figure{margin:0}figure img{display:block;width:100%;aspect-ratio:1;object-fit:co
 <script>
 {
 const S=[
-{n:'Les barques',p:'l’embarcadère du lac Daumesnil',ll:'48.83299,2.41003',x:50,y:275,lx:10,ly:240,a:'CANARD',t:'NRCOADAIR',
- s:'Ce lac porte le nom du général Daumesnil. Il avait une jambe de bois ! Quand l’ennemi lui demanda de rendre le château de Vincennes, il répondit qu’il le rendrait… quand on lui rendrait sa jambe.',
- q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri est aussi un angle de la table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
+{n:'Les barques',p:'l’embarcadère du lac',ll:'48.83299,2.41003',a:'DAUMESNIL',t:'LSDAEUINMO',
+ s:'Ce grand lac porte le nom d’un général à la jambe de bois. Quand l’ennemi lui demanda de rendre le château de Vincennes, il répondit qu’il le rendrait… quand on lui rendrait sa jambe !',
+ q:'Mène l’enquête !\nCherche le nom de ce général.\nIl est écrit sur un panneau, une plaque de rue ou un plan, près du lac.\nComment s’appelle-t-il ?',h:'Son nom commence par DAU et finit par NIL.',
  m:'Compte les oiseaux sur l’eau pendant que l’adulte compte jusqu’à 20.',r:'Longe le lac jusqu’au grand rocher gris qui dépasse des arbres.'},
-{n:'Grand Rocher',p:'l’entrée du zoo',ll:'48.83342,2.41448',x:160,y:262,lx:190,ly:272,a:'OTARIE',t:'ETORLAIS',
- s:'Ce rocher est faux ! Il est creux, en béton, et mesure 65 mètres de haut, comme un immeuble. À l’intérieur, il cache de grands réservoirs d’eau.',
- q:'J’ai des moustaches mais je ne suis pas un chat.\nJ’ai des nageoires mais je ne suis pas un poisson.\nJ’ai de petites oreilles, et on me confond avec le phoque.\nQui suis-je ?',h:'Mon nom commence par O et finit par RIE.',
- m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue Daumesnil vélo à la main, puis rejoins le petit lac par le bois.'},
-{n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',x:250,y:70,lx:118,ly:46,a:'UN',t:'XUEDN',
- s:'Le bois a quatre lacs : Daumesnil, Saint-Mandé, Gravelle et les Minimes. On les croit tous naturels, mais la plupart ont été creusés avec des pelles et des pioches !',
- q:'Le bois a 4 lacs. 3 ont été inventés par des hommes.\nCombien étaient déjà là, tout seuls ?\nÉcris le nombre en lettres.',h:'Calcule 4 − 3.',
+{n:'Grand Rocher',p:'l’entrée du zoo',ll:'48.83342,2.41448',a:'BETON',t:'NOIBTER',
+ s:'Ce rocher est faux ! Il est creux, et des hommes l’ont construit il y a presque 100 ans. Il mesure 65 mètres, comme un immeuble. À l’intérieur, il cache de grands réservoirs d’eau.',
+ q:'Regarde bien le rocher : ce n’est pas de la vraie pierre.\nOn verse cette matière toute molle et grise.\nElle sèche, et elle devient dure pour toujours.\nOn en fait des ponts et des immeubles.\nEn quoi est le rocher ?',h:'Les maçons la préparent dans un camion qui tourne.',
+ m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue vélo à la main, puis rejoins le petit lac par le bois.'},
+{n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',a:'UNE',t:'XUEDN',
+ s:'Le bois a quatre lacs. Trois ont été creusés avec des pelles et des pioches. Celui-ci est le seul installé à la place d’un ancien étang.',
+ q:'Ouvre l’œil et fais le tour du lac.\nCombien d’îles vois-tu au milieu de l’eau ?\nÉcris le nombre en lettres.',h:'C’est le plus petit nombre possible, sans être zéro.',
  m:'Fais un tour du lac sans poser le pied par terre. Attention aux promeneurs !',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
-{n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',x:360,y:92,lx:392,ly:60,a:'ROI',t:'EIROLN',
- s:'La grosse tour s’appelle le donjon. Elle mesure 52 mètres. Charles V y habitait il y a plus de 600 ans, entouré de fossés profonds.',
- q:'J’habite un château et je porte une couronne.\nAux échecs, si on m’attrape, la partie est finie.\nEt je me cache dans une galette en janvier !\nQui suis-je ?',h:'Ma femme est la reine.',
+{n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',a:'QUATRE',t:'RTAIEUQ',
+ s:'La grosse tour carrée s’appelle le donjon. Un roi, Charles V, y habitait il y a plus de 600 ans, entouré de fossés profonds.',
+ q:'Regarde le donjon, la plus haute tour.\nÀ chaque coin, il a une petite tour ronde collée contre lui.\nD’ici, tu ne les vois pas toutes : réfléchis !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Un carré a autant de coins.',
  m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ?',rep:'Le rocher, de 13 mètres !',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
-{n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',x:545,y:190,lx:474,ly:248,a:'ARBRE',t:'RBOAERT',
- s:'Des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits », parce qu’ils voulaient rester modestes. Le lac a trois îles.',
- q:'J’ai un pied mais pas de chaussure.\nJe m’habille en été et beaucoup d’entre nous se déshabillent en hiver.\nLes oiseaux logent chez moi.\nQui suis-je ?',h:'Regarde autour de toi : il y en a des milliers dans le bois.',
+{n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',a:'TROIS',t:'OIDRTS',
+ s:'Des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits », parce qu’ils voulaient rester modestes.',
+ q:'Longe le lac et compte bien.\nCombien d’îles a-t-il ?\nAttention : l’une d’elles a un pont et une grande maison.\nÉcris le nombre en lettres.',h:'Deux de plus qu’au lac de Saint-Mandé, qui en a une seule.',
  m:'La course d’escargots ! Sur une allée large, loin de l’eau, choisis une arrivée à 10 grands pas. Fais la course à vélo contre l’adulte : le DERNIER arrivé gagne. Mais si tu poses un pied par terre, tu as perdu !',r:'Laisse l’adulte ouvrir l’itinéraire : direction la route de la Pyramide.'},
-{n:'Obélisque',p:'l’obélisque de Louis XV',ll:'48.83393,2.44520',x:440,y:246,lx:398,ly:290,a:'GLAND',t:'DNEGALI',
- s:'On l’appelle « la Pyramide », mais c’est un obélisque ! Il est là depuis 1731. Il rappelle que le roi Louis XV a fait replanter les arbres du bois.',
- q:'Je porte un petit chapeau.\nL’écureuil me cache pour l’hiver.\nSi on m’oublie dans la terre, je deviens un grand chêne.\nQui suis-je ?',h:'Mon nom rime avec « grand ».',
- m:'Trouve des lettres ou un dessin gravés dans la pierre.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
-{n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',x:178,y:460,lx:206,ly:500,a:'ELEPHANT',t:'NHPELATEO',
- s:'Sous ce grand toit se cache une statue de Bouddha couverte de feuilles d’or. Avec son socle, elle dépasse 9 mètres : la hauteur de trois étages !',
- q:'Je suis gris, mais ici, je suis en bois.\nMon nez me sert à boire et à me doucher.\nOn dit que je n’oublie jamais rien.\nQui suis-je ?',h:'Mon nez s’appelle une trompe.',
- m:'Regarde à travers l’entrée : vois-tu l’animal en bois dans la cour ?',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
-{n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',x:190,y:370,lx:72,ly:396,a:'COURAGE',t:'GOECARU',
- s:'Te voilà au petit temple rond. Il ressemble à un temple d’Italie. En dessous, il y a une grotte et une cascade. C’est là que dort le mot perdu.',
- q:'Remets toutes les lettres dans l’ordre.\nOn en a besoin pour monter une côte\nquand les jambes disent stop.\nQuel est le mot magique ?',h:'Il commence par C et finit par AGE.',
- m:'Entre dans la grotte avec l’adulte et dis le mot magique tout haut. Puis ferme les yeux…',r:''}];
+{n:'Obélisque',p:'l’obélisque de Louis XV',ll:'48.83393,2.44520',a:'BOULE',t:'LUOCEBI',
+ s:'On l’appelle « la Pyramide », mais c’est un obélisque ! Il est là depuis 1731, quand le roi Louis XV a fait replanter les arbres du bois. Regarde-le depuis le bord : il est au milieu d’un rond-point, ne traverse pas.',
+ q:'Lève les yeux tout en haut.\nIl y a une longue pointe dorée.\nSur quoi est-elle posée ?\nC’est rond, c’est en pierre, et on en met aussi sur le sapin de Noël.',h:'On joue avec à la pétanque.',
+ m:'Cherche un blason avec une couronne au-dessus. Combien de fleurs de lys y a-t-il dedans ?',rep:'Trois, comme sur le blason des rois de France.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
+{n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',a:'HUIT',t:'TSUIXH',
+ s:'Sous ce grand toit pointu se cache une statue de Bouddha couverte de feuilles d’or. Avec son socle, elle dépasse 9 mètres : la hauteur de trois étages !',
+ q:'Au-dessus de l’entrée, il y a une grande roue dorée.\nCompte ses rayons, comme sur une roue de vélo.\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que les pattes d’une araignée. Pratique si le portail est fermé !',
+ m:'Regarde à travers l’entrée : un gros animal en bois se cache dans la cour. Lequel ?',rep:'Un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
+{n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',a:'DIX',t:'XNIOD',
+ s:'Ce petit temple rond ressemble à un temple d’Italie. En dessous, il y a une grotte et une cascade.',
+ q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
+ m:'Approche-toi de la grotte avec l’adulte et dis bonjour très fort. Est-ce qu’elle te répond ?',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
+// Positions sur la carte : point (x, y) et nom (lx, ly).
+[[50,275,10,240],[160,262,190,272],[250,70,118,46],[360,92,392,60],[545,190,474,248],[440,246,398,290],[178,460,206,500],[190,370,72,396]].forEach(([x,y,lx,ly],i)=>Object.assign(S[i],{x,y,lx,ly}));
 // Promenades : titre, étapes, adresse (#grand-tour…). L'accueil utilise les mêmes adresses et la même clé.
 const M=[['Le grand tour, 10 km',[0,1,2,3,4,5,6,7],'grand-tour'],['La route du château, 8 km',[0,1,2,3,5,6,7],'route-du-chateau'],['Le tour du lac, 3 km',[0,1,6,7],'tour-du-lac'],
- ['La boucle côté Saint-Maur, 10 km',[5,6,7,0,1,2,3,4],'boucle-saint-maur',{ // finit aux Minimes : ces étapes changent
-  5:{r:'C’est la plus longue étape : direction le lac Daumesnil, avec une pause en route !'},
-  7:{a:'AMOUR',t:'RUAMTOE',
-   s:'Ce petit temple rond ressemble à un temple d’Italie. En dessous, il y a une grotte et une cascade. Les gens lui ont donné un surnom très doux.',
-   q:'On me dessine avec un cœur.\nPlus on me donne, plus il y en a.\nOn dit que ce petit temple est le mien.\nQui suis-je ?',h:'Mon nom rime avec « tambour ».',
-   m:'Approche-toi de la grotte avec l’adulte et dis bonjour très fort. Est-ce qu’elle te répond ?',
-   r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'},
-  4:{a:'COURAGE',t:'GOECARU',
-   s:'Autrefois, des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits ». Le vieux garde du bois t’attend au bord de leur lac : c’est ici que dort le mot perdu.',
-   q:'Remets toutes les lettres dans l’ordre.\nOn en a besoin pour monter une côte\nquand les jambes disent stop.\nQuel est le mot magique ?',h:'Il commence par C et finit par AGE.',
-   m:'Choisis le plus gros arbre près du lac. Pose ta main dessus et dis le mot magique tout haut. Puis ferme les yeux…'}}]];
+ ['La boucle côté Saint-Maur, 10 km',[5,6,7,0,1,2,3,4],'boucle-saint-maur',{5:{r:'C’est la plus longue étape : direction le grand lac, avec une pause en route !'}}],
+ ['La petite boucle côté Saint-Maur, 5 km',[5,3,4],'petite-boucle-saint-maur',{5:{vers:3,r:'Suis la route de la Pyramide, le long du Parc floral, jusqu’à la grande esplanade du château.'}}]];
+// La dernière étape d'une promenade remplace son énigme par celle-ci. Les autres donnent les lettres.
+const FINALE={a:'SESAME',t:'MESAES',
+ q:'Remets toutes tes lettres dans l’ordre.\nDans un vieux conte, Ali Baba dit ce mot devant un rocher.\nEt le rocher s’ouvre sur une grotte pleine d’or !\nQuel est le mot magique ?',h:'« … , ouvre-toi ! » Il commence par SE.'};
+const FINS={7:{s:'Te voilà au petit temple rond. En dessous, il y a une grotte et une cascade. C’est là que le vieux garde du bois a caché son trésor. Mais il faut le mot magique…',
+  m:'Descends vers la grotte avec l’adulte. Dis tout haut « Sésame, ouvre-toi ! », puis ferme les yeux…'},
+ 4:{s:'Autrefois, des moines vivaient ici. Le vieux garde du bois a caché son trésor tout près de leur lac. Mais il faut le mot magique…',
+  m:'Choisis le plus gros arbre près du lac et pose ta main dessus. Dis tout haut « Sésame, ouvre-toi ! », puis ferme les yeux…'}};
 const $=i=>document.getElementById(i),K='mot-perdu-v1';
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 {const o=lire(K);if(o&&Array.isArray(o.ok)){if(!lire(K+'-'+(o.m||0)))ecrire(K+'-'+(o.m||0),o);ecrire(K+'-dernier',o.m||0);localStorage.removeItem(K)}} // ancienne version : une seule progression
@@ -126,13 +127,14 @@ if(choix>=0&&choix!==avant||ordre)try{localStorage.removeItem('position:'+locati
 ecrire(K+'-dernier',NUM);ecrire('livre-en-cours','vincennes/');
 if(ordre==='recommencer')try{localStorage.removeItem(CK)}catch(e){}
 Object.entries(M[NUM][3]||{}).forEach(([i,v])=>Object.assign(S[i],v));
-// Dernière étape de la promenade, et étapes qui donnent une lettre, dans l'ordre du mot final.
-const FIN=M[NUM][1].at(-1),LETTRES=[...'COURAGE'].map(l=>S.findIndex((s,i)=>i!==FIN&&s.a[0]===l));
+const FIN=M[NUM][1].at(-1),AVANT=M[NUM][1].slice(0,-1);Object.assign(S[FIN],FINALE,FINS[FIN]);
+// Lettres du mot final, en désordre, partagées entre les étapes (2, 3 ou 6 étapes ; avec 7, la dernière donne le « ! »).
+const JETONS=[...FINALE.t,...(AVANT.length>6?'!':'')],don=i=>{const k=AVANT.indexOf(i),n=JETONS.length/AVANT.length;return JETONS.slice(k*n,k*n+n)};
 let st={c:M[NUM][1][0],ok:[],mi:[],h:[],w:[]},w=[],msg='',sure=0,pmsg='',voir=ordre==='album';
-{const o=lire(CK);if(o&&Array.isArray(o.ok)){st={...st,...o};w=st.w}}
-st.m=NUM;
+{const o=lire(CK);if(o&&Array.isArray(o.ok)){st={...st,...o};if(o.v===2)w=st.w;else st.h=[]}}
+st.m=NUM;st.v=2;
 const save=()=>{st.w=w;ecrire(CK,st)};
-const act=()=>M[st.m][1],has=i=>st.ok.includes(i)||!act().includes(i),ready=()=>LETTRES.every(has);
+const act=()=>M[st.m][1],ready=()=>AVANT.every(i=>st.ok.includes(i));
 // iPhone : lien propre à l'appli Google Maps, car elle ignore le mode vélo des liens web.
 // saddr vide = position actuelle. Ailleurs (ou dans un cadre) : lien web.
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&self===top;
@@ -163,27 +165,28 @@ function panel(){
  const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN;
  let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2><p>${s.s}</p>`;
  if(done){
-  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">COURAGE !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
-   :`<div class="won"><b>${s.a[0]}</b><p style="margin:0">Bravo, c’était <strong>${s.a}</strong> ! La lettre <strong>${s.a[0]}</strong> file dans ta sacoche.</p></div>`;
+  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
+   :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;
   h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?(Object.keys(ph).length?'<button class="main" data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
-  if(!last){const j=A[pos+1],skip=!s.r||j!==(i+1)%8;
-   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
+  if(!last){const j=A[pos+1],skip=!s.r||j!==(s.vers??(i+1)%8);
+   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
  else{
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
-  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===A[0]?`<a class="go" ${nav(s)}>Aller au départ</a>`:''}</div>`}
- if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${[5,1,6,0,4,3,2].map(n=>LETTRES[n]).map(k=>has(k)?`<i class="l">${S[k].a[0]}</i>`:'<i>?</i>').join('')}</div></div>`;
+  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===A[0]?`<a class="go" ${nav(s)}>Aller au départ</a><button data-bou="${i}">Boussole</button>`:''}</div><div id="bou"></div>`}
+ if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>st.ok.includes(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
  $('panel').innerHTML=h.replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');
 }
 function draw(){
- map();panel();album();
+ map();panel();album();if(!document.querySelector(`[data-bou="${cible}"]`))arreter();montrer();
 }
-const goto=i=>{st.c=i;sure=0;pmsg='';w=[];msg='';save();draw();if(innerWidth<821)$('map').scrollIntoView({block:'start'})};
+const goto=i=>{arreter();st.c=i;sure=0;pmsg='';w=[];msg='';save();draw();if(innerWidth<821)$('map').scrollIntoView({block:'start'})};
 const win=()=>{if(!st.ok.includes(st.c))st.ok.push(st.c);w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
+ if('bou'in d)return boussole(+d.bou);
  if('sv'in d)return donnerPhoto(st.c);
  if('souv'in d)return souvenir();
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
@@ -197,6 +200,30 @@ $('panel').addEventListener('click',e=>{
 const pick=e=>{const g=e.target.closest('.n');if(g&&act().includes(+g.dataset.i))goto(+g.dataset.i)};
 $('map').addEventListener('click',pick);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+// --- Boussole : GPS + capteur d'orientation, sans réseau ---
+let cible=null,suivi=null,pos=null,cap=null,souci='',tour=0;
+const RAD=Math.PI/180,ROSE=['le nord','le nord-est','l’est','le sud-est','le sud','le sud-ouest','l’ouest','le nord-ouest'];
+const versCible=()=>{const[a,b]=S[cible].ll.split(',').map(Number),dy=(a-pos.latitude)*111320,dx=(b-pos.longitude)*111320*Math.cos(a*RAD);return[Math.hypot(dx,dy),(Math.atan2(dx,dy)/RAD+360)%360]};
+function montrer(){
+ const b=$('bou');if(!b)return;if(cible==null){b.innerHTML='';return}
+ if(!pos){b.innerHTML=`<p class="msg">${souci||'Recherche du GPS…'}</p>`;return}
+ const[d,az]=versCible(),la=d<40;
+ if(!b.querySelector('svg'))b.innerHTML='<div class="bou"><svg viewBox="-50 -50 100 100" role="img" aria-label="Flèche vers l’étape"><circle r="47"/><path d="M0-36 22 26 0 13-22 26z"/></svg><p><strong id="b-d"></strong><span id="b-t"></span></p></div>';
+ if(cap!=null){const v=az-cap;tour+=((v-tour)%360+540)%360-180}
+ const f=b.querySelector('path');f.style.transform=`rotate(${cap==null?az:tour}deg)`;f.style.opacity=la?.25:1;
+ $('b-d').textContent=la?'Tu y es presque !':d<1000?`${Math.round(d/10)*10} m`:`${(d/1000).toFixed(1).replace('.',',')} km`;
+ $('b-t').textContent=la?'Cherche autour de toi.':(cap==null?`Vers ${ROSE[Math.round(az/45)%8]}. Haut de la flèche = nord, comme sur la carte.`:'Tourne-toi dans le sens de la flèche. Distance à vol d’oiseau.')+(pos.accuracy>60?' GPS peu précis ici.':'')}
+const orienter=e=>{let c=e.webkitCompassHeading;if(c==null&&e.absolute&&e.alpha!=null)c=360-e.alpha;if(c==null||c<0||isNaN(c))return;cap=(c+(screen.orientation?.angle??0))%360;montrer()};
+function arreter(){if(suivi!=null)navigator.geolocation.clearWatch(suivi);for(const n of['deviceorientation','deviceorientationabsolute'])removeEventListener(n,orienter);suivi=cible=pos=cap=null;souci=''}
+async function boussole(i){
+ if(cible!=null){arreter();return montrer()}
+ cible=i;montrer();
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+ if(cible!==i)return;
+ for(const n of['deviceorientation','deviceorientationabsolute'])addEventListener(n,orienter);
+ if(!navigator.geolocation){souci='Pas de GPS sur cet appareil.';return montrer()}
+ suivi=navigator.geolocation.watchPosition(p=>{pos=p.coords;montrer()},e=>{if(!pos){souci=e.code===1?'Autorise la position dans les réglages du téléphone, puis recommence.':'GPS introuvable. Essaie dehors, loin des arbres.';montrer()}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000})}
+
 // --- Photos : gardées dans IndexedDB (sur l'appareil), réduites à 1600 px ---
 const ph={},CADRE=self!==top,MOBILE=/iPhone|iPad|iPod|Android/.test(navigator.userAgent);
 const base=new Promise((ok,non)=>{const r=indexedDB.open('mon-livre-aventures',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>ok(r.result);r.onerror=()=>non(r.error)});
@@ -234,7 +261,7 @@ async function souvenir(){
  const quand=Math.min(...A.filter(i=>ph[i]).map(i=>ph[i].t));
  texte('Notre aventure à vélo du '+new Date(isFinite(quand)?quand:Date.now()).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),W/2,150,'800 36px Nunito,sans-serif','#12301f');
  // Les photos entourent la carte, à peu près là où se trouvent les lieux.
- const D=[{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[1,2,3],g:0,d:5,b:[7,6]},{h:[0,1],b:[7,6]},{h:[1,2,3],g:0,d:4,b:[7,6,5]}][st.m],cote=D.g!=null;
+ const D=[{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[1,2,3],g:0,d:5,b:[7,6]},{h:[0,1],b:[7,6]},{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[3,4],b:[5]}][st.m],cote=D.g!=null;
  const mw=cote?760:1040,mh=mw*520/600,mx=(W-mw)/2,rh=(H-Y-100-mh-2*G)/2,my=Y+rh+G;
  const pastille=(n,X,Yy,r)=>{x.beginPath();x.arc(X,Yy,r,0,7);x.fillStyle='#ffd23f';x.fill();x.lineWidth=4;x.strokeStyle='#12301f';x.stroke();texte(n,X,Yy+r*.36,`800 ${r*1.05}px Nunito,sans-serif`,'#12301f')};
  const cell=async(i,X,Yy,w,h)=>{const ih=h-52;x.save();x.beginPath();x.roundRect(X,Yy,w,ih,26);x.clip();
@@ -250,7 +277,7 @@ async function souvenir(){
  for(const i of A){const s=S[i];x.font=`800 ${21*z}px Nunito,sans-serif`;x.textAlign='left';x.lineJoin='round';x.lineWidth=5*z;x.strokeStyle='#2c7a4b';x.strokeText(s.n,mx+s.lx*z,my+s.ly*z);x.fillStyle='#fff';x.fillText(s.n,mx+s.lx*z,my+s.ly*z)}
  for(const i of A)pastille(A.indexOf(i)+1,mx+S[i].x*z,my+S[i].y*z,21*z);
  x.restore();
- texte(M[st.m][0].replace(', ',' de ')+(st.ok.includes(FIN)?', et le mot magique : COURAGE !':''),W/2,H-48,'800 40px Grandstander,sans-serif','#c9341c');
+ texte(M[st.m][0].replace(', ',' de ')+(st.ok.includes(FIN)?', et le mot magique : Sésame !':''),W/2,H-48,'800 40px Grandstander,sans-serif','#c9341c');
  const b=await jpeg(c,.9);if(page)URL.revokeObjectURL(page.url);
  page={url:URL.createObjectURL(b),jpg:new File([b],'mon-aventure.jpg',{type:'image/jpeg'}),pdf:new File([await pdf(b,W,H)],'mon-aventure-A4.pdf',{type:'application/pdf'})};
  dire(CADRE?'Garde ton doigt appuyé sur l’image pour l’enregistrer.':'');

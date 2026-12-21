@@ -16,3 +16,10 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 
 - Nord en haut.
 - Le tracé va de la première à la dernière étape. Ne pas dessiner le retour au départ.
+
+## Énigmes
+
+- Les baser sur ce qu'on voit sur place : compter les éléments d'un monument, lire une inscription, observer un détail.
+- Vérifier la réponse sur une source ou une photo avant de l'écrire. L'indice doit permettre de répondre même si l'accès est fermé.
+- Ne jamais afficher une réponse sans que l'enfant la demande.
+- `vincennes/enigmes-animaux.md` garde la première série (animaux), appréciée : la réutiliser plutôt que la supprimer.
