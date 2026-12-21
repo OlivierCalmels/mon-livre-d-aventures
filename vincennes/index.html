@@ -60,6 +60,7 @@ header p{margin:10px 0 12px;max-width:62ch}
 .won b{font:800 46px/68px Grandstander,sans-serif;width:64px;height:64px;flex:none;text-align:center;background:var(--sun);color:#12301f;border-radius:16px;transform:rotate(-5deg)}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
+.rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0;font-weight:800}
 .bag{background:var(--sun);color:#12301f;padding:16px}
 .bag .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .bag h2{font-size:23px}
@@ -70,7 +71,7 @@ header p{margin:10px 0 12px;max-width:62ch}
 .par{padding:36px 16px 48px}.par h2{font-size:32px;margin-bottom:18px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
 .cols h3{font-size:21px;margin-bottom:8px}ul{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
-details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}summary{font-weight:800;min-height:44px;cursor:pointer}
+.par details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}summary{font-weight:800;min-height:44px;cursor:pointer}
 </style>
 <section class="par"><div class="in"><h2>Pour l'adulte qui accompagne</h2><div class="cols">
 <div><h3>Avant de partir</h3><ul>
@@ -109,7 +110,7 @@ const S=[
 {n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',x:330,y:112,lx:360,ly:78,a:'ROI',t:'EIROLN',
  s:'La grosse tour s’appelle le donjon. Elle mesure 52 mètres. Charles V y habitait il y a plus de 600 ans, entouré de fossés profonds.',
  q:'J’habite un château et je porte une couronne.\nAux échecs, si on m’attrape, la partie est finie.\nEt je me cache dans une galette en janvier !\nQui suis-je ?',h:'Ma femme est la reine.',
- m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ? (Le rocher, de 13 m.)',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
+ m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ?',rep:'Le rocher, de 13 mètres !',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
 {n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',x:520,y:205,lx:446,ly:262,a:'ARBRE',t:'RBOAERT',
  s:'Des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits », parce qu’ils voulaient rester modestes. Le lac a trois îles.',
  q:'J’ai un pied mais pas de chaussure.\nJe m’habille en été et beaucoup d’entre nous se déshabillent en hiver.\nLes oiseaux logent chez moi.\nQui suis-je ?',h:'Regarde autour de toi : il y en a des milliers dans le bois.',
@@ -153,7 +154,7 @@ function panel(){
  if(done){
   h+=last?`<div class="won"><b>★</b><h2 style="margin:0">COURAGE !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won"><b>${s.a[0]}</b><p style="margin:0">Bravo, c’était <strong>${s.a}</strong> ! La lettre <strong>${s.a[0]}</strong> file dans ta sacoche.</p></div>`;
-  h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep" ${st.mi.includes(i)?'open':''}><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A[pos+1],skip=j!==i+1;
    h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}${j===7&&skip?' '+S[6].r:''}</p><div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${s.ll}&destination=${S[j].ll}&travelmode=bicycling">Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
