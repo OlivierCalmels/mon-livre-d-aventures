@@ -26,6 +26,10 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 - `index.html` : accueil, choix des aventures et conseils pour l'adulte. Si une aventure est commencée, il y renvoie directement.
 - `vincennes/` : la page de jeu, avec la carte et l'énigme en cours. Chaque promenade a sa progression et ses photos.
 
+## Réalité augmentée
+
+À la dernière étape, `tresor()` affiche un coffre par-dessus la caméra, placé avec le gyroscope. Safari sur iPhone n'a pas WebXR : c'est donc fait sans bibliothèque, et cela marche hors ligne.
+
 ## Ajouter un lieu
 
 1. Copier `vincennes/` sous un autre nom et changer les étapes `S`, les promenades `M`, la clé `K` et le nom du dossier dans `livre-en-cours`.

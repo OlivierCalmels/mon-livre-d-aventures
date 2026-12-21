@@ -25,8 +25,8 @@ try{
 <link rel="stylesheet" href="fonts/polices.css"><link rel="stylesheet" href="impression.css" media="print">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650);--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot)}
-*{box-sizing:border-box;min-width:0}html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
 h1,h2,h3{font-family:Grandstander,Nunito,sans-serif;line-height:1.1;margin:0}p{margin:0 0 .8em}[hidden]{display:none!important}
 a{color:inherit}ul,ol{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
 .b{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:800 17px/1.2 Nunito,sans-serif;min-height:48px;padding:11px 18px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
@@ -34,10 +34,10 @@ a{color:inherit}ul,ol{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .in{max-width:1080px;margin:auto}
 /* accueil */
-#accueil{min-height:100vh;min-height:100svh;background:var(--wood);color:#fff;padding:72px 20px 32px;display:grid;align-content:center}
-#accueil .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-#accueil h1{font-size:clamp(40px,7vw,68px)}#accueil p{font-size:19px;margin:14px 0 24px;max-width:30em}
-#accueil svg{display:block;width:100%;height:auto}
+#v-accueil{min-height:100vh;min-height:100svh;background:var(--wood);color:#fff;padding:72px 20px 32px;display:grid;align-content:center}
+#v-accueil .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+#v-accueil h1{font-size:clamp(40px,7vw,68px)}#v-accueil p{font-size:19px;margin:14px 0 24px;max-width:30em}
+#v-accueil svg{display:block;width:100%;height:auto}
 .act{display:grid;gap:12px;max-width:380px}.act .f{background:var(--sun);color:#12301f;border-color:var(--sun);font-size:21px;min-height:60px}.act .b:not(.f){color:#fff;border-color:#fff}
 /* autres vues */
 .vue{padding:12px 16px 48px}.bar{display:flex;align-items:center;gap:12px;min-height:46px;padding-right:58px;margin-bottom:22px}.bar h1{font-size:28px}
@@ -52,11 +52,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 .jauge{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.jauge i{display:block;height:100%;background:var(--hot)}
 .pro .bas{margin-top:auto;display:grid;gap:9px}.pro small{font-size:15px;font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-bottom:34px}.cols h3{font-size:22px;margin-bottom:8px}
-#conseils h2{font-size:30px;margin-bottom:16px}summary{font-weight:800;min-height:46px;cursor:pointer}
-@media(max-width:760px){#accueil .in{grid-template-columns:minmax(0,1fr)}#accueil{padding:64px 20px 20px}#accueil .in{gap:14px}#accueil p{margin:8px 0 16px}#accueil svg{max-width:min(420px,38svh);margin:auto}#accueil .tx{order:2}}
-@media print{.act,.ret,.bas .b{display:none!important}.vue,#accueil{padding:0!important}.pro svg{background:#2c7a4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pro article{border:1px solid #999;break-inside:avoid}.cols{display:block}.cols>div{margin-bottom:8mm}}
+#v-conseils h2{font-size:30px;margin-bottom:16px}summary{font-weight:800;min-height:46px;cursor:pointer}
+@media(max-width:760px){#v-accueil .in{grid-template-columns:minmax(0,1fr)}#v-accueil{padding:64px 20px 20px}#v-accueil .in{gap:14px}#v-accueil p{margin:8px 0 16px}#v-accueil svg{max-width:min(420px,38svh);margin:auto}#v-accueil .tx{order:2}}
+@media print{.act,.ret,.bas .b{display:none!important}.vue,#v-accueil{padding:0!important}.pro svg{background:#2c7a4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pro article{border:1px solid #999;break-inside:avoid}.cols{display:block}.cols>div{margin-bottom:8mm}}
 </style></head><body>
-<main id="accueil"><div class="in">
+<main id="v-accueil"><div class="in">
 <div class="tx"><h1>Mon livre d'aventures</h1><p>Des balades à énigmes. Choisis un chapitre, prends ton vélo et ouvre l'œil&nbsp;!</p>
 <div class="act"><a class="b f" href="#aventures">Lancer une aventure</a><a class="b" href="#conseils">Conseils pour l'adulte</a></div></div>
 <svg viewBox="0 0 400 290" role="img" aria-label="Un livre ouvert d'où sortent un château, des arbres et un vélo">
@@ -69,20 +69,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 <g fill="#bfe58f"><path d="M88 74 122 132H54z"/><path d="M88 106 128 176H48z"/><path d="M314 84 344 136h-60z"/><path d="M314 112 350 172h-72z"/></g><path d="M83 176h10v16H83zM309 172h10v14h-10z" fill="#6b4a2b"/>
 <g fill="none" stroke="#12301f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="262" cy="222" r="17"/><circle cx="318" cy="222" r="17"/><path d="M262 222 280 196h28l-18 26zM280 196l10 26M318 222 304 186h12M273 188h14" stroke="#c9341c"/></g></svg>
 </div></main>
-<section class="vue" id="aventures" hidden><div class="in"><div class="bar"><a class="ret" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Quelle aventure&nbsp;?</h1></div><div id="lieux"></div></div></section>
-<section class="vue" id="conseils" hidden><div class="in"><div class="bar"><a class="ret" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Pour l'adulte</h1></div>
+<section class="vue" id="v-aventures" hidden><div class="in"><div class="bar"><a class="ret" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Quelle aventure&nbsp;?</h1></div><div id="lieux"></div></div></section>
+<section class="vue" id="v-conseils" hidden><div class="in"><div class="bar"><a class="ret" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Pour l'adulte</h1></div>
 <div class="cols">
 <div><h3>Avant de partir</h3><ul>
-<li>Glissez un petit trésor dans votre sac&nbsp;: il «&nbsp;apparaîtra&nbsp;» à la dernière étape.</li>
+<li>Rien à préparer pour le trésor&nbsp;: un coffre apparaît sur l'écran à la dernière étape. Vous pouvez aussi glisser une petite surprise dans votre sac.</li>
 <li>Emportez eau, goûter, gants et une batterie bien chargée.</li>
 <li>En décembre, il fait nuit vers 17&nbsp;h. Partez au plus tard à 13&nbsp;h&nbsp;30 pour la plus longue promenade.</li></ul></div>
 <div><h3>À vélo avec un enfant</h3><ul>
 <li>Le casque est obligatoire avant 12 ans. Avant 8 ans, un enfant peut rouler au pas sur le trottoir.</li>
 <li>Traversez les routes ouvertes aux voitures à pied, vélo à la main.</li></ul></div>
 <div><h3>Le téléphone</h3><ul>
+<li>Le jeu commence par le trajet jusqu'au départ. Touchez «&nbsp;Je suis arrivée&nbsp;» sur place pour voir la première énigme.</li>
 <li>Le jeu se rouvre là où vous l'avez laissé. La flèche en haut à gauche ramène au choix des aventures.</li>
 <li>Les itinéraires s'ouvrent dans Google Maps, à vélo, depuis votre position. Ils demandent du réseau, même si le jeu est hors ligne.</li>
 <li>La boussole montre la direction et la distance à vol d'oiseau, même sans réseau. Acceptez l'accès aux mouvements et à la position. Arrêtez-vous pour la regarder.</li>
+<li>À la fin, un coffre apparaît en réalité augmentée. Acceptez la caméra et les mouvements. Votre enfant tourne sur place&nbsp;: restez à côté, loin de l'eau. L'image de la caméra n'est ni envoyée ni gardée, sauf si vous prenez la photo.</li>
 <li>Les photos restent dans le jeu, sur ce téléphone. Pour les avoir aussi dans Photos&nbsp;: «&nbsp;Enregistrer dans Photos&nbsp;», puis «&nbsp;Enregistrer l'image&nbsp;».</li></ul></div></div>
 <h2>Bois de Vincennes</h2><div class="cols">
 <div><h3>Sur le parcours</h3><ul>
@@ -116,14 +118,14 @@ const PAUSE=10,ALLURES=[['À vélo, enfant',8],['À vélo électrique',16],['À 
 const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
 const $=i=>document.getElementById(i),etat=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lieux=()=>{$('lieux').innerHTML=LIEUX.map(l=>`<section class="lieu"><h2>${l.nom}</h2><p>${l.texte}</p><div class="pro">${l.promenades.map(p=>{
- const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
+ const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(s.parti||n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
  return `<article><svg viewBox="0 30 600 460" aria-hidden="true">${l.decor}<path d="M${pts.map((q,k)=>(p.etapes[k]===6&&p.etapes[k-1]===1?'262 340L':'')+q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
  <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape et le retour au départ.</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
  <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`}).join('')}</div></section>`).join('')};
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;
  if(b.dataset.sur)location.href=b.dataset.u;else{b.dataset.sur=1;b.textContent='Effacer les réponses et les photos ?'}});
 const vue=()=>{const v=['aventures','conseils'].find(x=>'#'+x===location.hash)||'accueil';
- for(const x of['accueil','aventures','conseils'])$(x).hidden=x!==v;if(v==='aventures')lieux();scrollTo(0,0)};
+ for(const x of['accueil','aventures','conseils'])$('v-'+x).hidden=x!==v;if(v==='aventures')lieux();scrollTo(0,0)};
 addEventListener('hashchange',vue);addEventListener('pageshow',e=>{if(e.persisted)vue()});vue();
 }
 </script><script src="parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script></body></html>

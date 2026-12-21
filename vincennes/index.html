@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--tree:light-dark(#1f6239,#0f3420);--water:light-dark(#8ad6f2,#2f7fa3);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot);--line:light-dark(#b5d39a,#3a6650)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
 h1,h2,h3{font-family:Grandstander,Nunito,sans-serif;line-height:1.08;margin:0}p{margin:0 0 .8em}
 button,.go{font:800 17px/1.2 Nunito,sans-serif;min-height:46px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
@@ -31,7 +31,7 @@ a{color:inherit}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-html,body{min-height:100%}body{background:var(--wood)}
+html{background:var(--wood)}body{background:var(--wood)}
 header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .in{max-width:1180px;margin:auto}
 .bar{display:flex;align-items:center;gap:12px;min-height:46px;padding-right:58px}h1{font-size:28px}
@@ -80,6 +80,18 @@ figure{margin:0}figure img{display:block;width:100%;aspect-ratio:1;object-fit:co
 #al-page img{display:block;width:100%;max-width:520px;margin-bottom:16px;border:2px solid var(--line)}
 </style>
 <section id="album" hidden><div class="in"><h2>Notre album</h2><div id="al-ph"></div><div id="al-page"></div><div class="acts" id="al-act"></div><p class="msg" id="al-msg" role="status"></p></div></section>
+<style>
+#ra{position:fixed;inset:0;z-index:2000;overflow:hidden;background:linear-gradient(#123f57,#2c7a4b 60%,#12301f);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#ra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ra-c{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px;padding:0;border:0;background:none;will-change:transform}#ra-c svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 10px rgb(0 0 0/.45))}
+#ra .c-o{display:none}#ra.ouvert .c-o{display:inline}#ra.ouvert .c-f{display:none}
+#ra.ouvert .piece{animation:saute 1.6s ease-out infinite}@keyframes saute{from{transform:translateY(0);opacity:1}to{transform:translateY(-95px);opacity:0}}
+#ra-t{position:absolute;inset:auto 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;text-align:center}
+#ra-m{margin:0;padding:12px 16px;border-radius:16px;background:rgb(8 32 20/.82);font-weight:800;font-size:19px;max-width:30em}
+#ra-f{position:absolute;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:var(--sun);display:grid;place-items:center}#ra-f svg{width:34px;fill:none;stroke:#12301f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}#ra-f.g{left:12px}#ra-f.d{right:12px}#ra-f.d svg{transform:scaleX(-1)}
+#ra-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;background:#fff;color:#12301f;border-color:#12301f}
+</style>
+<div id="ra" role="dialog" aria-label="Chercher le coffre avec la caméra" hidden><video playsinline muted autoplay></video><button id="ra-c" aria-label="Le coffre"></button><div id="ra-f" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div><button id="ra-x">Fermer</button><div id="ra-t"><p id="ra-m" role="status"></p><button id="ra-p" class="main" hidden>Prendre la photo</button></div></div>
 <script>
 {
 const S=[
@@ -125,9 +137,9 @@ const M=[['Le grand tour, 10 km',[0,1,2,3,4,5,6,7],'grand-tour'],['La route du c
 const FINALE={a:'SESAME',t:'MESAES',
  q:'Remets toutes tes lettres dans l’ordre.\nDans un vieux conte, Ali Baba dit ce mot devant un rocher.\nEt le rocher s’ouvre sur une grotte pleine d’or !\nQuel est le mot magique ?',h:'« … , ouvre-toi ! » Il commence par SE.'};
 const FINS={7:{s:'Te voilà au petit temple rond. En dessous, il y a une grotte et une cascade. C’est là que le vieux garde du bois a caché son trésor. Mais il faut le mot magique…',
-  m:'Descends vers la grotte avec l’adulte. Dis tout haut « Sésame, ouvre-toi ! », puis ferme les yeux…'},
+  m:'Approche-toi de la grotte avec l’adulte. Dis tout haut « Sésame, ouvre-toi ! », puis touche le bouton. Le coffre est tout près…'},
  4:{s:'Autrefois, des moines vivaient ici. Le vieux garde du bois a caché son trésor tout près de leur lac. Mais il faut le mot magique…',
-  m:'Choisis le plus gros arbre près du lac et pose ta main dessus. Dis tout haut « Sésame, ouvre-toi ! », puis ferme les yeux…'}};
+  m:'Choisis le plus gros arbre près du lac et pose ta main dessus. Dis tout haut « Sésame, ouvre-toi ! », puis touche le bouton. Le coffre est tout près…'}};
 const $=i=>document.getElementById(i),K='mot-perdu-v1';
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 {const o=lire(K);if(o&&Array.isArray(o.ok)){if(!lire(K+'-'+(o.m||0)))ecrire(K+'-'+(o.m||0),o);ecrire(K+'-dernier',o.m||0);localStorage.removeItem(K)}} // ancienne version : une seule progression
@@ -143,7 +155,7 @@ const FIN=M[NUM][1].at(-1),AVANT=M[NUM][1].slice(0,-1);Object.assign(S[FIN],FINA
 const JETONS=[...FINALE.t,...(AVANT.length>6?'!':'')],don=i=>{const k=AVANT.indexOf(i),n=JETONS.length/AVANT.length;return JETONS.slice(k*n,k*n+n)};
 let st={c:M[NUM][1][0],ok:[],mi:[],h:[],w:[]},w=[],msg='',sure=0,pmsg='',voir=ordre==='album';
 {const o=lire(CK);if(o&&Array.isArray(o.ok)){st={...st,...o};if(o.v===2)w=st.w;else st.h=[]}}
-st.m=NUM;st.v=2;
+st.m=NUM;st.v=2;st.parti??=st.ok.length+st.h.length+w.length>0;
 const save=()=>{st.w=w;ecrire(CK,st)};
 const act=()=>M[st.m][1],ready=()=>AVANT.every(i=>st.ok.includes(i));
 // iPhone : lien propre à l'appli Google Maps, car elle ignore le mode vélo des liens web.
@@ -172,13 +184,17 @@ function map(){
  $('map').innerHTML=scene()+`${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${act().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`;
 }
 const photo=i=>`<div class="box"><h3>La photo souvenir</h3>${ph[i]?`<img class="ph" src="${ph[i].url}" alt="Ta photo de l’étape">`:'<p>Étape réussie, ça mérite une photo !</p>'}${pmsg?`<p class="msg">${pmsg}</p>`:''}<div class="acts"><label class="go">${ph[i]?'Changer la photo':'Prendre une photo'}<input type="file" id="cam" accept="image/*"></label>${ph[i]&&!CADRE?'<button data-sv>Enregistrer dans Photos</button>':''}</div></div>`;
+// Avant la première énigme : rejoindre le départ.
+const depart=()=>{const i=act()[0],s=S[i];return`<p class="k">Avant de commencer</p><h2>En route vers le départ</h2><p>Le vieux garde du bois a perdu son mot magique. Ses lettres se sont envolées autour des lacs et du château. Retrouve-les toutes !</p>
+ <p class="q">Rendez-vous à ${s.p.startsWith('l’')||s.p.startsWith('la ')?s.p:s.p.replace(/^le /,'au ').replace('à au','au')}.</p><div class="acts"><a class="go" ${nav(s)}>Ouvrir l’itinéraire</a><button data-bou="${i}">Boussole</button><button data-parti>Je suis arrivée !</button></div><div id="bou"></div><p class="sac">La première énigme t’attend là-bas.</p>`};
 function panel(){
+ if(!st.parti){$('panel').innerHTML=depart().replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');return}
  const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN;
  let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2><p>${s.s}</p>`;
  if(done){
   h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;
-  h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?(Object.keys(ph).length?'<button class="main" data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A[pos+1],skip=!s.r||j!==(s.vers??(i+1)%8);
    h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
@@ -186,7 +202,7 @@ function panel(){
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
-  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===A[0]?`<a class="go" ${nav(s)}>Aller au départ</a><button data-bou="${i}">Boussole</button>`:''}</div><div id="bou"></div>`}
+  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>`}
  if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>st.ok.includes(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
  $('panel').innerHTML=h.replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');
 }
@@ -198,6 +214,8 @@ const win=()=>{if(!st.ok.includes(st.c))st.ok.push(st.c);w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
  if('bou'in d)return boussole(+d.bou);
+ if('parti'in d){st.parti=true;return goto(act()[0])}
+ if('ra'in d)return tresor();
  if('sv'in d)return donnerPhoto(st.c);
  if('souv'in d)return souvenir();
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
@@ -258,6 +276,60 @@ function donner(f){
  if(MOBILE&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const donnerPhoto=i=>donner(new File([ph[i].o||ph[i].b],`aventure-${i+1}.jpg`,{type:(ph[i].o||ph[i].b).type}));
+
+// --- Le coffre : caméra + gyroscope, sans bibliothèque ni réseau ---
+// Le coffre reste dans une direction fixe autour de l'enfant. Sans capteur, on glisse le doigt pour tourner.
+const pieces=(a,c)=>a.map(([x,y,q])=>`<g transform="translate(${x} ${y})"><circle class="${c}" r="${q}" fill="#ffd23f" stroke="#b7791f" stroke-width="3"/></g>`).join('');
+const caisse='<path d="M28 118h144v58q0 8-8 8H36q-8 0-8-8z" fill="#8a4b22"/><path d="M28 118h20v66H36q-8 0-8-8zM152 118h20v58q0 8-8 8h-12z" fill="#e0a92e"/><path d="M48 140h104M48 162h104" stroke="#6d3717" stroke-width="4"/>';
+const FERME=`<path d="M28 114q0-50 72-50t72 50z" fill="#a4592a"/><path d="M28 114q0-34 20-43v43zM172 114q0-34-20-43v43z" fill="#e0a92e"/>${caisse}<path d="M24 108h152v14H24z" fill="#e0a92e"/><rect x="84" y="100" width="32" height="38" rx="6" fill="#ffd23f" stroke="#12301f" stroke-width="4"/><path d="M100 114v12" stroke="#12301f" stroke-width="6" stroke-linecap="round"/>`;
+const OUVERT=`<defs><linearGradient id="ray" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe68a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe68a" stop-opacity="0"/></linearGradient></defs><path d="M100 110 8 0 34-22zM100 110 58-34 88-40zM100 110 112-40 142-34zM100 110 166-22 192 0z" fill="url(#ray)"/><path d="M34 100 44 44q56-26 112 0l10 56z" fill="#6d3717"/><path d="M34 100 44 44q9-4 18-7l-6 63zM166 100 156 44q-9-4-18-7l6 63z" fill="#e0a92e"/><path d="M36 120q14-34 64-34t64 34z" fill="#ffd23f"/>${pieces([[62,108,11],[86,98,12],[112,96,12],[138,107,11],[100,112,12]],'')}<path d="M100 70l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ff6b4a" stroke="#12301f" stroke-width="2.5"/>${pieces([[70,92,9],[100,84,9],[130,92,9]],'piece')}${caisse}`;
+const coffre=(o,n=200)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 200 240" width="${n}" height="${n*1.2}">${o?OUVERT.replace(/<g transform="[^"]+"><circle class="piece"[^>]+><\/g>/g,''):FERME}</svg>`;
+const ra=$('ra'),raV=ra.querySelector('video'),raC=$('ra-c');
+raC.innerHTML=`<svg viewBox="0 0 200 200"><g class="c-f">${FERME}</g><g class="c-o">${OUVERT}</g></svg>`;
+let raS=null,raR=null,raAz=null,raXY=[0,0],raVu=false,raYaw=0,raPi=0,raCap=false,raN=0;
+// Matrice téléphone → monde : x est, y nord, z haut.
+const matrice=(a,b,c)=>{a*=RAD;b*=RAD;c*=RAD;const A=Math.cos(a),B=Math.cos(b),C=Math.cos(c),X=Math.sin(a),Y=Math.sin(b),Z=Math.sin(c);
+ return[[A*C-X*Y*Z,-X*B,A*Z+X*Y*C],[X*C+A*Y*Z,A*B,X*Z-A*Y*C],[-B*Z,Y,B*C]]};
+function raPlacer(M){
+ if(raAz==null)raAz=Math.atan2(-M[0][2],-M[1][2])+(raCap?140:120)*RAD; // derrière l'enfant, à sa droite
+ const e=-3*RAD,v=[Math.sin(raAz)*Math.cos(e),Math.cos(raAz)*Math.cos(e),Math.sin(e)];
+ let[x,y,z]=[0,1,2].map(k=>M[0][k]*v[0]+M[1][k]*v[1]+M[2][k]*v[2]);
+ const g=(screen.orientation?.angle??0)*RAD;if(raCap&&g)[x,y]=[x*Math.cos(g)+y*Math.sin(g),y*Math.cos(g)-x*Math.sin(g)];
+ const f=innerHeight*.9;raVu=z<-.25;const X=x/-z*f,Y=-y/-z*f,cote=innerWidth/2;
+ raXY=[X,Y];const la=raVu&&Math.abs(X)<cote&&Math.abs(Y)<innerHeight/2;
+ raC.style.visibility=raVu?'visible':'hidden';if(raVu)raC.style.transform=`translate(${X}px,${Y}px)`;
+ $('ra-f').hidden=la;$('ra-f').className=x<0?'g':'d';
+ if(!ra.classList.contains('ouvert'))$('ra-m').textContent=la?'Le voilà ! Touche le coffre.':raCap?'Reste sur place, loin de l’eau. Tourne sur toi-même pour trouver le coffre.':'Glisse ton doigt sur l’écran pour chercher le coffre.'}
+const raOri=e=>{if(e.alpha==null||e.beta==null)return;if(!raCap){raCap=true;raAz=null}raPlacer(matrice(e.alpha,e.beta,e.gamma))};
+const raMain=()=>raPlacer(matrice(raYaw,90+raPi,0));
+function raFermer(){raN++;removeEventListener('deviceorientation',raOri);raS?.getTracks().forEach(p=>p.stop());raS=raV.srcObject=null;ra.hidden=true;draw()}
+async function tresor(){
+ arreter();const n=++raN;ra.classList.remove('ouvert');$('ra-p').hidden=true;ra.hidden=false;
+ raAz=null;raCap=false;raYaw=raPi=0;raMain();
+ // Les deux autorisations doivent partir du même appui.
+ const o=typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission?DeviceOrientationEvent.requestPermission().catch(()=>{}):null;
+ const c=navigator.mediaDevices?.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).catch(()=>null);
+ await o;if(n!==raN)return;addEventListener('deviceorientation',raOri);
+ const s=await c;if(n!==raN)return s?.getTracks().forEach(p=>p.stop());
+ if(s){raS=s;raV.srcObject=s;raV.play().catch(()=>{})}}
+let raD=null;
+ra.addEventListener('pointerdown',e=>{raD=[e.clientX,e.clientY]});
+ra.addEventListener('pointermove',e=>{if(!raD||raCap)return;raYaw+=(e.clientX-raD[0])*.25;raPi=Math.max(-50,Math.min(50,raPi+(e.clientY-raD[1])*.15));raD=[e.clientX,e.clientY];raMain()});
+for(const n of['pointerup','pointercancel'])ra.addEventListener(n,()=>{raD=null});
+$('ra-x').addEventListener('click',raFermer);
+raC.addEventListener('click',()=>{if(ra.classList.contains('ouvert'))return;ra.classList.add('ouvert');if(!st.mi.includes(FIN))st.mi.push(FIN);save();
+ $('ra-m').textContent='Bravo ! Le trésor du garde est à toi.';$('ra-p').hidden=false});
+$('ra-p').addEventListener('click',async()=>{
+ $('ra-p').disabled=true;
+ try{const k=2,W=innerWidth*k,H=innerHeight*k,c=toile(W,H),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#123f57');g.addColorStop(.6,'#2c7a4b');g.addColorStop(1,'#12301f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(raS&&raV.videoWidth){const q=Math.max(W/raV.videoWidth,H/raV.videoHeight),a=raV.videoWidth*q,b=raV.videoHeight*q;x.drawImage(raV,(W-a)/2,(H-b)/2,a,b)}
+  const[X,Y]=raXY,vu=raVu; // position au moment de l'appui
+  if(vu){const m=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(coffre(true,500)));x.drawImage(m,W/2+(X-125)*k,H/2+(Y-175)*k,250*k,300*k)}
+  const b=await jpeg(c,.92);raFermer();await ajouter(FIN,new File([b],'coffre.jpg',{type:'image/jpeg'}))
+ }catch(e){$('ra-m').textContent='La photo n’a pas marché. Essaie encore.'}
+ $('ra-p').disabled=false});
+addEventListener('pagehide',()=>{if(!ra.hidden)raFermer()});
 
 // --- Page souvenir A4 (200 points par pouce) ---
 let page=null;
