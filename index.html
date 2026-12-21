@@ -78,6 +78,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 <div><h3>Sur le parcours</h3><ul>
 <li>Départ près du métro Porte Dorée, sauf pour la boucle côté Saint-Maur, qui commence à l'obélisque.</li>
 <li>Depuis le centre de Saint-Maur, ajoutez environ 5 à 6&nbsp;km à l'aller comme au retour, soit 40&nbsp;min à chaque fois pour un enfant. Cela fait près de 20&nbsp;km et 4&nbsp;h en tout&nbsp;: en décembre, partez avant 12&nbsp;h&nbsp;30.</li>
+<li>La carte a le nord en haut. Elle est simplifiée&nbsp;: le lac Daumesnil y est agrandi pour séparer les étapes.</li>
 <li>Distances et durées sont estimées (enfant à vélo&nbsp;: 8&nbsp;km/h, vélo électrique&nbsp;: 16&nbsp;km/h, à pied&nbsp;: 3,5&nbsp;km/h), et le parcours n'a pas été testé sur le terrain.</li>
 <li>Autour de l'obélisque, évitez l'anneau cyclable, où des cyclistes sportifs roulent vite.</li>
 <li>Sur l'île, descendez de vélo&nbsp;: sentiers étroits, piétons, et l'eau tout près.</li></ul></div>
@@ -91,8 +92,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 // Ajouter un lieu = ajouter une entrée. num, slug et etapes suivent le tableau M de la page du lieu.
 const LIEUX=[{nom:'Bois de Vincennes',dossier:'vincennes/',cle:'mot-perdu-v1',
  texte:'Le vieux garde du bois a perdu son mot magique. Ses lettres se sont envolées autour des lacs et du château. En selle : retrouve-les toutes !',
- points:[[60,345],[200,236],[150,92],[330,112],[520,205],[385,312],[292,440],[160,392]],
- decor:'<path d="M225 330Q262 385 214 432 150 480 82 440 34 400 76 352 140 292 225 330Z" fill="#8ad6f2"/><ellipse cx="112" cy="106" rx="42" ry="24" fill="#8ad6f2"/><path d="M548 158q38 30 14 72-22 24-42-4-10-52 28-68z" fill="#8ad6f2"/><path d="M112 384q46-34 96 2 6 30-44 34-56 0-52-36z" fill="#1f6239"/>',
+ // Mêmes positions que x et y dans la page du lieu : nord en haut.
+ points:[[50,275],[160,262],[250,70],[360,92],[545,190],[440,246],[178,460],[190,370]],
+ decor:'<path d="M62 306Q104 276 152 292 214 286 232 340 246 402 200 424 130 442 82 408 34 362 62 306Z" fill="#8ad6f2"/><ellipse cx="214" cy="84" rx="40" ry="22" fill="#8ad6f2"/><path d="M573 143q38 30 14 72-22 24-42-4-10-52 28-68z" fill="#8ad6f2"/><path d="M134 374q46-34 90 2 6 26-42 30-52 0-48-32z" fill="#1f6239"/>',
  promenades:[
   {num:2,slug:'tour-du-lac',nom:'Le tour du lac',km:3,t:'Le lac, le Grand Rocher, la pagode et le petit temple. Idéal pour commencer.',etapes:[0,1,6,7]},
   {num:1,slug:'route-du-chateau',nom:'La route du château',km:8,t:'Le tour du lac, plus le château et l’obélisque.',etapes:[0,1,2,3,5,6,7]},
@@ -104,7 +106,7 @@ const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=
 const $=i=>document.getElementById(i),etat=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lieux=()=>{$('lieux').innerHTML=LIEUX.map(l=>`<section class="lieu"><h2>${l.nom}</h2><p>${l.texte}</p><div class="pro">${l.promenades.map(p=>{
  const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
- return `<article><svg viewBox="0 60 600 420" aria-hidden="true">${l.decor}<path d="M${[...pts,pts[0]].map(q=>q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
+ return `<article><svg viewBox="0 30 600 460" aria-hidden="true">${l.decor}<path d="M${[...pts,pts[0]].map((q,k)=>(p.etapes[k]===6&&p.etapes[k-1]===1?'262 340L':'')+q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
  <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape.</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
  <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`}).join('')}</div></section>`).join('')};
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;
