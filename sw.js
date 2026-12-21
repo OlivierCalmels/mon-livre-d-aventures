@@ -35,7 +35,7 @@ async function peser() {
 // On télécharge tout avant d'écrire, pour que la copie ne mélange jamais deux versions.
 const telecharger = () => encours ??= (async () => {
   const reps = await Promise.all(FICHIERS.map(async f => {
-    const r = await fetch(f, { cache: 'no-cache', signal: AbortSignal.timeout(20000) });
+    const r = await fetch(f, { cache: 'no-cache', signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error(f);
     return [f, r.headers, await r.blob()];
   }));
@@ -57,6 +57,14 @@ async function depuisCache(k) {
   if (r) return r;
   if (!k.endsWith('/') && await c.match(k + '/')) return Response.redirect(k + '/');
 }
+// GitHub autorise le navigateur à garder chaque fichier 10 minutes sans rien redemander : une page
+// neuve pourrait alors tourner avec d'anciens scripts. « no-cache » l'oblige à repasser par ici.
+function frais(r) {
+  if (!r.ok) return r;
+  const headers = new Headers(r.headers);
+  headers.set('cache-control', 'no-cache');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers });
+}
 // Page inconnue ou absente de la copie.
 async function introuvable() {
   const r = await (await caches.open(CACHE)).match(new URL('404.html', self.registration.scope).href);
@@ -74,10 +82,10 @@ async function suivre(k, r) {
 self.addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  if (request.cache === 'reload') return; // bouton « Réparer » : directement au serveur
+  if (request.cache === 'reload') return; // bouton « Forcer rechargement » : directement au serveur
   const k = cle(request.url), page = request.mode === 'navigate';
 
-  e.respondWith((async () => {
+  e.respondWith((async () => frais(await (async () => {
     const copie = await depuisCache(k);
     if (await lireMode() === 'hors') return copie ?? introuvable();
 
@@ -94,7 +102,7 @@ self.addEventListener('fetch', e => {
     const bon = r && r.status < 500;
     lentJusqua = bon ? 0 : Date.now() + 30000;
     return bon ? r : copie;
-  })());
+  })()))());
 });
 
 self.addEventListener('message', e => e.waitUntil((async () => {
@@ -104,5 +112,5 @@ self.addEventListener('message', e => e.waitUntil((async () => {
     try { await telecharger(); } catch { erreur = maj || !(await complet()); }
   }
   if (mode === 'auto' || (mode === 'hors' && !erreur)) await ecrireMode(mode);
-  e.ports[0].postMessage({ mode: await lireMode(), erreur, complet: await complet(), taille: taille && await peser() });
+  e.ports[0]?.postMessage({ mode: await lireMode(), erreur, complet: await complet(), taille: taille && await peser() });
 })()));
