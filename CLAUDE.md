@@ -24,5 +24,6 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 - Les baser sur ce qu'on voit sur place : compter les éléments d'un monument, lire une inscription, observer un détail.
 - Ne pas faire compter les îles d'un lac. Pour un lieu sans monument, prendre un petit calcul ou une énigme sur un animal.
 - Vérifier la réponse sur une source ou une photo avant de l'écrire. L'indice doit permettre de répondre même si l'accès est fermé.
+- L'enfant peut être passager : les missions doivent se faire à pied, sans qu'il ait son propre vélo.
 - Ne jamais afficher une réponse sans que l'enfant la demande.
 - `vincennes/enigmes-animaux.md` garde la première série (animaux), appréciée : la réutiliser plutôt que la supprimer.
