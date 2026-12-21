@@ -87,7 +87,7 @@ header p{margin:10px 0 12px;max-width:62ch}
 <div><h3>À savoir sur place</h3><ul>
 <li>Tout se joue dehors et gratuitement. Le zoo et le château se visitent en plus, avec billet.</li>
 <li>La pagode n'ouvre que pour certaines fêtes. L'énigme se résout même portail fermé.</li>
-<li>Les liens d'itinéraire ouvrent Google Maps en mode vélo. Ils demandent du réseau, même quand le jeu est hors ligne.</li>
+<li>Les liens d'itinéraire ouvrent Google Maps en mode vélo, depuis votre position actuelle. Autorisez Google Maps à utiliser la position. Ils demandent du réseau, même quand le jeu est hors ligne.</li>
 <li>Le jeu retient l'étape, les réponses, les indices et les missions sur ce téléphone.</li>
 <li>Ce parcours n'a pas été testé sur le terrain&nbsp;: un passage peut être en travaux.</li></ul></div></div>
 <details><summary>Voir toutes les solutions</summary><ol id="sol"></ol></details>
@@ -133,6 +133,8 @@ let st={m:0,c:0,ok:[],mi:[],h:[],w:[]},w=[],msg='',arm=0,sure=0;
 try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.ok))st={...st,...o};w=st.w}catch(e){}
 const save=()=>{st.w=w;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const act=()=>M[st.m][1],has=i=>st.ok.includes(i)||!act().includes(i),ready=()=>[0,1,2,3,4,5,6].every(has);
+// Sans « origin », Google Maps part de la position actuelle ; dir_action lance le guidage.
+const nav=s=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.ll)}&travelmode=bicycling&dir_action=navigate`;
 const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v14h-6z" fill="#6b4a2b"/><path d="M0-34 17 2h-34z" fill="var(--tree)"/></g>`;
 function map(){
  const P=act().map(i=>S[i]),d='M'+[...P,S[0]].map(s=>s.x+' '+s.y).join('L');
@@ -156,13 +158,13 @@ function panel(){
    :`<div class="won"><b>${s.a[0]}</b><p style="margin:0">Bravo, c’était <strong>${s.a}</strong> ! La lettre <strong>${s.a[0]}</strong> file dans ta sacoche.</p></div>`;
   h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A[pos+1],skip=j!==i+1;
-   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}${j===7&&skip?' '+S[6].r:''}</p><div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${s.ll}&destination=${S[j].ll}&travelmode=bicycling">Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
+   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}${j===7&&skip?' '+S[6].r:''}</p><div class="acts"><a class="go" target="_blank" rel="noopener" href="${nav(S[j])}">Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
  else{
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
-  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===0?`<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.ll}">Point de départ</a>`:''}</div>`}
+  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}${i===0?`<a class="go" target="_blank" rel="noopener" href="${nav(s)}">Aller au départ</a>`:''}</div>`}
  $('panel').innerHTML=h;
 }
 function draw(){
