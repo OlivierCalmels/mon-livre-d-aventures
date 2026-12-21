@@ -9,3 +9,5 @@ Chaque promenade affiche toujours trois durées estimées, pauses comprises :
 - à pied : 3,5 km/h, à l'allure d'un enfant.
 
 Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.html` fait le calcul (`ALLURES`, `PAUSE`, `duree`) à partir de `km` et `etapes` : ne pas écrire de durée à la main. Préciser que ce sont des estimations.
+
+`km` compte toujours la boucle complète, retour au point de départ compris. Deux promenades sur le même circuit ont donc la même distance et les mêmes durées, quel que soit le départ.

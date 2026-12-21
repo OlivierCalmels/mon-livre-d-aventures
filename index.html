@@ -99,7 +99,7 @@ const LIEUX=[{nom:'Bois de Vincennes',dossier:'vincennes/',cle:'mot-perdu-v1',
   {num:2,slug:'tour-du-lac',nom:'Le tour du lac',km:3,t:'Le lac, le Grand Rocher, la pagode et le petit temple. Idéal pour commencer.',etapes:[0,1,6,7]},
   {num:1,slug:'route-du-chateau',nom:'La route du château',km:8,t:'Le tour du lac, plus le château et l’obélisque.',etapes:[0,1,2,3,5,6,7]},
   {num:0,slug:'grand-tour',nom:'Le grand tour',km:10,t:'Toutes les étapes, jusqu’au lac des Minimes.',etapes:[0,1,2,3,4,5,6,7]},
-  {num:3,slug:'boucle-saint-maur',nom:'La boucle côté Saint-Maur',km:9,t:'Toutes les étapes, pour qui vient de Saint-Maur ou de Joinville : départ à l’obélisque, arrivée au lac des Minimes, 1 km plus loin.',etapes:[5,6,7,0,1,2,3,4]}]}];
+  {num:3,slug:'boucle-saint-maur',nom:'La boucle côté Saint-Maur',km:10,t:'Le même circuit que le grand tour, pour qui vient de Saint-Maur ou de Joinville : départ à l’obélisque, dernière étape au lac des Minimes.',etapes:[5,6,7,0,1,2,3,4]}]}];
 // Durées estimées : trajet à la vitesse indiquée (km/h) + PAUSE minutes par étape, arrondi à 5 minutes.
 const PAUSE=10,ALLURES=[['À vélo, enfant',8],['À vélo électrique',16],['À pied',3.5]];
 const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
