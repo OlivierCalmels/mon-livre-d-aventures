@@ -141,7 +141,7 @@ const nav=s=>IOS?`href="comgooglemaps://?saddr=&daddr=${s.ll}&directionsmode=bic
 const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v14h-6z" fill="#6b4a2b"/><path d="M0-34 17 2h-34z" fill="var(--tree)"/></g>`;
 // Nord en haut. Positions tirées des coordonnées « ll », avec le lac Daumesnil agrandi pour rester lisible.
 // L'ordre ouest-est et nord-sud des étapes est exact : le garder si on déplace un point.
-const route=P=>'M'+[...P,P[0]].map((s,k,l)=>(s===S[6]&&l[k-1]===S[1]?'262 340L':'')+s.x+' '+s.y).join('L'); // du zoo à la pagode : par l'est du lac
+const route=P=>'M'+P.map((s,k,l)=>(s===S[6]&&l[k-1]===S[1]?'262 340L':'')+s.x+' '+s.y).join('L'); // tracé ouvert, sans retour au départ ; du zoo à la pagode : par l'est du lac
 function scene(){
  const g=(x,y,h)=>`<g transform="translate(${x} ${y})">${h}</g>`;
  return `<path d="M62 306Q104 276 152 292 214 286 232 340 246 402 200 424 130 442 82 408 34 362 62 306Z" fill="var(--water)"/><path d="M134 374q46-34 90 2 6 26-42 30-52 0-48-32z" fill="var(--tree)"/>
