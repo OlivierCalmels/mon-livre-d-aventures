@@ -28,7 +28,7 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 
 ## Réalité augmentée
 
-À la dernière étape, `tresor()` affiche un coffre par-dessus la caméra, placé avec le gyroscope. Safari sur iPhone n'a pas WebXR : c'est donc fait sans bibliothèque, et cela marche hors ligne.
+À la dernière étape, `tresor()` affiche un coffre par-dessus la caméra, placé avec le gyroscope. Safari sur iPhone n'a pas WebXR : c'est donc fait sans bibliothèque, et cela marche hors ligne. L'ouverture est une animation 3D calculée avec Blender (`coffre/coffre.mp4`, couleur en haut et transparence en bas), recomposée en WebGL par `capteurs.js`.
 
 ## Page admin
 
