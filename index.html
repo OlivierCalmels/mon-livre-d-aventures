@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 <h2>Bois de Vincennes</h2><div class="cols">
 <div><h3>Sur le parcours</h3><ul>
 <li>Départ près du métro Porte Dorée, sauf pour les deux boucles côté Saint-Maur, qui commencent à l'obélisque.</li>
-<li>Depuis le centre de Saint-Maur, ajoutez environ 5 à 6&nbsp;km à l'aller comme au retour, soit 40&nbsp;min à chaque fois pour un enfant. La grande boucle fait alors près de 20&nbsp;km et 4&nbsp;h en tout, la petite environ 16&nbsp;km et 2&nbsp;h&nbsp;30. En décembre, partez avant 12&nbsp;h&nbsp;30 pour la grande.</li>
+<li>Depuis Saint-Maur, Google Maps compte 25&nbsp;min à vélo pour chaque trajet. À l'allure d'un enfant, prévoyez plutôt 50&nbsp;min. Avec l'aller-retour, la petite boucle prend environ 2&nbsp;h&nbsp;50 et la grande 4&nbsp;h&nbsp;15. En décembre, partez de chez vous avant 13&nbsp;h&nbsp;30 pour la petite et avant 12&nbsp;h pour la grande.</li>
 <li>La carte a le nord en haut. Elle est simplifiée&nbsp;: le lac Daumesnil y est agrandi pour séparer les étapes.</li>
 <li>Distances et durées sont estimées (enfant à vélo&nbsp;: 8&nbsp;km/h, vélo électrique&nbsp;: 16&nbsp;km/h, à pied&nbsp;: 3,5&nbsp;km/h), et le parcours n'a pas été testé sur le terrain.</li>
 <li>L'obélisque est au milieu d'un rond-point&nbsp;: regardez-le depuis le bord. Tout près, évitez l'anneau cyclable, où des cyclistes sportifs roulent vite.</li>
@@ -114,11 +114,12 @@ const LIEUX=[{nom:'Bois de Vincennes',dossier:'vincennes/',cle:'mot-perdu-v1',
   {num:2,slug:'tour-du-lac',nom:'Le tour du lac',km:3,t:'Le lac, le Grand Rocher, la pagode et le petit temple. Idéal pour commencer.',etapes:[0,1,6,7]},
   {num:1,slug:'route-du-chateau',nom:'La route du château',km:8,t:'Le tour du lac, plus le château et l’obélisque.',etapes:[0,1,2,3,5,6,7]},
   {num:0,slug:'grand-tour',nom:'Le grand tour',km:10,t:'Toutes les étapes, jusqu’au lac des Minimes.',etapes:[0,1,2,3,4,5,6,7]},
-  {num:3,slug:'boucle-saint-maur',nom:'La boucle côté Saint-Maur',km:10,t:'Le même circuit que le grand tour, pour qui vient de Saint-Maur ou de Joinville : départ à l’obélisque, dernière étape au lac des Minimes.',etapes:[5,6,7,0,1,2,3,4]},
-  {num:4,slug:'petite-boucle-saint-maur',nom:'La petite boucle côté Saint-Maur',km:5,t:'L’obélisque, le château et le lac des Minimes. La plus simple depuis Saint-Maur ou Joinville.',etapes:[5,3,4]}]}];
+  {trajet:25,num:3,slug:'boucle-saint-maur',nom:'La boucle côté Saint-Maur',km:10,t:'Le même circuit que le grand tour, pour qui vient de Saint-Maur ou de Joinville : départ à l’obélisque, dernière étape au lac des Minimes.',etapes:[5,6,7,0,1,2,3,4]},
+  {trajet:25,num:4,slug:'petite-boucle-saint-maur',nom:'La petite boucle côté Saint-Maur',km:5,t:'L’obélisque, le château et le lac des Minimes. La plus simple depuis Saint-Maur ou Joinville.',etapes:[5,3,4]}]}];
 // Durées estimées : trajet à la vitesse indiquée (km/h) + PAUSE minutes par étape, arrondi à 5 minutes.
 const PAUSE=10,ALLURES=[['À vélo, enfant',8],['À vélo électrique',16],['À pied',3.5]];
-const duree=(p,v)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
+// trajet : minutes données par Google Maps à vélo pour rejoindre le bois, soit 16 km/h. Converti pour chaque allure, aller et retour.
+const duree=(p,v,trajet=0)=>{const m=Math.round((p.km/v*60+p.etapes.length*PAUSE+2*trajet*16/v)/5)*5,h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`};
 const $=i=>document.getElementById(i),etat=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 // Favoris : adresses des promenades, la dernière étoilée en premier.
 const favoris=()=>{const f=etat('livre-favoris');return Array.isArray(f)?f:[]};
@@ -127,7 +128,7 @@ const favs=()=>favoris().map(u=>TOUTES.find(x=>x.u===u)).filter(Boolean);
 const carte=(l,p)=>{
  const s=etat(l.cle+'-'+p.num),n=s?p.etapes.filter(i=>s.ok?.includes(i)).length:0,N=p.etapes.length,deb=s&&(s.parti||n||s.h?.length||s.w?.length),u=l.dossier+'#'+p.slug,pts=p.etapes.map(i=>l.points[i]);
  return `<article><button class="et" data-fav="${u}" aria-pressed="${favoris().includes(u)}" aria-label="${p.nom}, favori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button><svg viewBox="0 30 600 460" aria-hidden="true">${l.decor}<path d="M${pts.map((q,k)=>(p.etapes[k]===6&&p.etapes[k-1]===1?'262 340L':'')+q.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffd23f" stroke="#12301f" stroke-width="5"/>`).join('')}</svg>
- <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape et le retour au départ.</p><div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
+ <div class="c"><h3>${p.nom}</h3><p class="n">${p.km} km, ${N} étapes</p><p>${p.t}</p><dl>${ALLURES.map(([q,v])=>`<div><dt>${q}</dt><dd>${duree(p,v)}</dd></div>`).join('')}</dl><p class="pau">Durées estimées, avec ${PAUSE} min de pause par étape et le retour au départ.</p>${p.trajet?`<p class="pau"><strong>Avec l’aller-retour depuis Saint-Maur :</strong> ${ALLURES.map(([q,v])=>`${duree(p,v,p.trajet)} ${q.toLowerCase().replace(',','')}`).join(', ')}.</p>`:''}<div class="bas">${deb?`<small>${n===N?'Aventure terminée !':`${n} étape${n>1?'s':''} sur ${N}`}</small><div class="jauge"><i style="width:${n/N*100}%"></i></div>`:''}
  <a class="b f" href="${u}">${n===N?'Revoir la fin':deb?'Continuer':'C’est parti !'}</a>${n?`<a class="b" href="${u}-album">Photos et page souvenir</a>`:''}${deb?`<button class="b" data-u="${u}-recommencer">Recommencer</button>`:''}</div></div></article>`};
 const lieux=()=>{const f=favs(),dans=p=>f.some(x=>x.p===p);
  $('lieux').innerHTML=(f.length?`<section class="lieu"><h2>Mes favoris</h2><p>${f.length>1?'La dernière promenade étoilée est en premier.':'La promenade à faire en premier.'}</p><div class="pro">${f.map(x=>carte(x.l,x.p)).join('')}</div></section>`:'')

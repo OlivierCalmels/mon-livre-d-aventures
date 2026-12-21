@@ -12,6 +12,8 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 
 `km` compte toujours la boucle complète, retour au point de départ compris. Deux promenades sur le même circuit ont donc la même distance et les mêmes durées, quel que soit le départ. La fiche le précise : « et le retour au départ ».
 
+`trajet` : minutes de Google Maps à vélo entre Saint-Maur et le bois (25 min, vers 16 km/h). La fiche affiche aussi le total avec l'aller-retour, converti pour chaque allure : 50 min par trajet à vélo pour un enfant.
+
 ## Carte
 
 - Nord en haut.
