@@ -16,11 +16,21 @@ Dans GitHub : Settings > Pages > Deploy from a branch, branche `main`, dossier `
 - La progression est gardée dans le navigateur (`localStorage`), sur un seul appareil.
 - `parametres.js` et `sw.js` viennent des modèles du dépôt privé `agents-skills` : les corriger là-bas d'abord.
 
+## Photos
+
+- Une photo par étape, gardée dans IndexedDB sur l'appareil. Rien n'est envoyé.
+- La page souvenir A4 (PDF ou image) est fabriquée dans le navigateur, même hors ligne.
+
+## Navigation
+
+- `index.html` : accueil, choix des aventures et conseils pour l'adulte. Si une aventure est commencée, il y renvoie directement.
+- `vincennes/` : la page de jeu, avec la carte et l'énigme en cours. Chaque promenade a sa progression et ses photos.
+
 ## Ajouter un lieu
 
-1. Copier `vincennes/` sous un autre nom et changer le tableau `S` (étapes), les parcours `M` et la clé `K`.
-2. Ajouter le dossier dans `FICHIERS`, en haut de `sw.js`.
-3. Remplacer la redirection de `index.html` par une liste des lieux.
+1. Copier `vincennes/` sous un autre nom et changer les étapes `S`, les promenades `M`, la clé `K` et le nom du dossier dans `livre-en-cours`.
+2. Ajouter le lieu dans `LIEUX`, à la fin de `index.html`, et ses conseils dans la même page.
+3. Ajouter le dossier dans `FICHIERS`, en haut de `sw.js`.
 
 ## Essayer en local
 
