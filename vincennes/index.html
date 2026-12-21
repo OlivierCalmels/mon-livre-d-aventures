@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le mot perdu du bois de Vincennes</title>
+<meta name="description" content="Chasse au trésor à vélo dans le bois de Vincennes, pour un enfant d'environ 7 ans accompagné. Une carte illustrée, huit étapes, des énigmes à résoudre en touchant des lettres, des indices, des missions d'observation et un mot secret final. Jeu de piste, rallye vélo, parcours en famille.">
+<link rel="stylesheet" href="../fonts/polices.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icone-192.png">
+<link rel="apple-touch-icon" href="../icons/icone-180.png">
+<meta name="theme-color" content="#2c7a4b">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--wood:light-dark(#2c7a4b,#17452c);--tree:light-dark(#1f6239,#0f3420);--water:light-dark(#8ad6f2,#2f7fa3);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grandstander,Nunito,sans-serif;line-height:1.08;margin:0}p{margin:0 0 .8em}
+button,.go{font:800 17px/1.2 Nunito,sans-serif;min-height:46px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--wood);color:#fff;padding:22px 16px 0}
+.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,6vw,50px);max-width:14em}
+header p{margin:10px 0 12px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start;padding-bottom:26px}
+#map{display:block;width:100%;height:auto;touch-action:manipulation}
+#map text{font:800 21px Nunito,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--wood);stroke-width:5px}
+#map .n text{font-size:22px;fill:#12301f;stroke:none;text-anchor:middle}
+#map .n{cursor:pointer}#map .n circle{fill:#fff;stroke:#12301f;stroke-width:3}
+#map .n.ok circle{fill:#bfe58f}#map .n.on circle{fill:var(--sun);stroke-width:5}#map .n.off{opacity:.35}
+.hl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;font-size:15px}.hl button{font-size:15px;background:#fff;color:#12301f;border-color:#fff}.hl button[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}.hl button:disabled{opacity:.6}
+.modes{display:flex;flex-wrap:wrap;gap:8px}.modes button{border-color:#fff;background:transparent;color:#fff;font-size:15px}
+.modes button[aria-pressed=true]{background:var(--sun);color:#12301f;border-color:var(--sun)}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:22px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);gap:14px}header{padding-inline:12px}.panel{padding:18px 16px}}
+</style>
+<header><div class="in">
+<h1>Le mot perdu du bois de Vincennes</h1>
+<p>Le vieux garde du bois a perdu son mot magique. Ses lettres se sont envolées autour des lacs et du château. En selle&nbsp;: retrouve-les toutes&nbsp;!</p>
+<div class="hl"><button id="hl" aria-pressed="false">Passer hors ligne</button><span id="hl-etat" role="status"></span></div>
+<div class="modes" id="modes" role="group" aria-label="Longueur du parcours"></div>
+<div class="top"><svg id="map" viewBox="0 0 600 520" role="group" aria-label="Carte simplifiée des huit étapes"></svg>
+<main class="panel" id="panel" aria-live="polite"></main></div>
+</div></header>
+<style>
+.k{color:var(--hot);font-weight:800;margin:0 0 4px}
+.panel h2{font-size:30px;margin-bottom:12px}
+.q{font-weight:800;font-size:19px;white-space:pre-line}
+.slots,.tiles,.acts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.slots i{font:800 24px/44px Grandstander,sans-serif;width:36px;height:46px;text-align:center;border-bottom:4px solid var(--ink)}
+.tiles button{width:48px;height:50px;padding:0;font:800 23px/1 Grandstander,sans-serif;background:var(--sun);color:#12301f;border-color:#12301f}
+.tiles button:disabled{opacity:.25}
+.acts button{font-size:15px}
+.main,.go{background:var(--hot)!important;color:var(--onhot)!important;border-color:var(--hot)!important}
+.go{display:inline-block;text-decoration:none}
+.msg{font-weight:800;color:var(--hot);min-height:1.5em;margin:0 0 6px}
+.won{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.won b{font:800 46px/68px Grandstander,sans-serif;width:64px;height:64px;flex:none;text-align:center;background:var(--sun);color:#12301f;border-radius:16px;transform:rotate(-5deg)}
+.box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.box h3{font-size:20px;margin-bottom:6px}
+.bag{background:var(--sun);color:#12301f;padding:16px}
+.bag .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.bag h2{font-size:23px}
+#bag{display:flex;gap:6px}#bag i{font:800 24px/44px Grandstander,sans-serif;width:38px;height:42px;text-align:center;border-radius:10px;background:#fff;border:2px dashed #12301f}
+</style>
+<section class="bag"><div class="in"><h2>Ma sacoche à lettres</h2><div id="bag" aria-live="polite"></div><span id="cnt"></span></div></section>
+<style>
+.par{padding:36px 16px 48px}.par h2{font-size:32px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
+.cols h3{font-size:21px;margin-bottom:8px}ul{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
+details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}summary{font-weight:800;min-height:44px;cursor:pointer}
+</style>
+<section class="par"><div class="in"><h2>Pour l'adulte qui accompagne</h2><div class="cols">
+<div><h3>Avant de partir</h3><ul>
+<li>Glissez un petit trésor dans votre sac&nbsp;: il «&nbsp;apparaîtra&nbsp;» à la grotte, à la dernière étape.</li>
+<li>Comptez 2&nbsp;h&nbsp;30 à 3&nbsp;h pour le grand tour avec les pauses, 1&nbsp;h pour le tour du lac. Distances et durées sont estimées.</li>
+<li>En décembre, il fait nuit vers 17&nbsp;h&nbsp;: partez au plus tard à 13&nbsp;h&nbsp;30 pour le grand tour.</li>
+<li>Départ près du métro Porte Dorée. Emportez eau, goûter, gants et une batterie chargée.</li></ul></div>
+<div><h3>À vélo avec un enfant de 7 ans</h3><ul>
+<li>Le casque est obligatoire avant 12 ans. Avant 8 ans, un enfant peut rouler au pas sur le trottoir.</li>
+<li>Quelques routes ouvertes aux voitures sont à traverser&nbsp;: à pied, vélo à la main.</li>
+<li>Autour de l'obélisque, évitez l'anneau cyclable, où des cyclistes sportifs roulent vite.</li>
+<li>Sur l'île, descendez de vélo&nbsp;: sentiers étroits, piétons, et l'eau tout près.</li></ul></div>
+<div><h3>À savoir sur place</h3><ul>
+<li>Tout se joue dehors et gratuitement. Le zoo et le château se visitent en plus, avec billet.</li>
+<li>La pagode n'ouvre que pour certaines fêtes. L'énigme se résout même portail fermé.</li>
+<li>Les liens d'itinéraire ouvrent Google Maps en mode vélo. Ils demandent du réseau, même quand le jeu est hors ligne.</li>
+<li>Le jeu retient l'étape, les réponses, les indices et les missions sur ce téléphone.</li>
+<li>Ce parcours n'a pas été testé sur le terrain&nbsp;: un passage peut être en travaux.</li></ul></div></div>
+<details><summary>Voir toutes les solutions</summary><ol id="sol"></ol></details>
+<p><button id="reset">Recommencer le jeu</button> <span id="rs"></span></p></div></section>
+<script>
+{
+const S=[
+{n:'Les barques',p:'l’embarcadère du lac Daumesnil',ll:'48.83299,2.41003',x:60,y:345,lx:14,ly:312,a:'CANARD',t:'NRCOADAIR',
+ s:'Ce lac porte le nom du général Daumesnil. Il avait une jambe de bois ! Quand l’ennemi lui demanda de rendre le château de Vincennes, il répondit qu’il le rendrait… quand on lui rendrait sa jambe.',
+ q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri est aussi un angle de la table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
+ m:'Compte les oiseaux sur l’eau pendant que l’adulte compte jusqu’à 20.',r:'Longe le lac jusqu’au grand rocher gris qui dépasse des arbres.'},
+{n:'Grand Rocher',p:'l’entrée du zoo',ll:'48.83342,2.41448',x:200,y:236,lx:226,ly:232,a:'OTARIE',t:'ETORLAIS',
+ s:'Ce rocher est faux ! Il est creux, en béton, et mesure 65 mètres de haut, comme un immeuble. À l’intérieur, il cache de grands réservoirs d’eau.',
+ q:'J’ai des moustaches mais je ne suis pas un chat.\nJ’ai des nageoires mais je ne suis pas un poisson.\nJ’ai de petites oreilles, et on me confond avec le phoque.\nQui suis-je ?',h:'Mon nom commence par O et finit par RIE.',
+ m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue Daumesnil vélo à la main, puis rejoins le petit lac par le bois.'},
+{n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',x:150,y:92,lx:60,ly:52,a:'UN',t:'XUEDN',
+ s:'Le bois a quatre lacs. Trois ont été creusés par des hommes : Daumesnil, Gravelle et les Minimes. Celui-ci est installé sur un vrai étang d’autrefois.',
+ q:'Le bois a 4 lacs. 3 ont été inventés par des hommes.\nCombien étaient déjà là, tout seuls ?\nÉcris le nombre en lettres.',h:'Calcule 4 − 3.',
+ m:'Fais un tour du lac sans poser le pied par terre. Attention aux promeneurs !',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
+{n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',x:330,y:112,lx:360,ly:78,a:'ROI',t:'EIROLN',
+ s:'La grosse tour s’appelle le donjon. Elle mesure 52 mètres. Charles V y habitait il y a plus de 600 ans, entouré de fossés profonds.',
+ q:'J’habite un château et je porte une couronne.\nAux échecs, si on m’attrape, la partie est finie.\nEt je me cache dans une galette en janvier !\nQui suis-je ?',h:'Ma femme est la reine.',
+ m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ? (Le rocher, de 13 m.)',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
+{n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',x:520,y:205,lx:446,ly:262,a:'ARBRE',t:'RBOAERT',
+ s:'Des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits », parce qu’ils voulaient rester modestes. Le lac a trois îles.',
+ q:'J’ai un pied mais pas de chaussure.\nJe m’habille en été et beaucoup d’entre nous se déshabillent en hiver.\nLes oiseaux logent chez moi.\nQui suis-je ?',h:'Regarde autour de toi : il y en a des milliers dans le bois.',
+ m:'Cherche les trois îles du lac. Donne un nom de pirate à ta préférée.',r:'Laisse l’adulte ouvrir l’itinéraire : direction la route de la Pyramide.'},
+{n:'Obélisque',p:'l’obélisque de Louis XV',ll:'48.83393,2.44520',x:385,y:312,lx:414,ly:330,a:'GLAND',t:'DNEGALI',
+ s:'On l’appelle « la Pyramide », mais c’est un obélisque ! Il est là depuis 1731. Il rappelle que le roi Louis XV a fait replanter les arbres du bois.',
+ q:'Je porte un petit chapeau.\nL’écureuil me cache pour l’hiver.\nSi on m’oublie dans la terre, je deviens un grand chêne.\nQui suis-je ?',h:'Mon nom rime avec « grand ».',
+ m:'Trouve des lettres ou un dessin gravés dans la pierre.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
+{n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',x:292,y:440,lx:318,ly:470,a:'ELEPHANT',t:'NHPELATEO',
+ s:'Sous ce grand toit se cache une statue de Bouddha couverte de feuilles d’or. Avec son socle, elle dépasse 9 mètres : la hauteur de trois étages !',
+ q:'Je suis gris, mais ici, je suis en bois.\nMon nez me sert à boire et à me doucher.\nOn dit que je n’oublie jamais rien.\nQui suis-je ?',h:'Mon nez s’appelle une trompe.',
+ m:'Regarde à travers l’entrée : vois-tu l’animal en bois dans la cour ?',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
+{n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',x:160,y:392,lx:102,ly:438,a:'COURAGE',t:'GOECARU',
+ s:'Te voilà au petit temple rond. Il ressemble à un temple d’Italie. En dessous, il y a une grotte et une cascade. C’est là que dort le mot perdu.',
+ q:'Remets toutes les lettres dans l’ordre.\nOn en a besoin pour monter une côte\nquand les jambes disent stop.\nQuel est le mot magique ?',h:'Il commence par C et finit par AGE.',
+ m:'Entre dans la grotte avec l’adulte et dis le mot magique tout haut. Puis ferme les yeux…',r:''}];
+const M=[['Grand tour, 10 km',[0,1,2,3,4,5,6,7]],['Sans les Minimes, 8 km',[0,1,2,3,5,6,7]],['Tour du lac, 3 km',[0,1,6,7]]];
+const $=i=>document.getElementById(i),K='mot-perdu-v1';
+let st={m:0,c:0,ok:[],mi:[],h:[],w:[]},w=[],msg='',arm=0;
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.ok))st={...st,...o};w=st.w}catch(e){}
+const save=()=>{st.w=w;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const act=()=>M[st.m][1],has=i=>st.ok.includes(i)||!act().includes(i),ready=()=>[0,1,2,3,4,5,6].every(has);
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v14h-6z" fill="#6b4a2b"/><path d="M0-34 17 2h-34z" fill="var(--tree)"/></g>`;
+function map(){
+ const P=act().map(i=>S[i]),d='M'+[...P,S[0]].map(s=>s.x+' '+s.y).join('L');
+ $('map').innerHTML=`<path d="M225 330Q262 385 214 432 150 480 82 440 34 400 76 352 140 292 225 330Z" fill="var(--water)"/><path d="M112 384q46-34 96 2 6 30-44 34-56 0-52-36z" fill="var(--tree)"/>
+ <ellipse cx="112" cy="106" rx="42" ry="24" fill="var(--water)"/><path d="M548 158q38 30 14 72-22 24-42-4-10-52 28-68z" fill="var(--water)"/>
+ ${[[36,190],[70,236,.8],[270,180],[242,60,.8],[470,130],[440,190,.9],[330,215,1.1],[300,250,.8],[480,340,1.2],[540,330],[450,400],[380,400,.9],[520,430,1.3],[560,490],[430,480,1.1],[330,350,.9],[30,490],[90,505,.8],[230,500,.9],[560,60],[590,110,.8],[28,60,.8]].map(a=>tree(...a)).join('')}
+ <path d="M172 214 186 168 200 182 212 150 232 180 246 214z" fill="#b9b4a8"/><path d="M212 150 232 180 246 214H214z" fill="#8e897d"/>
+ <g fill="#f3e6c4"><path d="M282 34h8v7h8v-7h9v7h8v-7h8v56h-41z"/><path d="M262 66h20v24h-20zM323 66h24v24h-24z"/></g><path d="M297 72h11v18h-11z" fill="#12301f"/>
+ <path d="M379 290 383 230 387 226 391 230 395 290z" fill="#f3e6c4"/>
+ <path d="M262 420 302 372 342 420zM274 420h56" fill="#e06a3a" stroke="#e06a3a" stroke-width="4"/>
+ <path d="M140 366h42M146 366v-24M155 366v-24M167 366v-24M176 366v-24" stroke="#fff" stroke-width="5"/><path d="M139 343q22-28 44 0z" fill="#fff"/>
+ <path d="M18 372h40q-6 14-20 14T18 372z" fill="#a4572a"/>
+ <path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" stroke-linejoin="round"/>
+ ${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${act().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`;
+}
+function panel(){
+ const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===7;
+ let h=`<p class="k">Étape ${pos+1} sur ${A.length}, à ${s.p}</p><h2>${s.n}</h2><p>${s.s}</p>`;
+ if(done){
+  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">COURAGE !</h2></div><p>Le mot perdu est retrouvé. Le garde du bois te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
+   :`<div class="won"><b>${s.a[0]}</b><p style="margin:0">Bravo, c’était <strong>${s.a}</strong> ! La lettre <strong>${s.a[0]}</strong> file dans ta sacoche.</p></div>`;
+  h+=`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${last?'':`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  if(!last){const j=A[pos+1],skip=j!==i+1;
+   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}${j===7&&skip?' '+S[6].r:''}</p><div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${s.ll}&destination=${S[j].ll}&travelmode=bicycling">Ouvrir l’itinéraire</a><button data-next="${j}">Je suis arrivée !</button></div></div>`}
+ }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
+ else{
+  h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
+  <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
+  <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
+  <div class="acts"><button data-del>Effacer une lettre</button><button data-hint>${st.h.includes(i)?'Donner la réponse':'Un indice'}</button>${i===0?`<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.ll}">Point de départ</a>`:''}</div>`}
+ $('panel').innerHTML=h;
+}
+function draw(){
+ map();panel();
+ $('modes').innerHTML=M.map((m,k)=>`<button data-m="${k}" aria-pressed="${k===st.m}">${m[0]}</button>`).join('');
+ $('bag').innerHTML=[5,1,6,0,4,3,2].map(i=>`<i>${has(i)?S[i].a[0]:'?'}</i>`).join('');
+ const n=[0,1,2,3,4,5,6].filter(has).length;
+ $('cnt').textContent=`${n} lettre${n>1?'s':''} sur 7`+(st.m?` (les étapes non jouées offrent la leur)`:'')+(st.mi.length?`, ${st.mi.length} mission${st.mi.length>1?'s':''} bonus`:'');
+}
+const goto=i=>{st.c=i;w=[];msg='';save();draw();if(innerWidth<821)$('panel').scrollIntoView({block:'start'})};
+const win=()=>{if(!st.ok.includes(st.c))st.ok.push(st.c);w=[];msg='';save()};
+$('panel').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];
+ if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
+  if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.'}}}
+ else if('del'in d){w.pop();msg=''}
+ else if('hint'in d){msg='';if(st.h.includes(st.c))win();else st.h.push(st.c);save()}
+ else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];save()}
+ else if(d.next!=null)return goto(+d.next);
+ save();draw()});
+const pick=e=>{const g=e.target.closest('.n');if(g&&act().includes(+g.dataset.i))goto(+g.dataset.i)};
+$('map').addEventListener('click',pick);
+$('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=+b.dataset.m;if(!act().includes(st.c))st.c=act().find(i=>!st.ok.includes(i))??0;w=[];msg='';save();draw()});
+$('reset').addEventListener('click',()=>{if(!arm){arm=1;$('rs').textContent='Touchez encore une fois pour tout effacer.';return}arm=0;$('rs').textContent='';st={m:st.m,c:0,ok:[],mi:[],h:[],w:[]};w=[];msg='';save();draw();scrollTo(0,0)});
+$('sol').innerHTML=S.map(s=>`<li>${s.n} : <strong>${s.a}</strong></li>`).join('');
+draw();
+}
+</script><script src="../hors-ligne.js"></script></body></html>
