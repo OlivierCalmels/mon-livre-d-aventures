@@ -66,7 +66,7 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .won b{font:800 46px/68px Grandstander,sans-serif;width:64px;height:64px;flex:none;text-align:center;background:var(--sun);color:#12301f;border-radius:16px;transform:rotate(-5deg)}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
-.rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0}.box .rep p{font-weight:800}.panel h2~h3{font-size:20px;margin-bottom:6px}.box h3{font-size:20px}
+.rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0}.heures{margin:12px 0 0;font-size:15px}.heures .acts{margin:10px 0 0}.heures textarea{display:block;width:100%;margin-top:4px;padding:10px;font:16px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px}.box .rep p{font-weight:800}.panel h2~h3{font-size:20px;margin-bottom:6px}.box h3{font-size:20px}
 .fil{font-weight:700}.fil svg{float:left;width:64px;margin:2px 12px 4px 0;background:var(--water);border-radius:12px;padding:5px}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
 .sac div{display:flex;gap:5px}.sac i{font:800 19px/32px Grandstander,sans-serif;width:29px;height:33px;text-align:center;border-radius:8px;border:2px dashed var(--ink)}.sac i.l{background:var(--sun);color:#12301f;border-style:solid;border-color:#12301f}
@@ -105,7 +105,7 @@ const S=[
  m:'Cherche un blason avec une couronne au-dessus. Combien de fleurs de lys y a-t-il dedans ?',rep:'Trois, comme sur le blason des rois de France.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
 {n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',a:'HUIT',t:'TSUIXH',
  q:'Au-dessus de l’entrée, il y a une grande roue dorée.\nCompte ses rayons, comme sur une roue de vélo.\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que les pattes d’une araignée. Pratique si le portail est fermé !',
- m:'Regarde à travers l’entrée : un gros animal en bois se cache dans la cour. Lequel ?',rep:'Un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
+ m:'Le portail est fermé ? Ferme les yeux et reste immobile, comme une statue. Écoute bien : trouve cinq bruits différents ! S’il est ouvert, cherche plutôt le gros animal en bois caché dans la cour.',rep:'L’animal est un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
 {n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',a:'DIX',t:'XNIOD',
  q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
  m:'Approche-toi de la grotte avec l’adulte et dis bonjour très fort. Est-ce qu’elle te répond ?',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
@@ -168,6 +168,14 @@ let st={c:M[NUM][1][0],ok:[],mi:[],h:[],w:[]},w=[],msg='',sure=0,pmsg='',voir=or
 st.m=NUM;st.v=2;st.parti??=st.ok.length+st.h.length+w.length>0;
 if(slug==='demo')Object.assign(st,{parti:true,ok:[...M[NUM][1]],c:FIN});
 const save=()=>{st.w=w;ecrire(CK,st)};
+// Heures de la balade, gardées avec la progression, sur l'appareil seulement. st.t[étape] = {a: arrivée, e: énigme, m: mission ou coffre, d: départ}.
+// Première heure gardée, sauf le départ : on garde le dernier appui sur l'itinéraire ou la boussole.
+st.t??={};
+const noter=(i,k,der)=>{const o=st.t[i]??={};if(der||!o[k])o[k]=Date.now()};
+const hm=x=>new Date(x).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const heures=()=>[...(st.t.x?.d?[['En route vers le départ','départ '+hm(st.t.x.d)]]:[]),...act().map(i=>[i,{...st.t[i],p:ph[i]?.t}]).map(([i,o])=>[S[i].n,[['a','arrivée'],['e','énigme'],['p','photo'],['m',i===FIN?'coffre':'mission'],['d','départ']].filter(([k])=>o[k]).map(([k,n])=>n+' '+hm(o[k])).join(', ')]).filter(l=>l[1])];
+// Texte à partager : promenade, avancement, indices, heures et notes de l'adulte. Aucune photo ni position.
+const etat=()=>[M[NUM][0]+', '+new Date().toLocaleDateString('fr-FR')+' à '+hm(Date.now()),'Étape en cours : '+S[st.c].n,'Énigmes réussies : '+st.ok.length+' sur '+act().length+(st.ok.length?' ('+st.ok.map(i=>S[i].n).join(', ')+')':''),'Indices demandés : '+(st.h.map(i=>S[i].n).join(', ')||'aucun'),'Missions réussies : '+(st.mi.map(i=>S[i].n).join(', ')||'aucune'),...heures().map(l=>l.join(' : ')),...(st.n?['Notes : '+st.n]:[])].join('\n');
 const act=()=>M[st.m][1],ready=()=>AVANT.every(i=>st.ok.includes(i));
 // iPhone : lien propre à l'appli Google Maps, car elle ignore le mode vélo des liens web.
 // saddr vide = position actuelle. Ailleurs (ou dans un cadre) : lien web.
@@ -218,29 +226,35 @@ function panel(){
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
   <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>`}
  if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>st.ok.includes(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
+ h+=`<details class="rep heures"><summary>L’état de la balade, pour l’adulte</summary>${heures().map(([n,x])=>`<p><strong>${n}</strong> : ${x}</p>`).join('')}<label>Notes : heures, pauses, remarques<textarea id="notes" rows="4"></textarea></label><div class="acts"><button data-etat>Partager l’état de la balade</button></div></details>`;
  $('panel').innerHTML=h.replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');
+ $('notes').value=st.n||'';
 }
 function draw(){
  map();panel();album();if(!document.querySelector(`[data-bou="${Capteurs.etat().cible}"]`))arreter();montrer();
 }
 const goto=i=>{arreter();st.c=i;sure=0;pmsg='';w=[];msg='';save();draw();if(innerWidth<821)$('map').scrollIntoView({block:'start'})};
-const win=()=>{if(!st.ok.includes(st.c))st.ok.push(st.c);w=[];msg='';save()};
+const win=()=>{if(!st.ok.includes(st.c)){st.ok.push(st.c);noter(st.c,'e')}w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
+ if(e.target.closest('a[href*="google"]')){noter(st.parti?st.c:'x','d',1);save()}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
- if('bou'in d)return boussole(+d.bou,S[+d.bou].ll);
- if('parti'in d){st.parti=true;return goto(act()[0])}
- if('ra'in d)return tresor({trouve(){if(!st.mi.includes(FIN))st.mi.push(FIN);save()},photo:f=>ajouter(FIN,f),fermer:draw});
+ if('bou'in d){if(st.parti){noter(st.c,'d',1);save()}return boussole(+d.bou,S[+d.bou].ll)}
+ if('parti'in d){st.parti=true;noter(act()[0],'a');return goto(act()[0])}
+ if('ra'in d)return tresor({trouve(){if(!st.mi.includes(FIN))st.mi.push(FIN);noter(FIN,'m');save()},photo:f=>ajouter(FIN,f),fermer:draw});
  if('sv'in d)return donnerPhoto(st.c);
  if('souv'in d)return souvenir();
+ if('etat'in d){const x=etat(),copier=()=>navigator.clipboard?.writeText(x).then(()=>b.textContent='État copié',()=>b.textContent='Partage impossible : fais une capture d’écran');
+  if(MOBILE&&navigator.share)navigator.share({text:x}).catch(e=>{if(e.name!=='AbortError')copier()});else copier();return}
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
   if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.'}}}
  else if('del'in d){w.pop();msg=''}
  else if('hint'in d){msg='';st.h.push(st.c);save()}
  else if('rep'in d){if(sure){sure=0;win()}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
- else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];save()}
- else if(d.next!=null)return goto(+d.next);
+ else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];if(st.mi.includes(st.c))noter(st.c,'m');save()}
+ else if(d.next!=null){if(st.ok.includes(st.c))noter(+d.next,'a');return goto(+d.next)}
  save();draw()});
 const pick=e=>{const g=e.target.closest('.n');if(g&&act().includes(+g.dataset.i))goto(+g.dataset.i)};
+$('panel').addEventListener('input',e=>{if(e.target.id==='notes'){st.n=e.target.value.trim();save()}});
 $('map').addEventListener('click',pick);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 // --- Photos : gardées dans IndexedDB (sur l'appareil), réduites à 1600 px ---

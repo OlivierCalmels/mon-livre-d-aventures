@@ -14,6 +14,8 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 
 `trajet` : minutes de Google Maps à vélo entre Saint-Maur et le bois (25 min, vers 16 km/h). La fiche affiche aussi le total avec l'aller-retour, converti pour chaque allure : 50 min par trajet à vélo pour un enfant.
 
+La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, départ) sur l'appareil, sous « L'état de la balade, pour l'adulte », avec des notes libres (`st.n`) et un bouton de partage. Elles servent à corriger les estimations. Ne pas publier les heures réelles d'une sortie, seulement des durées.
+
 ## Carte
 
 - Nord en haut.
@@ -23,7 +25,7 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 
 - Les baser sur ce qu'on voit sur place : compter les éléments d'un monument, lire une inscription, observer un détail.
 - Ne pas faire compter les îles d'un lac. Pour un lieu sans monument, prendre un petit calcul ou une énigme sur un animal.
-- Vérifier la réponse sur une source ou une photo avant de l'écrire. L'indice doit permettre de répondre même si l'accès est fermé.
+- Vérifier la réponse sur une source ou une photo avant de l'écrire. L'indice doit permettre de répondre même si l'accès est fermé. La mission aussi doit rester faisable (la pagode est souvent fermée).
 - L'enfant peut être passager : les missions doivent se faire à pied, sans qu'il ait son propre vélo.
 - Ne jamais afficher une réponse sans que l'enfant la demande.
 - `vincennes/enigmes-animaux.md` garde la première série (animaux), appréciée : la réutiliser plutôt que la supprimer.
