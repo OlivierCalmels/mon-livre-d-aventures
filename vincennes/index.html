@@ -66,7 +66,7 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .won b{font:800 46px/68px Grandstander,sans-serif;width:64px;height:64px;flex:none;text-align:center;background:var(--sun);color:#12301f;border-radius:16px;transform:rotate(-5deg)}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
-.rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0;font-weight:800}
+.rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:44px}.rep p{margin:0}.box .rep p{font-weight:800}.panel h2~h3{font-size:20px;margin-bottom:6px}.box h3{font-size:20px}
 .fil{font-weight:700}.fil svg{float:left;width:64px;margin:2px 12px 4px 0;background:var(--water);border-radius:12px;padding:5px}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
 .sac div{display:flex;gap:5px}.sac i{font:800 19px/32px Grandstander,sans-serif;width:29px;height:33px;text-align:center;border-radius:8px;border:2px dashed var(--ink)}.sac i.l{background:var(--sun);color:#12301f;border-style:solid;border-color:#12301f}
@@ -86,35 +86,27 @@ figure{margin:0}figure img{display:block;width:100%;aspect-ratio:1;object-fit:co
 const {boussole,arreter,montrer,tresor}=Capteurs;
 const S=[
 {n:'Les barques',p:'l’embarcadère du lac',ll:'48.83299,2.41003',a:'DAUMESNIL',t:'LSDAEUINMO',
- s:'Ce grand lac porte le nom d’un général à la jambe de bois. Quand l’ennemi lui demanda de rendre le château de Vincennes, il répondit qu’il le rendrait… quand on lui rendrait sa jambe !',
  q:'Mène l’enquête !\nCherche le nom de ce général.\nIl est écrit sur un panneau, une plaque de rue ou un plan, près du lac.\nComment s’appelle-t-il ?',h:'Son nom commence par DAU et finit par NIL.',
  m:'Compte les oiseaux sur l’eau pendant que l’adulte compte jusqu’à 20.',r:'Longe le lac jusqu’au grand rocher gris qui dépasse des arbres.'},
 {n:'Grand Rocher',p:'l’entrée du zoo',ll:'48.83342,2.41448',a:'BETON',t:'NOIBTER',
- s:'Ce rocher est faux ! Il est creux, et des hommes l’ont construit il y a presque 100 ans. Il mesure 65 mètres, comme un immeuble. À l’intérieur, il cache de grands réservoirs d’eau.',
  q:'Regarde bien le rocher : ce n’est pas de la vraie pierre.\nOn verse cette matière toute molle et grise.\nElle sèche, et elle devient dure pour toujours.\nOn en fait des ponts et des immeubles.\nEn quoi est le rocher ?',h:'Les maçons la préparent dans un camion qui tourne.',
  m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue vélo à la main, puis rejoins le petit lac par le bois.'},
 {n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',a:'CANARD',t:'NRCOADAIR',
- s:'Le bois a quatre lacs. Trois ont été creusés avec des pelles et des pioches. Celui-ci est le seul installé à la place d’un ancien étang.',
  q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri est aussi un angle de la table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
  m:'Trouve le plus gros tronc d’arbre au bord du lac. À deux, arrivez-vous à en faire le tour avec vos bras ?',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
 {n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',a:'QUATRE',t:'RTAIEUQ',
- s:'La grosse tour carrée s’appelle le donjon. Un roi, Charles V, y habitait il y a plus de 600 ans, entouré de fossés profonds.',
  q:'Regarde le donjon, la plus haute tour.\nÀ chaque coin, il a une petite tour ronde collée contre lui.\nD’ici, tu ne les vois pas toutes : réfléchis !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Un carré a autant de coins.',
  m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ?',rep:'Le rocher, de 13 mètres !',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
 {n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',a:'TROIS',t:'OIDRTS',
- s:'Des moines vivaient ici. On les appelait les Minimes, ce qui veut dire « les tout petits », parce qu’ils voulaient rester modestes.',
  q:'Imagine : 12 moines partent en barque.\n5 moines rament.\n4 moines pêchent.\nTous les autres dorment !\nCombien de moines dorment ? Écris le nombre en lettres.',h:'5 + 4 = 9. Combien faut-il ajouter pour aller jusqu’à 12 ?',
  m:'La course d’escargots ! Sur une allée large, loin de l’eau, choisis une arrivée à 10 grands pas. Fais la course à pied contre l’adulte : le DERNIER arrivé gagne. Mais si tu t’arrêtes de bouger, tu as perdu !',r:'Laisse l’adulte ouvrir l’itinéraire : direction la route de la Pyramide.'},
 {n:'Obélisque',p:'l’obélisque de Louis XV',ll:'48.83393,2.44520',a:'BOULE',t:'LUOCEBI',
- s:'On l’appelle « la Pyramide », mais c’est un obélisque ! Il est là depuis 1731, quand le roi Louis XV a fait replanter les arbres du bois. Regarde-le depuis le bord : il est au milieu d’un rond-point, ne traverse pas.',
  q:'Lève les yeux tout en haut.\nIl y a une longue pointe dorée.\nSur quoi est-elle posée ?\nC’est rond, c’est en pierre, et on en met aussi sur le sapin de Noël.',h:'On joue avec à la pétanque.',
  m:'Cherche un blason avec une couronne au-dessus. Combien de fleurs de lys y a-t-il dedans ?',rep:'Trois, comme sur le blason des rois de France.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
 {n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',a:'HUIT',t:'TSUIXH',
- s:'Sous ce grand toit pointu se cache une statue de Bouddha couverte de feuilles d’or. Avec son socle, elle dépasse 9 mètres : la hauteur de trois étages !',
  q:'Au-dessus de l’entrée, il y a une grande roue dorée.\nCompte ses rayons, comme sur une roue de vélo.\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que les pattes d’une araignée. Pratique si le portail est fermé !',
  m:'Regarde à travers l’entrée : un gros animal en bois se cache dans la cour. Lequel ?',rep:'Un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
 {n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',a:'DIX',t:'XNIOD',
- s:'Ce petit temple rond ressemble à un temple d’Italie. En dessous, il y a une grotte et une cascade.',
  q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
  m:'Approche-toi de la grotte avec l’adulte et dis bonjour très fort. Est-ce qu’elle te répond ?',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
 // Positions sur la carte : point (x, y) et nom (lx, ly).
@@ -126,6 +118,17 @@ const M=[['Le grand tour, 10 km',[0,1,2,3,4,5,6,7],'grand-tour'],['La route du c
 // La dernière étape d'une promenade remplace son énigme par celle-ci. Les autres donnent les lettres.
 const FINALE={a:'SESAME',t:'MESAES',
  q:'Remets toutes tes lettres dans l’ordre.\nDans un vieux conte, Ali Baba dit ce mot devant un rocher.\nEt le rocher s’ouvre sur une grotte pleine d’or !\nQuel est le mot magique ?',h:'« … , ouvre-toi ! » Il commence par SE.'};
+// L'histoire vraie de chaque lieu, une dizaine de lignes sur iPhone. Ne jamais y donner la réponse d'une énigme ou d'une mission.
+const LIEU=[
+'Ce grand lac n’est pas naturel : il a été creusé vers 1860. L’empereur Napoléon III voulait que les Parisiens aient un beau parc où se promener. Le lac est plus vaste que quinze terrains de foot ! Il porte le nom d’un général qui avait perdu une jambe à la guerre. En 1814, des ennemis lui demandèrent de rendre le château de Vincennes. Il répondit : « Rendez-moi d’abord ma jambe ! » Et il garda le château.',
+'Ce rocher est faux ! Il a été construit pour l’ouverture du zoo, en 1934. Il mesure 65 mètres, comme un immeuble de vingt étages. Il est tout creux, et sa paroi n’est pas plus épaisse que trois de tes doigts. À l’intérieur, il cache de grands réservoirs d’eau. À l’ouverture, le zoo a étonné tout le monde : au lieu de grilles, de larges fossés séparaient les animaux des visiteurs.',
+'Le bois a quatre lacs, mais celui-ci est spécial : il est à la place d’un très vieil étang. Un ruisseau descendait des collines et le remplissait. Au Moyen Âge, on y gardait des poissons vivants, pour les manger bien frais. Puis l’étang s’est rempli de boue. Il sentait si mauvais qu’on l’a bouché avec de la terre ! Vers 1860, on l’a creusé de nouveau pour faire ce joli lac.',
+'Au début, il y avait ici une maison où les rois dormaient quand ils chassaient dans la forêt. On raconte que l’un d’eux, Saint Louis, jugeait les disputes assis sous un chêne. Plus tard, le roi Charles V s’est installé dans la grosse tour, le donjon. C’était il y a plus de 600 ans. Des fossés profonds et des ponts-levis le protégeaient. Ensuite, la tour est devenue une prison !',
+'Autrefois, des moines vivaient ici, au milieu de la forêt. On les appelait les Minimes, ce qui veut dire « les tout petits », car ils voulaient rester modestes. Ils ne mangeaient ni viande, ni œufs, ni fromage ! Ils sont partis au moment de la Révolution, il y a plus de 200 ans. Vers 1860, on a démoli leur vieux couvent et on a creusé ce lac. Il a gardé leur nom.',
+'On l’appelle « la Pyramide », mais c’est un obélisque : une grande pierre haute et pointue. Les premiers ont été taillés en Égypte, pour honorer le soleil. Celui-ci date de 1731. Le roi Louis XV avait 21 ans. Les arbres du bois étaient vieux, alors il en a fait replanter partout. L’obélisque est là pour qu’on s’en souvienne : c’est gravé dessus, en latin, la langue des Romains.',
+'Ce bâtiment ressemble aux maisons des chefs du Cameroun, un pays d’Afrique. Il a été construit en 1931 pour une grande exposition. À cette époque, la France commandait des pays lointains, sans demander leur avis aux habitants. Plus tard, c’est devenu un temple bouddhiste, un lieu calme où l’on vient prier. Dedans, une statue de Bouddha couverte d’or dépasse 9 mètres avec son socle !',
+'Ce petit temple a l’air très ancien, mais c’est un décor ! Il a été construit vers 1860, en même temps que le lac. Personne n’y a jamais prié : il est là pour faire joli et pour rêver. Son architecte, Gabriel Davioud, a imité un vrai temple d’Italie, vieux de 2 000 ans. En dessous, la grotte et la cascade sont fausses aussi. Il a même dessiné des bancs pour les rues de Paris.'];
+const PRUDENCE={5:'Regarde-le depuis le bord : il est au milieu d’un rond-point, ne traverse pas.'};
 // Le fil de l'histoire : Filou la pie s'enfuit d'un lieu à l'autre. Un texte par trajet « départ>arrivée ».
 const DEBUT={0:'Un rameur l’a vue ce matin, posée sur une barque.',5:'Un cycliste l’a vue ce matin, perchée tout en haut de l’obélisque.'};
 const FIL={
@@ -199,7 +202,9 @@ const depart=()=>{const i=act()[0],s=S[i];return`<p class="k">Avant de commencer
 function panel(){
  if(!st.parti){$('panel').innerHTML=depart().replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');return}
  const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN;
- let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2><p>${s.s}</p>`;
+ let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2>${s.s?`<p>${s.s}</p>`:''}`;
+ const lieu=`<p>${LIEU[i]}</p>`;
+ h+=done?`<details class="rep"><summary>L’histoire du lieu</summary>${lieu}</details>`:(s.s?'<h3>L’histoire du lieu</h3>':'')+lieu+(PRUDENCE[i]?`<p><strong>${PRUDENCE[i]}</strong></p>`:'');
  if(done){
   h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Filou s’excuse : elle voulait seulement voir ce qui brille. Le vieux garde lui pardonne, et il te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;

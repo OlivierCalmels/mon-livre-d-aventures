@@ -33,3 +33,9 @@ Ajouter 10 minutes par étape pour l'énigme, la photo et la mission. `index.htm
 - Chaque trajet a une raison, donnée par l'histoire : pourquoi aller de ce lieu au suivant. À Vincennes, on suit Filou la pie, voleuse du mot magique.
 - Le texte dépend du couple « départ>arrivée » (`FIL`) : si une promenade change l'ordre des étapes, ajouter le texte manquant.
 - Deux ou trois phrases courtes, lisibles à 7 ans, sans donner la réponse d'une énigme.
+
+## Histoire vraie des lieux
+
+- Chaque étape a un paragraphe sur le lieu (`LIEU`), d'une dizaine de lignes sur iPhone (350 à 420 caractères), lisible à 7 ans.
+- Seulement des faits vérifiés sur une source. Ne jamais y donner la réponse d'une énigme ou d'une mission.
+- Affiché avant l'énigme, puis replié sous « L'histoire du lieu » une fois l'étape réussie.
