@@ -59,8 +59,8 @@ function confettis(c){
 window.fete=({lettres,titre,texte,suite='Continuer',signe,fermer})=>{
  if(!document.getElementById('fete-css'))document.head.insertAdjacentHTML('beforeend',`<style id="fete-css">${CSS}</style>`);
  document.querySelector('.fete')?.remove();
- const d=document.createElement('dialog'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,debut=performance.now();
- d.className='fete';d.setAttribute('aria-label',titre);d.style.setProperty('--z',Math.max(.6,Math.min(1.15,innerHeight/680)));
+ const d=document.createElement('dialog'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,debut=performance.now(),zt=+getComputedStyle(document.documentElement).getPropertyValue('--zt')||1;
+ d.className='fete';d.setAttribute('aria-label',titre);d.style.setProperty('--z',Math.max(.6,Math.min(1.15,(innerHeight-(zt-1)*330)/680)));
  d.innerHTML=`<div class="f-in"><div class="f-sc"><div class="f-ray"></div>${TEMPLE(signe)}<div class="f-baie"><div class="f-p f-g">${BATTANT(1)}</div><div class="f-p f-d">${BATTANT(0)}</div></div><div class="f-l${lettres.length>2?' n':''}">${lettres.map((l,k)=>`<b style="--k:${k}">${l}</b>`).join('')}</div></div><h2>${titre}</h2><p>${texte}</p><button data-fete>${suite}</button></div><canvas aria-hidden="true"></canvas>`;
  document.body.append(d);d.showModal();son();if(!calme)setTimeout(()=>d.isConnected&&confettis(d.querySelector('canvas')),2350);
  let parti=false;const clore=()=>{if(parti)return;parti=true;d.classList.add('fin');setTimeout(()=>{d.close();d.remove();fermer?.()},calme?0:600)};

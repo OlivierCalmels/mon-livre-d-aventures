@@ -10,6 +10,7 @@
 <meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../impression.css" media="print">
 <link rel="icon" href="../icons/carte-tresor-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="../icons/carte-tresor-180.png">
+<script src="../texte.js"></script>
 <meta name="theme-color" content="#2c7a4b"><link rel="stylesheet" href="../fonts/polices.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#10271c);--ink:light-dark(#12301f,#eaf6e4);--card:light-dark(#fff,#1a3a2a);--hot:light-dark(#c9341c,#ff8a70);--onhot:light-dark(#fff,#2a0b04);--sun:#ffd23f;--line:light-dark(#b5d39a,#3a6650);--ok:light-dark(#1f6b3c,#8fdc9f);--pr-fond:var(--card);--pr-encre:var(--ink);--pr-accent:var(--hot);--pr-accent-encre:var(--onhot)}
@@ -30,7 +31,7 @@ button:focus-visible,a:focus-visible,.b:focus-within{outline:4px solid var(--sun
 #vue{display:block;max-width:100%;max-height:260px;border-radius:14px}
 @media print{.ret,.act{display:none!important}section{break-inside:avoid}.e.ok,.e.ko{color:#111!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+.t{flex-wrap:wrap}main h2,main p,main .b,main button{overflow-wrap:anywhere;max-width:100%}</style></head><body>
 <main><div class="bar"><a class="ret" href="../#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tester l'application</h1></div>
 <div class="int"><p id="bilan" role="status"></p><p>À faire sur le téléphone de la balade, dehors si possible. Rien ici ne touche à la vraie progression.</p></div>
 <div id="tests"></div>

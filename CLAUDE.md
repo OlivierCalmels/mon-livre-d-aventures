@@ -46,3 +46,7 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 
 - Chaque énigme réussie ouvre la fête (`fete.js`) : la porte d'un temple s'ouvre, la lettre gagnée en sort, avec message, confettis et son. La dernière étape fait sortir une étoile, puis mène au coffre.
 - Avec « Réduire les animations » sur le téléphone, tout s'affiche sans bouger.
+
+## Taille du texte
+
+- Réglage dans Paramètres (`texte.js`, clé `livre-texte`) : normal, grand, très grand. Vérifier tout nouvel écran en « Très grand » sur 375 px de large : rien ne doit dépasser.
