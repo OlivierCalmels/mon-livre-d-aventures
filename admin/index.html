@@ -35,7 +35,7 @@ button:focus-visible,a:focus-visible,.b:focus-within{outline:4px solid var(--sun
 <div class="int"><p id="bilan" role="status"></p><p>À faire sur le téléphone de la balade, dehors si possible. Rien ici ne touche à la vraie progression.</p></div>
 <div id="tests"></div>
 <section><h2>Rapport</h2><p>À coller dans la conversation si quelque chose ne marche pas.</p><div class="act"><button id="rapport">Copier le rapport</button><button id="vider">Effacer les résultats</button></div><p class="res" id="rapport-ok" role="status"></p></section></main>
-<script src="../capteurs.js"></script>
+<script src="../capteurs.js"></script><script src="../fete.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),CLE='livre-tests';
@@ -49,6 +49,7 @@ const T=[
  ['stock','Mémoire','La progression et les photos peuvent être gardées.','<button data-f="stock">Vérifier</button>'],
  ['gps','GPS','Position et précision. Acceptez la demande.','<button class="main" data-f="gps">Tester</button>'],
  ['bous','Boussole','La flèche doit viser l’obélisque et bouger quand vous tournez.','<button class="main" data-f="bous">Ouvrir ou fermer</button>','<div id="bou"></div>'],
+ ['fete','Fête d’une énigme réussie','La porte du temple s’ouvre et la lettre sort, avec le son.','<button class="main" data-f="fete">Voir la fête</button>'+juger('fete')],
  ['coffre','Caméra et coffre','Tournez sur vous-même, touchez le coffre, puis prenez la photo.','<button class="main" data-f="coffre">Chercher le coffre</button>'],
  ['photo','Photo et enregistrement','Prenez une photo, puis choisissez « Enregistrer l’image ».','<label class="b main">Prendre une photo<input type="file" id="cam" accept="image/*"></label><button data-f="partage" id="part" hidden>Enregistrer dans Photos</button>'+juger('photo'),'<img id="vue" alt="Photo de test" hidden>'],
  ['itin','Itinéraire Google Maps','Doit s’ouvrir à vélo, depuis votre position.',`<a class="b main" ${nav}>Ouvrir l’itinéraire</a>`+juger('itin')],
@@ -91,6 +92,7 @@ const F={
    if(e.souci)return noter('bous',false,e.souci);
    await attendre(500)}
   noter('bous',false,Capteurs.etat().pos?'GPS reçu, mais pas le capteur d’orientation : la flèche reste calée sur le nord. Fermez l’application, rouvrez-la et acceptez les mouvements.':'Le GPS ne répond pas. Essayez dehors.')},
+ fete(){fete({lettres:['A'],titre:'Bravo !',texte:'Tu as trouvé la réponse. Tu gagnes cette lettre\u00a0!',suite:'Je la range dans ma sacoche'})},
  coffre(){
   let v=null;ecoute++;
   Capteurs.tresor({trouve:x=>{v=x},photo:voir,fermer(){

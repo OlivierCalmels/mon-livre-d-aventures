@@ -80,7 +80,7 @@ figure{margin:0}figure img{display:block;width:100%;aspect-ratio:1;object-fit:co
 #al-page img{display:block;width:100%;max-width:520px;margin-bottom:16px;border:2px solid var(--line)}
 </style>
 <section id="album" hidden><div class="in"><h2>Notre album</h2><div id="al-ph"></div><div id="al-page"></div><div class="acts" id="al-act"></div><p class="msg" id="al-msg" role="status"></p></div></section>
-<script src="../capteurs.js"></script>
+<script src="../capteurs.js"></script><script src="../fete.js"></script>
 <script>
 {
 const {boussole,arreter,montrer,tresor}=Capteurs;
@@ -108,7 +108,7 @@ const S=[
  m:'Le portail est fermé ? Ferme les yeux et reste immobile, comme une statue. Écoute bien : trouve cinq bruits différents ! S’il est ouvert, cherche plutôt le gros animal en bois caché dans la cour.',rep:'L’animal est un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
 {n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',a:'DIX',t:'XNIOD',
  q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
- m:'Approche-toi de la grotte avec l’adulte et dis bonjour très fort. Est-ce qu’elle te répond ?',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
+ m:'Théâtre d’ombres dans la grotte ! L’adulte éclaire le mur avec la lampe de son téléphone. Croise tes pouces et bats des mains comme des ailes : Filou la pie s’envole ! Invente ensuite un autre animal et fais-le deviner. Reste sur le chemin, loin de l’eau.',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
 // Positions sur la carte : point (x, y) et nom (lx, ly).
 [[50,275,10,240],[160,262,190,272],[250,70,118,46],[360,92,392,60],[545,190,474,248],[440,246,398,290],[178,460,206,500],[190,370,72,396]].forEach(([x,y,lx,ly],i)=>Object.assign(S[i],{x,y,lx,ly}));
 // Promenades : titre, étapes, adresse (#grand-tour…). L'accueil utilise les mêmes adresses et la même clé.
@@ -226,7 +226,7 @@ function panel(){
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
   <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>`}
  if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>st.ok.includes(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
- h+=`<details class="rep heures"><summary>L’état de la balade, pour l’adulte</summary>${heures().map(([n,x])=>`<p><strong>${n}</strong> : ${x}</p>`).join('')}<label>Notes : heures, pauses, remarques<textarea id="notes" rows="4"></textarea></label><div class="acts"><button data-etat>Partager l’état de la balade</button></div></details>`;
+ h+=`<details class="rep heures"><summary>L’état de la balade, pour l’adulte</summary>${heures().map(([n,x])=>`<p><strong>${n}</strong> : ${x}</p>`).join('')}<label>Notes : heures, pauses, remarques<textarea id="notes" rows="4"></textarea></label><div class="acts"><button data-etat>Partager l’état de la balade</button>${nbPhotos()&&!CADRE?`<button data-toutes>${titrePhotos()}</button>`:''}</div></details>`;
  $('panel').innerHTML=h.replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');
  $('notes').value=st.n||'';
 }
@@ -234,7 +234,12 @@ function draw(){
  map();panel();album();if(!document.querySelector(`[data-bou="${Capteurs.etat().cible}"]`))arreter();montrer();
 }
 const goto=i=>{arreter();st.c=i;sure=0;pmsg='';w=[];msg='';save();draw();if(innerWidth<821)$('map').scrollIntoView({block:'start'})};
-const win=()=>{if(!st.ok.includes(st.c)){st.ok.push(st.c);noter(st.c,'e')}w=[];msg='';save()};
+const BRAVOS=['Bravo !','Génial !','Trop forte !','Championne !','Quelle enquête !','Bien joué !','Magnifique !'];
+const win=vu=>{if(!st.ok.includes(st.c)){const i=st.c,n=don(i).length,last=i===FIN;st.ok.push(i);noter(i,'e');
+  // Une fois la page redessinée : la porte s'ouvre et les lettres sortent.
+  setTimeout(()=>self.fete?.({signe:PIE,lettres:last?['★']:don(i),titre:last?'Sésame !':vu?'Et voilà !':BRAVOS[act().indexOf(i)%BRAVOS.length],
+   texte:last?'Tu as trouvé le mot magique ! Il ne reste plus qu’à ouvrir le coffre…':`${vu?'La réponse était':'Tu as trouvé'} <strong>${S[i].a}</strong>. ${n>1?'Tu gagnes ces lettres':don(i)[0]==='!'?'Tu gagnes ce signe':'Tu gagnes cette lettre'} !`.replace(/ !/g,'\u00a0!'),
+   suite:last?'Au trésor !':n>1?'Je les range dans ma sacoche':'Je la range dans ma sacoche',fermer(){$('panel').scrollIntoView({block:'start'});document.querySelectorAll('.sac i.l').forEach(x=>x.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-10deg)'},{transform:'scale(1)'}],{duration:500}))}}))}w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
  if(e.target.closest('a[href*="google"]')){noter(st.parti?st.c:'x','d',1);save()}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
@@ -243,13 +248,14 @@ $('panel').addEventListener('click',e=>{
  if('ra'in d)return tresor({trouve(){if(!st.mi.includes(FIN))st.mi.push(FIN);noter(FIN,'m');save()},photo:f=>ajouter(FIN,f),fermer:draw});
  if('sv'in d)return donnerPhoto(st.c);
  if('souv'in d)return souvenir();
+ if('toutes'in d)return toutes();
  if('etat'in d){const x=etat(),copier=()=>navigator.clipboard?.writeText(x).then(()=>b.textContent='État copié',()=>b.textContent='Partage impossible : fais une capture d’écran');
   if(MOBILE&&navigator.share)navigator.share({text:x}).catch(e=>{if(e.name!=='AbortError')copier()});else copier();return}
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
   if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.'}}}
  else if('del'in d){w.pop();msg=''}
  else if('hint'in d){msg='';st.h.push(st.c);save()}
- else if('rep'in d){if(sure){sure=0;win()}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
+ else if('rep'in d){if(sure){sure=0;win(1)}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
  else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];if(st.mi.includes(st.c))noter(st.c,'m');save()}
  else if(d.next!=null){if(st.ok.includes(st.c))noter(+d.next,'a');return goto(+d.next)}
  save();draw()});
@@ -275,6 +281,12 @@ async function ajouter(i,f){
   try{await bd('readwrite',s=>s.put({buf,t},CK+'/'+i))}catch(e){dire('Photo visible, mais pas gardée dans le jeu : enregistre-la dans Photos.')}
  }catch(e){pmsg='Cette photo ne s’ouvre pas. Essaie encore.'}
  URL.revokeObjectURL(u);draw()}
+// Toutes les photos de la promenade d'un coup : « Enregistrer les images » sur iPhone, téléchargements ailleurs.
+const nbPhotos=()=>act().filter(i=>ph[i]).length,titrePhotos=()=>nbPhotos()>1?`Récupérer les ${nbPhotos()} photos`:'Récupérer la photo';
+function toutes(){
+ const F=act().map((i,k)=>ph[i]&&new File([ph[i].b],`aventure-${k+1}-${S[i].n.normalize('NFD').replace(/[^a-z ]/gi,'').trim().toLowerCase().replace(/ +/g,'-')}.jpg`,{type:'image/jpeg',lastModified:ph[i].t})).filter(Boolean);
+ if(MOBILE&&navigator.canShare?.({files:F}))return navigator.share({files:F}).catch(()=>{});
+ F.forEach((f,k)=>setTimeout(()=>{const u=URL.createObjectURL(f);Object.assign(document.createElement('a'),{href:u,download:f.name}).click();setTimeout(URL.revokeObjectURL,6e4,u)},k*300))}
 // Feuille de partage sur téléphone, téléchargement ailleurs.
 function donner(f){
  if(MOBILE&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
@@ -330,9 +342,9 @@ function album(){
  const l=act().filter(i=>ph[i]);$('album').hidden=!l.length||!(voir||st.ok.includes(FIN));
  $('al-ph').innerHTML=l.map(i=>`<figure><img src="${ph[i].url}" alt="Photo de l’étape ${S[i].n}"><figcaption>${S[i].n}</figcaption></figure>`).join('');
  $('al-page').innerHTML=page?`<img src="${page.url}" alt="Page souvenir avec la carte et les photos">`:'';
- $('al-act').innerHTML=`<button class="${page?'':'main'}" data-a="faire">${page?'Refaire la page':'Créer la page A4'}</button>`+(page&&!CADRE?'<button class="main" data-a="pdf">Enregistrer ou imprimer le PDF</button><button data-a="jpg">Enregistrer en image</button>':'');
+ $('al-act').innerHTML=(CADRE?'':`<button data-a="toutes">${titrePhotos()}</button>`)+`<button class="${page?'':'main'}" data-a="faire">${page?'Refaire la page':'Créer la page A4'}</button>`+(page&&!CADRE?'<button class="main" data-a="pdf">Enregistrer ou imprimer le PDF</button><button data-a="jpg">Enregistrer en image</button>':'');
 }
-$('album').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='faire')souvenir();else if(a)donner(page[a])});
+$('album').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='faire')souvenir();else if(a==='toutes')toutes();else if(a)donner(page[a])});
 $('panel').addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0]){pmsg='';ajouter(st.c,e.target.files[0])}});
 (async()=>{try{if(ordre==='recommencer')await bd('readwrite',s=>s.delete(IDBKeyRange.bound(CK+'/0',CK+'/9')));for(let i=0;i<8;i++){const r=await bd('readonly',s=>s.get(CK+'/'+i));if(r)poser(i,r.buf,r.t)}
  if(slug==='demo')for(const i of act())if(!ph[i]){const c=toile(600,800),x=c.getContext('2d');x.fillStyle=`hsl(${i*45} 45% 55%)`;x.fillRect(0,0,600,800);x.fillStyle='#fff';x.font='800 54px sans-serif';x.textAlign='center';x.fillText(S[i].n,300,400);poser(i,await(await jpeg(c,.8)).arrayBuffer(),Date.now())}

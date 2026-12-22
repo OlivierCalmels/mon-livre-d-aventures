@@ -41,3 +41,8 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 - Chaque étape a un paragraphe sur le lieu (`LIEU`), d'une dizaine de lignes sur iPhone (350 à 420 caractères), lisible à 7 ans.
 - Seulement des faits vérifiés sur une source. Ne jamais y donner la réponse d'une énigme ou d'une mission.
 - Affiché avant l'énigme, puis replié sous « L'histoire du lieu » une fois l'étape réussie.
+
+## Fête
+
+- Chaque énigme réussie ouvre la fête (`fete.js`) : la porte d'un temple s'ouvre, la lettre gagnée en sort, avec message, confettis et son. La dernière étape fait sortir une étoile, puis mène au coffre.
+- Avec « Réduire les animations » sur le téléphone, tout s'affiche sans bouger.
