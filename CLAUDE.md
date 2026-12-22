@@ -51,3 +51,8 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 ## Taille du texte
 
 - Réglage dans Paramètres (`texte.js`, clé `livre-texte`) : normal, grand, très grand. Vérifier tout nouvel écran en « Très grand » sur 375 px de large : rien ne doit dépasser.
+
+## Passer une étape
+
+- Toute étape peut être passée (`st.sk`), en deux appuis. Ses lettres sont données quand même : le mot final reste possible.
+- Si on passe la dernière, le coffre et l'énigme finale viennent là où on est (`st.ici`). On peut toujours revenir en arrière.

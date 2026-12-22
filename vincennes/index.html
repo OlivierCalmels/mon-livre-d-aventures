@@ -67,6 +67,7 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .won b{font:800 46px/68px Grandstander,sans-serif;width:64px;height:64px;flex:none;text-align:center;background:var(--sun);color:#12301f;border-radius:16px;transform:rotate(-5deg)}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
+.passer{border-top:2px solid var(--line);margin:14px 0 0;padding-top:12px;font-size:15px}.passer button{display:block;margin-top:8px;font-size:15px}
 .rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:1.3;padding:11px 0}.rep p{margin:0}.heures{margin:12px 0 0;font-size:15px}.heures .acts{margin:10px 0 0}.heures textarea{display:block;width:100%;margin-top:4px;padding:10px;font:16px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px}.box .rep p{font-weight:800}.panel h2~h3{font-size:20px;margin-bottom:6px}.box h3{font-size:20px}
 .fil{font-weight:700}.fil svg{float:left;width:64px;margin:2px 12px 4px 0;background:var(--water);border-radius:12px;padding:5px}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
@@ -93,7 +94,7 @@ const S=[
  q:'Regarde la route rouge, sans y aller.\nTu vois les grandes bandes blanches du passage piéton ?\nUn animal d’Afrique a des rayures, lui aussi.\nIl galope, et il a une petite crinière toute droite.\nQui est-ce ?',h:'On dirait un cheval en pyjama. Son nom commence par Z.',
  m:'Attrape le Grand Rocher ! Tends le bras et ferme un œil : pince le sommet entre deux doigts, ou pose le rocher sur ta main. L’adulte se place derrière toi, sur le chemin, et prend la photo au bon moment.',r:'Contourne le zoo et rejoins le petit lac de Saint-Mandé. L’adulte ouvre l’itinéraire. S’il faut traverser une route, on descend du vélo et on traverse à pied.'},
 {n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',a:'CANARD',t:'NRCOADAIR',
- q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri est aussi un angle de la table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
+ q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri fait penser au nom des angles de table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
  m:'Trouve le plus gros tronc d’arbre au bord du lac. À deux, arrivez-vous à en faire le tour avec vos bras ?',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
 {n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',a:'QUATRE',t:'RTAIEUQ',
  q:'Regarde le donjon, la plus haute tour.\nÀ chaque coin, il a une petite tour ronde collée contre lui.\nD’ici, tu ne les vois pas toutes : réfléchis !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Un carré a autant de coins.',
@@ -176,8 +177,15 @@ const noter=(i,k,der)=>{const o=st.t[i]??={};if(der||!o[k])o[k]=Date.now()};
 const hm=x=>new Date(x).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const heures=()=>[...(st.t.x?.d?[['En route vers le départ','départ '+hm(st.t.x.d)]]:[]),...act().map(i=>[i,{...st.t[i],p:ph[i]?.t}]).map(([i,o])=>[S[i].n,[['a','arrivée'],['e','énigme'],['p','photo'],['m',i===FIN?'coffre':'mission'],['d','départ']].filter(([k])=>o[k]).map(([k,n])=>n+' '+hm(o[k])).join(', ')]).filter(l=>l[1])];
 // Texte à partager : promenade, avancement, indices, heures et notes de l'adulte. Aucune photo ni position.
-const etat=()=>[M[NUM][0]+', '+new Date().toLocaleDateString('fr-FR')+' à '+hm(Date.now()),'Étape en cours : '+S[st.c].n,'Énigmes réussies : '+st.ok.length+' sur '+act().length+(st.ok.length?' ('+st.ok.map(i=>S[i].n).join(', ')+')':''),'Indices demandés : '+(st.h.map(i=>S[i].n).join(', ')||'aucun'),'Missions réussies : '+(st.mi.map(i=>S[i].n).join(', ')||'aucune'),...heures().map(l=>l.join(' : ')),...(st.n?['Notes : '+st.n]:[])].join('\n');
-const act=()=>M[st.m][1],ready=()=>AVANT.every(i=>st.ok.includes(i));
+const etat=()=>[M[NUM][0]+', '+new Date().toLocaleDateString('fr-FR')+' à '+hm(Date.now()),'Étape en cours : '+S[st.c].n,'Énigmes réussies : '+st.ok.length+' sur '+act().length+(st.ok.length?' ('+st.ok.map(i=>S[i].n).join(', ')+')':''),'Indices demandés : '+(st.h.map(i=>S[i].n).join(', ')||'aucun'),...(act().some(passee)||st.ici?['Étapes passées : '+[...act().filter(passee),...(st.ici?[FIN]:[])].map(i=>S[i].n).join(', ')]:[]),'Missions réussies : '+(st.mi.map(i=>S[i].n).join(', ')||'aucune'),...heures().map(l=>l.join(' : ')),...(st.n?['Notes : '+st.n]:[])].join('\n');
+// Étapes passées : st.sk (leurs lettres sont données quand même). Si la dernière est passée, st.ici : le coffre vient là où on est.
+st.sk??=[];
+const FINPLACE={...S[FIN]},ICI={s:'Surprise ! Filou est trop fatiguée pour voler plus loin. Elle vient de se poser tout près de toi, avec le coffre du vieux garde. Mais elle ne peut pas l’ouvrir : toutes les lettres du mot magique sont dans ta sacoche.',
+ m:'Mets-toi dans un endroit calme, loin de la route et de l’eau. Dis tout haut « Sésame, ouvre-toi ! », puis touche le bouton. Le coffre est tout près…'};
+const ici=v=>{st.ici=v;Object.assign(S[FIN],{s:FINPLACE.s,m:FINPLACE.m},v?ICI:{})};if(st.ici)ici(true);
+const passee=i=>st.sk.includes(i)&&!st.ok.includes(i),faite=i=>st.ok.includes(i)||st.sk.includes(i);
+const trajet=()=>act().filter(i=>!passee(i)&&!(st.ici&&i===FIN)); // ce que montre la carte
+const act=()=>M[st.m][1],ready=()=>AVANT.every(faite);
 // iPhone : lien propre à l'appli Google Maps, car elle ignore le mode vélo des liens web.
 // saddr vide = position actuelle. Ailleurs (ou dans un cadre) : lien web.
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&self===top;
@@ -200,34 +208,39 @@ function scene(){
  ${g(30,-22,'<path d="M140 366h42M146 366v-24M155 366v-24M167 366v-24M176 366v-24" stroke="#fff" stroke-width="5"/><path d="M139 343q22-28 44 0z" fill="#fff"/>')}
  ${g(62,-44,'<path d="M18 372h40q-6 14-20 14T18 372z" fill="#a4572a"/>')}
  <g stroke="#fff" fill="none" stroke-linejoin="round"><path d="M34 92V52" stroke-width="5" stroke-linecap="round"/><path d="M34 34 46 58H22z" fill="#ffd23f" stroke="none"/><path d="M27 22V4L41 22V4" stroke-width="4.5" stroke-linecap="round"/></g>
- <path d="${route(act().map(i=>S[i]))}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" stroke-linejoin="round"/>`}
-const pie=()=>{const A=act(),p=A.indexOf(st.c),s=S[A[Math.min(A.length-1,!st.parti?0:st.ok.includes(st.c)?p+1:p)]];return`<g transform="translate(${s.x+([0,2,7].includes(S.indexOf(s))?34:-40)} ${Math.max(s.y-26,34)})" pointer-events="none"><g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round">${PIE.replace(/fill="[^"]+"/g,'')}</g>${PIE}</g>`};
+ <path d="${route(trajet().map(i=>S[i]))}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" stroke-linejoin="round"/>`}
+const pie=()=>{const A=act(),p=A.indexOf(st.c),v=!st.parti?A[0]:faite(st.c)?A.find((i,k)=>k>p&&!passee(i))??st.c:st.c,s=S[st.ici&&v===FIN?trajet().at(-1)??FIN:v];return`<g transform="translate(${s.x+([0,2,7].includes(S.indexOf(s))?34:-40)} ${Math.max(s.y-26,34)})" pointer-events="none"><g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round">${PIE.replace(/fill="[^"]+"/g,'')}</g>${PIE}</g>`};
 function map(){
- $('map').innerHTML=scene()+`${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${act().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`+pie();
+ $('map').innerHTML=scene()+`${S.map((s,i)=>`<g class="n ${st.ok.includes(i)?'ok':''} ${i===st.c?'on':''} ${trajet().includes(i)?'':'off'}" data-i="${i}" role="button" tabindex="${act().includes(i)?0:-1}" aria-label="Étape ${act().indexOf(i)+1||'non jouée'}, ${s.n}"><circle cx="${s.x}" cy="${s.y}" r="21"/><text x="${s.x}" y="${s.y+8}">${act().includes(i)?act().indexOf(i)+1:'–'}</text></g><text x="${s.lx}" y="${s.ly}" ${act().includes(i)?'':'opacity=".4"'}>${s.n}</text>`).join('')}`+pie();
 }
 const photo=i=>`<div class="box"><h3>La photo souvenir</h3>${ph[i]?`<img class="ph" src="${ph[i].url}" alt="Ta photo de l’étape">`:'<p>Étape réussie, ça mérite une photo !</p>'}${pmsg?`<p class="msg">${pmsg}</p>`:''}<div class="acts"><label class="go">${ph[i]?'Changer la photo':'Prendre une photo'}<input type="file" id="cam" accept="image/*"></label>${ph[i]&&!CADRE?'<button data-sv>Enregistrer dans Photos</button>':''}</div></div>`;
 // Avant la première énigme : rejoindre le départ.
 const depart=()=>{const i=act()[0],s=S[i];return`<p class="k">Avant de commencer</p><h2>En route vers le départ</h2><p>Cette nuit, Filou la pie a volé le mot magique du vieux garde du bois. Sans ce mot, son coffre au trésor reste fermé !</p><p>Mais le sac de Filou est percé : elle perd des lettres partout. Et à chaque arrêt, elle laisse une énigme pour te retarder. Suis-la !</p><p>${DEBUT[i]||''}</p>
  <p class="q">Rendez-vous à ${s.p.startsWith('l’')||s.p.startsWith('la ')?s.p:s.p.replace(/^le /,'au ').replace('à au','au')}.</p><div class="acts"><a class="go" ${nav(s)}>Ouvrir l’itinéraire</a><button data-bou="${i}">Boussole</button><button data-parti>Je suis arrivée !</button></div><div id="bou"></div><p class="sac">La première énigme t’attend là-bas.</p>`};
+// Passer une étape : deux appuis, pour qu'un doigt posé par erreur ne suffise pas.
+let passe=-1;
+const passer=i=>`<p class="passer">${passe===i?(i===FIN?'Filou viendra te retrouver ici, avec le coffre.':'Tu gagneras quand même ses lettres.'):'Trop fatigués, ou plus le temps ?'} <button data-passer="${i}">${passe===i?'Oui, passer':'Passer'} l’étape : ${S[i].n}</button></p>`;
 function panel(){
  if(!st.parti){$('panel').innerHTML=depart().replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');return}
- const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN;
- let h=`<p class="k">Étape ${pos+1} sur ${A.length} : ${s.p}</p><h2>${s.n}</h2>${s.s?`<p>${s.s}</p>`:''}`;
+ const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN,saut=passee(i),loin=last&&st.ici;
+ let h=`<p class="k">${loin?'Dernière étape : tout près de toi':`Étape ${pos+1} sur ${A.length} : ${s.p}`}</p><h2>${loin?'Le coffre de Filou':s.n}</h2>${s.s?`<p>${s.s}</p>`:''}`;
  const lieu=`<p>${LIEU[i]}</p>`;
- h+=done?`<details class="rep"><summary>L’histoire du lieu</summary>${lieu}</details>`:(s.s?'<h3>L’histoire du lieu</h3>':'')+lieu+(PRUDENCE[i]?`<p><strong>${PRUDENCE[i]}</strong></p>`:'');
- if(done){
-  h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Filou s’excuse : elle voulait seulement voir ce qui brille. Le vieux garde lui pardonne, et il te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
+ if(!loin)h+=done||saut?`<details class="rep"><summary>L’histoire du lieu</summary>${lieu}</details>`:(s.s?'<h3>L’histoire du lieu</h3>':'')+lieu+(PRUDENCE[i]?`<p><strong>${PRUDENCE[i]}</strong></p>`:'');
+ if(done||saut){
+  if(saut)h+=`<p class="q">Étape passée !</p><p>Filou a quand même perdu ${don(i).length>1?'ces lettres':don(i)[0]==='!'?'ce signe':'cette lettre'} en route : dans ta sacoche !</p><div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><button data-jouer>Jouer cette étape quand même</button>`;
+  else h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Filou s’excuse : elle voulait seulement voir ce qui brille. Le vieux garde lui pardonne, et il te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;
-  h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
-  if(!last){const j=A[pos+1],skip=!s.r||j!==(s.vers??(i+1)%8);
-   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3>${FIL[i+'>'+j]?`<p class="fil"><svg viewBox="-32 -28 72 50" aria-hidden="true">${PIE}</svg>${FIL[i+'>'+j]}</p>`:''}<p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div></div>`}
- }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!st.ok.includes(k))}">Aller à l’énigme manquante</button>`;
+  if(!saut)h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  if(!last){const j=A.find((k,n)=>n>pos&&!passee(k)),skip=!s.r||j!==(s.vers??(i+1)%8);
+   h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p class="fil"><svg viewBox="-32 -28 72 50" aria-hidden="true">${PIE}</svg>${FIL[i+'>'+j]||'Filou a pris un raccourci à travers le bois ! Elle a laissé des plumes noires et blanches tout le long du chemin.'}</p><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div>${passer(j)}</div>`;
+   if(st.ici)h=h.slice(0,h.lastIndexOf('<div class="box"><h3>En route vers'))+`<div class="box"><h3>Le coffre t’attend</h3><p>Filou s’est posée tout près de toi !</p><div class="acts"><button class="main" data-next="${FIN}">Aller voir Filou</button></div></div>`}
+ }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!faite(k))}">Aller à l’énigme manquante</button>`;
  else{
   h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
-  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>`}
- if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>st.ok.includes(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
+  <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>${loin?`<p><button data-loin>Finalement, on va jusqu’à l’étape : ${s.n}</button></p>`:passer(i)}`}
+ if(!(last&&done))h+=`<div class="sac"><span>Ma sacoche</span><div>${AVANT.flatMap(k=>don(k).map(l=>faite(k)?`<i class="l">${l}</i>`:'<i>?</i>')).join('')}</div></div>`;
  h+=`<details class="rep heures"><summary>L’état de la balade, pour l’adulte</summary>${heures().map(([n,x])=>`<p><strong>${n}</strong> : ${x}</p>`).join('')}<label>Notes : heures, pauses, remarques<textarea id="notes" rows="4"></textarea></label><div class="acts"><button data-etat>Partager l’état de la balade</button>${nbPhotos()&&!CADRE?`<button data-toutes>${titrePhotos()}</button>`:''}</div></details>`;
  $('panel').innerHTML=h.replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');
  $('notes').value=st.n||'';
@@ -244,7 +257,12 @@ const win=vu=>{if(!st.ok.includes(st.c)){const i=st.c,n=don(i).length,last=i===F
    suite:last?'Au trésor !':n>1?'Je les range dans ma sacoche':'Je la range dans ma sacoche',fermer(){$('panel').scrollIntoView({block:'start'});document.querySelectorAll('.sac i.l').forEach(x=>x.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-10deg)'},{transform:'scale(1)'}],{duration:500}))}}))}w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
  if(e.target.closest('a[href*="google"]')){noter(st.parti?st.c:'x','d',1);save()}
- const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];if(!('rep'in d))sure=0;
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];
+ if(d.passer!=null){const i=+d.passer;if(passe!==i)passe=i;else{passe=-1;w=[];msg='';if(i===FIN){if(!ready())st.c=i;ici(true);if(ready()){noter(i,'a');return goto(i)}}else st.sk.push(i);save()}return draw()}
+ passe=-1;
+ if('jouer'in d){st.sk=st.sk.filter(i=>i!==st.c);return goto(st.c)}
+ if('loin'in d){ici(false);const A=act(),k=A.filter(i=>i!==FIN&&st.ok.includes(i)).at(-1);return goto(k??FIN)}
+if(!('rep'in d))sure=0;
  if('bou'in d){if(st.parti){noter(st.c,'d',1);save()}return boussole(+d.bou,S[+d.bou].ll)}
  if('parti'in d){st.parti=true;noter(act()[0],'a');return goto(act()[0])}
  if('ra'in d)return tresor({trouve(){if(!st.mi.includes(FIN))st.mi.push(FIN);noter(FIN,'m');save()},photo:f=>ajouter(FIN,f),fermer:draw});
@@ -259,7 +277,7 @@ $('panel').addEventListener('click',e=>{
  else if('hint'in d){msg='';st.h.push(st.c);save()}
  else if('rep'in d){if(sure){sure=0;win(1)}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
  else if('mi'in d){st.mi=st.mi.includes(st.c)?st.mi.filter(x=>x!==st.c):[...st.mi,st.c];if(st.mi.includes(st.c))noter(st.c,'m');save()}
- else if(d.next!=null){if(st.ok.includes(st.c))noter(+d.next,'a');return goto(+d.next)}
+ else if(d.next!=null){if(faite(st.c))noter(+d.next,'a');return goto(+d.next)}
  save();draw()});
 const pick=e=>{const g=e.target.closest('.n');if(g&&act().includes(+g.dataset.i))goto(+g.dataset.i)};
 $('panel').addEventListener('input',e=>{if(e.target.id==='notes'){st.n=e.target.value.trim();save()}});
@@ -313,8 +331,8 @@ async function souvenir(){
  const pastille=(n,X,Yy,r)=>{x.beginPath();x.arc(X,Yy,r,0,7);x.fillStyle='#ffd23f';x.fill();x.lineWidth=4;x.strokeStyle='#12301f';x.stroke();texte(n,X,Yy+r*.36,`800 ${r*1.05}px Nunito,sans-serif`,'#12301f')};
  const cell=async(i,X,Yy,w,h)=>{const ih=h-52;x.save();x.beginPath();x.roundRect(X,Yy,w,ih,26);x.clip();
   if(ph[i]){const m=await image(ph[i].url),k=Math.max(w/m.naturalWidth,ih/m.naturalHeight),a=m.naturalWidth*k,b=m.naturalHeight*k;x.drawImage(m,X+(w-a)/2,Yy+(ih-b)/2,a,b)}
-  else{x.fillStyle='#dcefc6';x.fillRect(X,Yy,w,ih);texte('Pas de photo',X+w/2,Yy+ih/2+10,'800 32px Nunito,sans-serif','#2c7a4b')}
-  x.restore();pastille(A.indexOf(i)+1,X+46,Yy+46,32);texte(S[i].n,X+w/2,Yy+ih+38,'800 32px Nunito,sans-serif','#12301f')};
+  else{x.fillStyle='#dcefc6';x.fillRect(X,Yy,w,ih);texte(passee(i)?'Étape passée':'Pas de photo',X+w/2,Yy+ih/2+10,'800 32px Nunito,sans-serif','#2c7a4b')}
+  x.restore();pastille(A.indexOf(i)+1,X+46,Yy+46,32);texte(st.ici&&i===FIN?'Le trésor':S[i].n,X+w/2,Yy+ih+38,'800 32px Nunito,sans-serif','#12301f')};
  const rang=async(l,Yy)=>{const w=(L-G*(l.length-1))/l.length;for(let k=0;k<l.length;k++)await cell(l[k],B+k*(w+G),Yy,w,rh)};
  await rang(D.h,Y);await rang(D.b,my+mh+G);
  if(cote){const w=(L-mw-2*G)/2,h=Math.min(mh,w*4/3+52),yy=my+(mh-h)/2;await cell(D.g,B,yy,w,h);await cell(D.d,W-B-w,yy,w,h)}
