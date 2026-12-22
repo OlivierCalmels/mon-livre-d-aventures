@@ -65,6 +65,7 @@
       s.inf && (s.inf.de || s.inf.re || s.inf.km) && `Corrigé à la main : ${[s.inf.de && 'départ ' + s.inf.de, s.inf.re && 'retour ' + s.inf.re, s.inf.km && s.inf.km + ' km faits'].filter(Boolean).join(', ')}`,
       '', `Mes notes : ${s.n || 'aucune'}`,
       manque && `À savoir : ${manque} étape${manque > 1 ? 's' : ''} sans heure complète. Pose-moi la question si tu en as besoin.`,
+      `Technique : écran ${innerWidth} × ${innerHeight}, page ${document.documentElement.scrollHeight}, ${[...document.querySelectorAll('.vue,#v-accueil')].filter(e => !e.hidden).map(e => `zone ${e.id} ${e.clientHeight}/${e.scrollHeight}, `).join('')}${navigator.standalone ? 'app de l’écran d’accueil' : 'navigateur'}, ${(navigator.userAgent.match(/OS [\d_]+|Version\/[\d.]+/g) || []).join(' ')}`,
       'L’arrivée est notée quand on touche « Je suis arrivée ! », et le départ quand on ouvre l’itinéraire ou la boussole. Les pauses en route sont comptées dans les trajets.'
     ].filter(x => x || x === '').join('\n');
   };

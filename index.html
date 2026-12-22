@@ -56,6 +56,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-bottom:34px}.cols h3{font-size:22px;margin-bottom:8px}
 #v-conseils h2{font-size:30px;margin-bottom:16px}summary{font-weight:800;min-height:46px;cursor:pointer}
 @media(max-width:760px){#v-accueil .in{grid-template-columns:minmax(0,1fr)}#v-accueil{padding:64px 20px 20px}#v-accueil .in{gap:14px}#v-accueil p{margin:8px 0 16px}#v-accueil svg{max-width:min(420px,38svh);margin:auto}#v-accueil .tx{order:2}}
+/* Chaque vue défile dans sa propre zone. Sur iPhone, depuis l'écran d'accueil, la page entière restait parfois bloquée. */
+@media screen{#v-accueil,.vue{position:fixed;inset:0;min-height:0!important;overflow-x:hidden;overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}
+#v-accueil{align-content:safe center}.vue{padding-top:0}.vue .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 58px 10px 0;min-height:68px;margin-bottom:10px}}
 @media print{.act,.ret,.bas .b{display:none!important}.vue,#v-accueil{padding:0!important}.pro svg{background:#2c7a4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pro article{border:1px solid #999;break-inside:avoid}.cols{display:block}.cols>div{margin-bottom:8mm}}
 </style></head><body>
 <main id="v-accueil"><div class="in">
@@ -139,11 +142,11 @@ const lieux=()=>{const f=favs(),dans=p=>f.some(x=>x.p===p);
 const raccourci=()=>{const x=favs()[0],a=$('fav1');a.hidden=!x;$('lancer').classList.toggle('f',!x);$('lancer').textContent=x?'Toutes les aventures':'Lancer une aventure';if(x){a.href=x.u;a.textContent='★ '+x.p.nom}};
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const u=b.dataset.fav,f=favoris(),mis=!f.includes(u);
  try{localStorage.setItem('livre-favoris',JSON.stringify(mis?[u,...f]:f.filter(x=>x!==u)))}catch(e){}
- lieux();if(mis)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.querySelector(`[data-fav="${u}"]`)?.focus({preventScroll:true})});
+ lieux();if(mis)$('v-aventures').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.querySelector(`[data-fav="${u}"]`)?.focus({preventScroll:true})});
 $('lieux').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;
  if(b.dataset.sur)location.href=b.dataset.u;else{b.dataset.sur=1;b.textContent='Effacer les réponses et les photos ?'}});
 const vue=()=>{const v=['aventures','conseils'].find(x=>'#'+x===location.hash)||'accueil';
- for(const x of['accueil','aventures','conseils'])$('v-'+x).hidden=x!==v;if(v==='aventures')lieux();if(v==='accueil')raccourci();scrollTo(0,0)};
+ for(const x of['accueil','aventures','conseils'])$('v-'+x).hidden=x!==v;if(v==='aventures')lieux();if(v==='accueil')raccourci();$('v-'+v).scrollTop=0};
 addEventListener('hashchange',vue);addEventListener('pageshow',e=>{if(e.persisted)vue()});vue();
 }
 </script><script src="parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script><script src="retour.js"></script><script src="admin-lien.js"></script></body></html>

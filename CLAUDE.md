@@ -68,3 +68,7 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 - Les photos y gardent leur format d'iPhone (3:4 ou 4:3), sans être coupées. On peut les recadrer (`recadrer.js`, cadre gardé dans `st.cr`) : la photo d'origine n'est jamais modifiée.
 - Les infos de la balade (`st.inf` : participants, départ, retour, kilomètres) se corrigent dans l'album. Elles restent sur le téléphone : ne jamais les écrire dans le dépôt.
 - « Envoyer par mail » ouvre le partage du téléphone avec le texte, la page et les photos. C'est l'utilisateur qui choisit le destinataire et envoie.
+
+## Défilement
+
+- Dans `index.html`, chaque vue défile dans sa propre zone (`position:fixed`, `overflow-y:scroll`), à cause d'un blocage signalé sur iPhone depuis l'écran d'accueil. Ne pas revenir au défilement de la page entière sans essai sur un vrai iPhone.
