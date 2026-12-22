@@ -19,7 +19,7 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 ## Carte
 
 - Nord en haut.
-- Les points GPS choisis sur place par Olivier font foi : Grand Rocher en 48.831307,2.416631, entre le lac et le bois, d'où on voit bien le rocher. Ne pas revenir à l'entrée du zoo.
+- Les points GPS choisis sur place par Olivier font foi : Grand Rocher en 48.831307,2.416631, entre le lac et le bois, d'où on voit bien le rocher. Ne pas revenir à l'entrée du zoo. De là, le rocher est loin : ne pas demander d'en observer les détails. On voit bien le passage piéton de la route rouge (rester avant, sur le chemin).
 - Le tracé va de la première à la dernière étape. Ne pas dessiner le retour au départ.
 
 ## Énigmes

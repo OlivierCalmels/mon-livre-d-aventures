@@ -92,3 +92,18 @@ Qui suis-je ?
 - Lettres proposées : RUAMTOE
 
 Dans cette série, la première lettre de chaque réponse formait le mot final : C, O, U, R, A, G, E.
+
+# Énigmes remplacées après la balade
+
+## Grand Rocher : BETON
+
+Remplacée parce que, depuis le point de vue choisi, le rocher est trop loin pour observer sa matière.
+
+Regarde bien le rocher : ce n'est pas de la vraie pierre.
+On verse cette matière toute molle et grise.
+Elle sèche, et elle devient dure pour toujours.
+On en fait des ponts et des immeubles.
+En quoi est le rocher ?
+
+- Indice : Les maçons la préparent dans un camion qui tourne.
+- Lettres proposées : NOIBTER
