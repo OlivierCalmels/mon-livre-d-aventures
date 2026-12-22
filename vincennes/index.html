@@ -68,6 +68,8 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 .box{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
 .box h3{font-size:20px;margin-bottom:6px}
 .passer{border-top:2px solid var(--line);margin:14px 0 0;padding-top:12px;font-size:15px}.passer button{display:block;margin-top:8px;font-size:15px}
+.panel .mot{cursor:pointer;border-radius:4px;font-weight:800;text-decoration:underline 3px;text-decoration-color:var(--sun);text-underline-offset:3px}.panel .mot.vu{background:var(--sun);color:#12301f}
+.sens:empty{display:none}.panel .sens{font-weight:400;font-size:16px;border-left:5px solid var(--sun);padding-left:10px;margin:0 0 14px}
 .rep{margin:0 0 10px;border:0;padding:0}.rep summary{line-height:1.3;padding:11px 0}.rep p{margin:0}.heures{margin:12px 0 0;font-size:15px}.heures .acts{margin:10px 0 0}.heures textarea{display:block;width:100%;margin-top:4px;padding:10px;font:16px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px}.box .rep p{font-weight:800}.panel h2~h3{font-size:20px;margin-bottom:6px}.box h3{font-size:20px}
 .fil{font-weight:700}.fil svg{float:left;width:64px;margin:2px 12px 4px 0;background:var(--water);border-radius:12px;padding:5px}
 .sac{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-size:15px;font-weight:700}
@@ -97,16 +99,16 @@ const S=[
  q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri fait penser au nom des angles de table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
  m:'Trouve le plus gros tronc d’arbre au bord du lac. À deux, arrivez-vous à en faire le tour avec vos bras ?',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
 {n:'Le château',p:'l’esplanade du château',ll:'48.84064,2.43558',a:'QUATRE',t:'RTAIEUQ',
- q:'Regarde le donjon, la plus haute tour.\nÀ chaque coin, il a une petite tour ronde collée contre lui.\nD’ici, tu ne les vois pas toutes : réfléchis !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Un carré a autant de coins.',
+ q:'Regarde le donjon, la plus haute tour.\nÀ chaque coin, il a une petite tour ronde.\nCe sont des [tourelles].\nD’ici, tu ne les vois pas toutes : réfléchis !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Un carré a autant de coins.',
  m:'Le Grand Rocher fait 65 m, le donjon 52 m. Lequel gagne, et de combien ?',rep:'Le rocher, de 13 mètres !',r:'Prends l’avenue des Minimes, le long du Parc floral, jusqu’au lac.'},
 {n:'Les Minimes',p:'le lac des Minimes',ll:'48.83629,2.45877',a:'TROIS',t:'OIDRTS',
  q:'Imagine : 12 moines partent en barque.\n5 moines rament.\n4 moines pêchent.\nTous les autres dorment !\nCombien de moines dorment ? Écris le nombre en lettres.',h:'5 + 4 = 9. Combien faut-il ajouter pour aller jusqu’à 12 ?',
  m:'La course d’escargots ! Sur une allée large, loin de l’eau, choisis une arrivée à 10 grands pas. Fais la course à pied contre l’adulte : le DERNIER arrivé gagne. Mais si tu t’arrêtes de bouger, tu as perdu !',r:'Laisse l’adulte ouvrir l’itinéraire : direction la route de la Pyramide.'},
 {n:'Obélisque',p:'l’obélisque de Louis XV',ll:'48.83393,2.44520',a:'BOULE',t:'LUOCEBI',
  q:'Lève les yeux tout en haut.\nIl y a une longue pointe dorée.\nSur quoi est-elle posée ?\nC’est rond, c’est en pierre, et on en met aussi sur le sapin de Noël.',h:'On joue avec à la pétanque.',
- m:'Cherche un blason avec une couronne au-dessus. Combien de fleurs de lys y a-t-il dedans ?',rep:'Trois, comme sur le blason des rois de France.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
+ m:'Cherche un [blason] avec une couronne au-dessus. Combien de fleurs de lys y a-t-il dedans ?',rep:'Trois, comme sur le blason des rois de France.',r:'C’est la plus longue étape. Retour vers le lac Daumesnil, avec une pause goûter en route !'},
 {n:'La pagode',p:'la Grande Pagode',ll:'48.82849,2.41530',a:'HUIT',t:'TSUIXH',
- q:'Au-dessus de l’entrée, il y a une grande roue dorée.\nCompte ses rayons, comme sur une roue de vélo.\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que les pattes d’une araignée. Pratique si le portail est fermé !',
+ q:'Au-dessus de l’entrée, il y a une grande roue dorée.\nC’est la [roue du Dharma].\nCompte ses rayons, comme sur une roue de vélo.\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que les pattes d’une araignée. Pratique si le portail est fermé !',
  m:'Le portail est fermé ? Ferme les yeux et reste immobile, comme une statue. Écoute bien : trouve cinq bruits différents ! S’il est ouvert, cherche plutôt le gros animal en bois caché dans la cour.',rep:'L’animal est un éléphant !',r:'Traverse le pont vers l’île de Reuilly, vélo à la main. Cherche le petit temple rond.'},
 {n:'Le temple',p:'le petit temple rond de l’île de Reuilly',ll:'48.83003,2.41571',a:'DIX',t:'XNIOD',
  q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
@@ -122,14 +124,58 @@ const FINALE={a:'SESAME',t:'MESAES',
  q:'Remets toutes tes lettres dans l’ordre.\nDans un vieux conte, Ali Baba dit ce mot devant un rocher.\nEt le rocher s’ouvre sur une grotte pleine d’or !\nQuel est le mot magique ?',h:'« … , ouvre-toi ! » Il commence par SE.'};
 // L'histoire vraie de chaque lieu, une dizaine de lignes sur iPhone. Ne jamais y donner la réponse d'une énigme ou d'une mission.
 const LIEU=[
-'Ce grand lac n’est pas naturel : il a été creusé vers 1860. L’empereur Napoléon III voulait que les Parisiens aient un beau parc où se promener. Le lac est plus vaste que quinze terrains de foot ! Il porte le nom d’un général qui avait perdu une jambe à la guerre. En 1814, des ennemis lui demandèrent de rendre le château de Vincennes. Il répondit : « Rendez-moi d’abord ma jambe ! » Et il garda le château.',
-'Ce rocher est faux, tout en béton ! Il a été construit pour l’ouverture du zoo, en 1934. Il mesure 65 mètres, comme un immeuble de vingt étages. Il est tout creux, et sa paroi n’est pas plus épaisse que trois de tes doigts. À l’intérieur, il cache de grands réservoirs d’eau. À l’ouverture, le zoo a étonné tout le monde : au lieu de grilles, de larges fossés séparaient les animaux des visiteurs.',
-'Le bois a quatre lacs, mais celui-ci est spécial : il est à la place d’un très vieil étang. Un ruisseau descendait des collines et le remplissait. Au Moyen Âge, on y gardait des poissons vivants, pour les manger bien frais. Puis l’étang s’est rempli de boue. Il sentait si mauvais qu’on l’a bouché avec de la terre ! Vers 1860, on l’a creusé de nouveau pour faire ce joli lac.',
-'Au début, il y avait ici une maison où les rois dormaient quand ils chassaient dans la forêt. On raconte que l’un d’eux, Saint Louis, jugeait les disputes assis sous un chêne. Plus tard, le roi Charles V s’est installé dans la grosse tour, le donjon. C’était il y a plus de 600 ans. Des fossés profonds et des ponts-levis le protégeaient. Ensuite, la tour est devenue une prison !',
-'Autrefois, des moines vivaient ici, au milieu de la forêt. On les appelait les Minimes, ce qui veut dire « les tout petits », car ils voulaient rester modestes. Ils ne mangeaient ni viande, ni œufs, ni fromage ! Ils sont partis au moment de la Révolution, il y a plus de 200 ans. Vers 1860, on a démoli leur vieux couvent et on a creusé ce lac. Il a gardé leur nom.',
-'On l’appelle « la Pyramide », mais c’est un obélisque : une grande pierre haute et pointue. Les premiers ont été taillés en Égypte, pour honorer le soleil. Celui-ci date de 1731. Le roi Louis XV avait 21 ans. Les arbres du bois étaient vieux, alors il en a fait replanter partout. L’obélisque est là pour qu’on s’en souvienne : c’est gravé dessus, en latin, la langue des Romains.',
-'Ce bâtiment ressemble aux maisons des chefs du Cameroun, un pays d’Afrique. Il a été construit en 1931 pour une grande exposition. À cette époque, la France commandait des pays lointains, sans demander leur avis aux habitants. Plus tard, c’est devenu un temple bouddhiste, un lieu calme où l’on vient prier. Dedans, une statue de Bouddha couverte d’or dépasse 9 mètres avec son socle !',
-'Ce petit temple a l’air très ancien, mais c’est un décor ! Il a été construit vers 1860, en même temps que le lac. Personne n’y a jamais prié : il est là pour faire joli et pour rêver. Son architecte, Gabriel Davioud, a imité un vrai temple d’Italie, vieux de 2 000 ans. En dessous, la grotte et la cascade sont fausses aussi. Il a même dessiné des bancs pour les rues de Paris.'];
+'Ce grand lac est [artificiel] : il a été creusé vers 1860. L’[empereur] Napoléon III voulait que les Parisiens aient un beau parc où se promener. Le lac est plus vaste que quinze terrains de foot ! Il porte le nom d’un [général] qui avait perdu une jambe à la guerre. En 1814, des armées ennemies lui demandèrent de [capituler] et de rendre le château de Vincennes. Il refusa : « Rendez-moi d’abord ma jambe ! »',
+'Ce rocher est artificiel : il est en [béton armé] ! Il a été construit pour l’ouverture du [parc zoologique], en 1934. Il mesure 65 mètres, comme un immeuble de vingt étages. Il est creux, et sa [paroi] n’est pas plus épaisse que trois de tes doigts. À l’intérieur, il cache de grands [réservoirs] d’eau. À l’ouverture, le zoo a étonné tout le monde : au lieu de grilles, des [fossés] séparaient les animaux des visiteurs.',
+'Le bois a quatre lacs, mais celui-ci est spécial : il est à la place d’un très vieil [étang]. Un ruisseau descendait des collines et le remplissait. Au [Moyen Âge], c’était un [vivier] : on y gardait des poissons à manger. Puis il s’est rempli de [vase]. Il sentait si mauvais qu’on l’a [comblé] ! Vers 1860, on l’a creusé de nouveau pour faire ce joli lac.',
+'Au début, il y avait ici un [manoir], où les rois dormaient quand ils chassaient dans la forêt. On raconte que l’un d’eux, Saint Louis, [rendait la justice] assis sous un chêne. Plus tard, le roi Charles V s’est installé dans le [donjon]. C’était il y a plus de 600 ans. Des [douves] et des [ponts-levis] le protégeaient. Ensuite, le donjon est devenu une prison !',
+'Autrefois, des [moines] vivaient ici, dans un [couvent] au milieu de la forêt. On les appelait les Minimes, « les tout petits », car ils voulaient rester [humbles]. Ils ne mangeaient ni viande, ni œufs, ni fromage ! Ils sont partis au moment de la [Révolution française], il y a plus de 200 ans. Vers 1860, on a démoli leur vieux couvent et on a creusé ce lac. Il a gardé leur nom.',
+'On l’appelle « la Pyramide », mais c’est un [obélisque]. Les premiers ont été taillés dans l’[Égypte antique], pour honorer le soleil. Celui-ci date de 1731. Le roi Louis XV avait 21 ans. Les arbres du bois étaient vieux, alors il en a fait replanter partout. L’obélisque est là pour qu’on s’en souvienne : une [inscription] le raconte, en [latin].',
+'Ce bâtiment imite les maisons des chefs du Cameroun, un pays d’Afrique. Il a été construit en 1931 pour l’[Exposition coloniale]. À l’époque, la France avait des [colonies] : des pays lointains, souvent pris par la force, qu’elle gouvernait sans l’accord de leurs habitants. C’est la [colonisation]. Le Cameroun est [indépendant] depuis 1960. Aujourd’hui, le bâtiment est un temple [bouddhiste]. Dedans, un [Bouddha] couvert d’or dépasse 9 mètres !',
+'Ce petit temple a l’air [antique], mais c’est une [fabrique] : il a été construit vers 1860, en même temps que le lac, pour décorer le parc. Personne n’y a jamais prié. Son [architecte], Gabriel Davioud, a imité un vrai temple [romain] d’Italie, vieux de 2 000 ans. En dessous, la grotte et la cascade sont [artificielles] aussi. Il a même dessiné des bancs pour les rues de Paris.'];
+// Les [mots] entre crochets se touchent : leur explication s'affiche en dessous.
+const MOTS={
+'artificiel':'Fabriqué par des humains, pas par la nature.',
+'artificielles':'Fabriquées par des humains, pas par la nature.',
+'empereur':'Un chef très puissant, comme un roi. Napoléon III a dirigé la France de 1852 à 1870.',
+'général':'Un grand chef dans l’armée.',
+'capituler':'Arrêter de se battre et reconnaître qu’on a perdu.',
+'béton armé':'Du béton coulé autour de barres de fer, pour le rendre très solide. Le béton est un mélange de ciment, de sable, de cailloux et d’eau qui durcit en séchant.',
+'parc zoologique':'Le vrai nom d’un zoo : un parc où l’on élève et où l’on protège des animaux sauvages.',
+'paroi':'Le mur ou le bord d’une chose creuse.',
+'réservoirs':'De très grandes cuves pour garder de l’eau.',
+'fossés':'De longs trous creusés dans le sol, pour empêcher de passer.',
+'étang':'Une étendue d’eau calme, plus petite et moins profonde qu’un lac.',
+'Moyen Âge':'L’époque des châteaux forts et des chevaliers, il y a entre 500 et 1 500 ans.',
+'vivier':'Un bassin où l’on garde des poissons vivants, pour les manger plus tard.',
+'vase':'La boue molle qui se dépose au fond de l’eau.',
+'comblé':'Combler un trou, c’est le remplir, ici avec de la terre.',
+'manoir':'Une grande et belle maison à la campagne, plus petite qu’un château.',
+'rendait la justice':'Il écoutait les gens qui se disputaient et décidait qui avait raison, comme un juge.',
+'donjon':'La tour la plus haute et la plus solide d’un château fort. Le seigneur ou le roi pouvait y habiter.',
+'douves':'Les grands fossés qui font le tour d’un château pour le défendre. Souvent, ils étaient remplis d’eau.',
+'ponts-levis':'Des ponts qui se relèvent, pour empêcher les ennemis d’entrer.',
+'moines':'Des hommes qui consacrent leur vie à Dieu. Ils vivent ensemble, prient et travaillent.',
+'couvent':'La maison où vivent ensemble des moines ou des religieuses.',
+'humbles':'Être humble, c’est ne pas se croire meilleur que les autres.',
+'Révolution française':'À partir de 1789, le peuple s’est révolté contre le pouvoir du roi. La France a changé ses lois, puis elle est devenue une république.',
+'obélisque':'Une très haute pierre dressée vers le ciel, qui devient de plus en plus fine et finit en pointe.',
+'Égypte antique':'L’Égypte d’il y a des milliers d’années, au temps des pharaons et des pyramides.',
+'inscription':'Un texte gravé dans la pierre.',
+'latin':'La langue des Romains. Beaucoup de mots français viennent du latin.',
+'Exposition coloniale':'Une immense fête de 1931, au bois de Vincennes. La France y montrait ses colonies pour en être fière. On y exposait même des habitants, comme un spectacle : c’était humiliant et injuste.',
+'colonies':'Des pays dominés et gouvernés par un autre pays, plus puissant, qui profite de leurs richesses.',
+'colonisation':'Quand un pays s’empare d’autres pays et décide à la place de leurs habitants. Beaucoup de peuples se sont battus pour redevenir libres.',
+'indépendant':'Un pays indépendant se gouverne lui-même : ses habitants choisissent leurs lois.',
+'bouddhiste':'Le bouddhisme est une religion née en Inde. Les bouddhistes suivent les conseils de Bouddha.',
+'Bouddha':'Un sage qui a vécu en Inde il y a environ 2 500 ans. Il cherchait comment les humains pouvaient moins souffrir.',
+'antique':'Très ancien, du temps des Grecs et des Romains.',
+'fabrique':'Dans un parc, une fabrique est un petit bâtiment construit pour décorer. C’est aussi le vieux nom d’une usine !',
+'architecte':'La personne qui imagine et dessine les bâtiments avant qu’on les construise.',
+'romain':'Des Romains, un peuple parti de Rome, en Italie, qui dominait une grande partie de l’Europe il y a 2 000 ans.',
+'tourelles':'De petites tours.',
+'roue du Dharma':'Le symbole du bouddhisme. Le Dharma, ce sont les leçons de Bouddha.',
+'blason':'Le dessin qui représente une famille, une ville ou un roi. Les chevaliers le peignaient sur leur bouclier.'};
+const motsDe=x=>x.replace(/\[([^\]]+)\]/g,(_,m)=>`<span class="mot" role="button" tabindex="0" data-mot="${m}">${m}</span>`);
 const PRUDENCE={5:'Regarde-le depuis le bord : il est au milieu d’un rond-point, ne traverse pas.'};
 // Le fil de l'histoire : Filou la pie s'enfuit d'un lieu à l'autre. Un texte par trajet « départ>arrivée ».
 const DEBUT={0:'Un rameur l’a vue ce matin, posée sur une barque.',5:'Un cycliste l’a vue ce matin, perchée tout en haut de l’obélisque.'};
@@ -138,10 +184,10 @@ const FIL={
 '1>2':'Voler avec un sac plein de lettres, ça donne soif ! Filou a quitté le rocher pour aller boire au lac de Saint-Mandé.',
 '1>6':'Du haut du rocher, Filou a vu quelque chose briller de l’autre côté du lac : une grande roue dorée, sous un toit pointu. Vite, à la pagode !',
 '2>3':'Les oiseaux du lac ont tout raconté. Filou leur a demandé : « Où cache-t-on les trésors des rois ? » Au château, bien sûr !',
-'3>4':'La tour est trop bien gardée : Filou n’a rien trouvé. Mais elle a entendu un secret. Les moines du lac des Minimes cachaient des choses précieuses…',
-'3>5':'La tour est trop bien gardée : Filou n’a rien trouvé. Mais elle a vu une pointe en or briller au milieu du bois. Une pie ne résiste jamais à ce qui brille !',
+'3>4':'Le donjon est trop bien gardé : Filou n’a rien trouvé. Mais elle a entendu un secret. Les moines du lac des Minimes cachaient des choses précieuses…',
+'3>5':'Le donjon est trop bien gardé : Filou n’a rien trouvé. Mais elle a vu une pointe en or briller au milieu du bois. Une pie ne résiste jamais à ce qui brille !',
 '4>5':'Au-dessus des arbres, une pointe en or brille au soleil. Une pie ne résiste jamais à ce qui brille ! Filou a foncé dessus.',
-'5>3':'La pointe en or est trop bien accrochée ! Mais de là-haut, Filou a vu la tour d’un roi. Et où il y a un roi, il y a peut-être un trésor…',
+'5>3':'La pointe en or est trop bien accrochée ! Mais de là-haut, Filou a vu le donjon d’un roi. Et où il y a un roi, il y a peut-être un trésor…',
 '5>6':'La pointe en or est trop bien accrochée ! Mais de là-haut, Filou a vu briller encore plus gros : une grande roue dorée, à l’autre bout du bois, sur la pagode.',
 '6>7':'La roue est bien trop lourde pour une pie ! Fatiguée, Filou cherche une cachette pour la nuit. Juste en face, sur l’île, il y a une grotte…',
 '7>0':'Raté ! Filou vient de s’envoler de la grotte. Elle a traversé l’eau pour se reposer sur une barque, bercée par le lac.'};
@@ -224,19 +270,19 @@ function panel(){
  if(!st.parti){$('panel').innerHTML=depart().replace(/ (?=[?!:;](?:[\s<]|$))/g,'\u00a0');return}
  const i=st.c,s=S[i],A=act(),pos=A.indexOf(i),done=st.ok.includes(i),last=i===FIN,saut=passee(i),loin=last&&st.ici;
  let h=`<p class="k">${loin?'Dernière étape : tout près de toi':`Étape ${pos+1} sur ${A.length} : ${s.p}`}</p><h2>${loin?'Le coffre de Filou':s.n}</h2>${s.s?`<p>${s.s}</p>`:''}`;
- const lieu=`<p>${LIEU[i]}</p>`;
+ const lieu=`<p>${motsDe(LIEU[i])}</p><p class="sens" role="status">Touche un mot souligné pour savoir ce qu’il veut dire.</p>`;
  if(!loin)h+=done||saut?`<details class="rep"><summary>L’histoire du lieu</summary>${lieu}</details>`:(s.s?'<h3>L’histoire du lieu</h3>':'')+lieu+(PRUDENCE[i]?`<p><strong>${PRUDENCE[i]}</strong></p>`:'');
  if(done||saut){
   if(saut)h+=`<p class="q">Étape passée !</p><p>Filou a quand même perdu ${don(i).length>1?'ces lettres':don(i)[0]==='!'?'ce signe':'cette lettre'} en route : dans ta sacoche !</p><div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><button data-jouer>Jouer cette étape quand même</button>`;
   else h+=last?`<div class="won"><b>★</b><h2 style="margin:0">Sésame !</h2></div><p>Filou s’excuse : elle voulait seulement voir ce qui brille. Le vieux garde lui pardonne, et il te nomme <strong>Grande Exploratrice à vélo du bois de Vincennes</strong>.</p>`
    :`<div class="won">${don(i).map(l=>`<b>${l}</b>`).join('')}</div><p>Bravo, c’était <strong>${s.a}</strong> ! ${don(i).length>1?'Ces lettres filent':don(i)[0]==='!'?'Ce signe file':'Cette lettre file'} dans ta sacoche.</p>`;
-  if(!saut)h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${s.m}</p>${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
+  if(!saut)h+=photo(i)+`<div class="box"><h3>${last?'Le trésor':'Mission bonus'}</h3><p>${motsDe(s.m)}</p>${s.m.includes('[')?'<p class="sens" role="status"></p>':''}${s.rep?`<details class="rep"><summary>Voir la réponse</summary><p>${s.rep}</p></details>`:''}${last?`<div class="acts"><button class="main" data-ra>${st.mi.includes(i)?'Revoir le coffre':'Chercher le coffre'}</button></div>`+(Object.keys(ph).length?'<button data-souv>Créer ma page souvenir</button>':''):`<button data-mi>${st.mi.includes(i)?'✓ Mission réussie':'Mission réussie ?'}</button>`}</div>`;
   if(!last){const j=A.find((k,n)=>n>pos&&!passee(k)),skip=!s.r||j!==(s.vers??(i+1)%8);
    h+=`<div class="box"><h3>En route vers : ${S[j].n}</h3><p class="fil"><svg viewBox="-32 -28 72 50" aria-hidden="true">${PIE}</svg>${FIL[i+'>'+j]||'Filou a pris un raccourci à travers le bois ! Elle a laissé des plumes noires et blanches tout le long du chemin.'}</p><p>${skip?'Laisse l’adulte ouvrir l’itinéraire.':s.r}</p><div class="acts"><a class="go" ${nav(S[j])}>Ouvrir l’itinéraire</a><button data-bou="${j}">Boussole</button><button data-next="${j}">Je suis arrivée !</button></div><div id="bou"></div>${passer(j)}</div>`;
    if(st.ici)h=h.slice(0,h.lastIndexOf('<div class="box"><h3>En route vers'))+`<div class="box"><h3>Le coffre t’attend</h3><p>Filou s’est posée tout près de toi !</p><div class="acts"><button class="main" data-next="${FIN}">Aller voir Filou</button></div></div>`}
  }else if(last&&!ready())h+=`<p class="q">Il te manque encore des lettres !</p><p>Résous d’abord les énigmes des autres étapes.</p><button class="main" data-next="${A.find(k=>!faite(k))}">Aller à l’énigme manquante</button>`;
  else{
-  h+=`<p class="q">${s.q}</p><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
+  h+=`<div class="mq"><p class="q">${motsDe(s.q)}</p>${s.q.includes('[')?'<p class="sens" role="status"></p>':''}</div><div class="slots" aria-label="Ta réponse">${[...s.a].map((_,k)=>`<i>${w[k]!=null?s.t[w[k]]:''}</i>`).join('')}</div>
   <div class="tiles">${[...s.t].map((c,k)=>`<button data-t="${k}" ${w.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
   <p class="msg">${msg||(st.h.includes(i)?'Indice : '+s.h:'')}</p>
   <div class="acts"><button data-del>Effacer une lettre</button>${st.h.includes(i)?`<button data-rep>${sure?'Oui, montre la réponse':'Voir la réponse'}</button>`:'<button data-hint>Un indice</button>'}</div>${loin?`<p><button data-loin>Finalement, on va jusqu’à l’étape : ${s.n}</button></p>`:passer(i)}`}
@@ -257,7 +303,9 @@ const win=vu=>{if(!st.ok.includes(st.c)){const i=st.c,n=don(i).length,last=i===F
    suite:last?'Au trésor !':n>1?'Je les range dans ma sacoche':'Je la range dans ma sacoche',fermer(){$('panel').scrollIntoView({block:'start'});document.querySelectorAll('.sac i.l').forEach(x=>x.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-10deg)'},{transform:'scale(1)'}],{duration:500}))}}))}w=[];msg='';save()};
 $('panel').addEventListener('click',e=>{
  if(e.target.closest('a[href*="google"]')){noter(st.parti?st.c:'x','d',1);save()}
- const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S[st.c];
+ const b=e.target.closest('button,.mot');if(!b)return;const d=b.dataset,s=S[st.c];
+ if(d.mot){let z=b.closest('p');while(z&&!z.classList.contains('sens'))z=z.nextElementSibling;const deja=b.classList.contains('vu');b.closest('p').querySelectorAll('.vu').forEach(x=>x.classList.remove('vu'));z.innerHTML='';
+  if(!deja){b.classList.add('vu');const g=document.createElement('strong');g.textContent=d.mot[0].toUpperCase()+d.mot.slice(1);z.append(g,'\u00a0: '+MOTS[d.mot].replace(/ (?=[?!:;])/g,'\u00a0'))}return}
  if(d.passer!=null){const i=+d.passer;if(passe!==i)passe=i;else{passe=-1;w=[];msg='';if(i===FIN){if(!ready())st.c=i;ici(true);if(ready()){noter(i,'a');return goto(i)}}else st.sk.push(i);save()}return draw()}
  passe=-1;
  if('jouer'in d){st.sk=st.sk.filter(i=>i!==st.c);return goto(st.c)}
@@ -281,6 +329,7 @@ if(!('rep'in d))sure=0;
  save();draw()});
 const pick=e=>{const g=e.target.closest('.n');if(g&&act().includes(+g.dataset.i))goto(+g.dataset.i)};
 $('panel').addEventListener('input',e=>{if(e.target.id==='notes'){st.n=e.target.value.trim();save()}});
+$('panel').addEventListener('keydown',e=>{if(e.target.matches('.mot')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 $('map').addEventListener('click',pick);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 // --- Photos : gardées dans IndexedDB (sur l'appareil), réduites à 1600 px ---

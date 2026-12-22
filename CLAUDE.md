@@ -39,7 +39,8 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 
 ## Histoire vraie des lieux
 
-- Chaque étape a un paragraphe sur le lieu (`LIEU`), d'une dizaine de lignes sur iPhone (350 à 420 caractères), lisible à 7 ans.
+- Chaque étape a un paragraphe sur le lieu (`LIEU`), d'une dizaine de lignes sur iPhone (350 à 460 caractères), lisible à 7 ans.
+- Pas de périphrase : employer le mot juste (douves, donjon, colonies, colonisation, vivier…). Un mot difficile s'écrit entre crochets, `[douves]`, et son explication simple va dans `MOTS` : l'enfant touche le mot pour la lire. Même règle pour les énigmes et les missions.
 - Seulement des faits vérifiés sur une source. Ne jamais y donner la réponse d'une énigme ou d'une mission.
 - Affiché avant l'énigme, puis replié sous « L'histoire du lieu » une fois l'étape réussie.
 
