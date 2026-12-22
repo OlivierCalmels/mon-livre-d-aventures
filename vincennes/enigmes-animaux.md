@@ -6,7 +6,7 @@ Première série : animaux et devinettes. À réutiliser dans une autre aventure
 
 Je marche, je nage et je vole.
 Quand il pleut, je suis content.
-Mon cri est aussi un angle de la table.
+Mon cri fait penser au nom des angles de table.
 Qui suis-je ?
 
 - Indice : Mon cri, c’est « coin ».

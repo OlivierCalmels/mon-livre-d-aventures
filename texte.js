@@ -1,4 +1,5 @@
 /* Taille du texte : normale, grande ou très grande. Choix dans Paramètres, gardé sur l'appareil.
+   Agrandit les pages, pas la fenêtre Paramètres.
    À charger dans <head>, pour que la page s'affiche tout de suite à la bonne taille.
    Séparé de parametres.js, qui est un modèle commun à plusieurs sites. */
 {
@@ -15,10 +16,9 @@
     const vue = [...document.body.children].map(e => e.shadowRoot).find(s => s?.getElementById('ouvrir')), boite = vue?.querySelector('dialog');
     if (!boite) return;
     boite.querySelector('h3').insertAdjacentHTML('beforebegin', `<style>
-      dialog>*:not(header){zoom:var(--zt,1)}
-      #taille{display:grid;gap:8px;margin:0 0 10px}#taille button{width:100%}
+      #taille{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}#taille button{width:100%;padding:10px 2px;font-size:15px}
       #taille [aria-pressed=true]{background:var(--a);color:var(--ae);border-color:var(--a)}</style>
-      <h3>Taille du texte</h3><div id="taille" role="group" aria-label="Taille du texte">${TAILLES.map(([v, n]) => `<button data-v="${v}" style="font-size:${17 * v}px;zoom:calc(1/var(--zt,1))">${n}</button>`).join('')}</div>`);
+      <h3>Taille du texte</h3><div id="taille" role="group" aria-label="Taille du texte">${TAILLES.map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('')}</div>`);
     const dire = () => vue.querySelectorAll('#taille button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === lire()));
     dire();
     vue.getElementById('taille').addEventListener('click', e => {

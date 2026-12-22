@@ -50,7 +50,7 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 
 ## Taille du texte
 
-- Réglage dans Paramètres (`texte.js`, clé `livre-texte`) : normal, grand, très grand. Vérifier tout nouvel écran en « Très grand » sur 375 px de large : rien ne doit dépasser.
+- Réglage dans Paramètres (`texte.js`, clé `livre-texte`) : normal, grand, très grand. Il agrandit les pages, jamais la fenêtre Paramètres ; les trois boutons y ont la même taille. Vérifier tout nouvel écran en « Très grand » sur 375 px de large : rien ne doit dépasser.
 
 ## Passer une étape
 
