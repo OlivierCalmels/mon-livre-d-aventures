@@ -4,7 +4,7 @@
 const NOM = 'balades-enigmes'; // unique : tous les sites de oliviercalmels.github.io partagent le même stockage
 // Tous les fichiers du site. Un dossier s'écrit « dossier/ », pas « dossier/index.html ».
 const FICHIERS = [
-  './', 'vincennes/', 'admin/', 'capteurs.js', 'fete.js', 'texte.js', 'coffre/coffre.mp4', 'coffre/ferme.webp', 'coffre/ouvert.webp', 'admin-lien.js', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest', 'fonts/polices.css',
+  './', 'vincennes/', 'admin/', 'capteurs.js', 'fete.js', 'texte.js', 'retour.js', 'coffre/coffre.mp4', 'coffre/ferme.webp', 'coffre/ouvert.webp', 'admin-lien.js', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest', 'fonts/polices.css',
   'fonts/grandstander-latin-700-normal.woff2', 'fonts/grandstander-latin-800-normal.woff2',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
   'fonts/nunito-latin-800-normal.woff2',

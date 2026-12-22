@@ -57,3 +57,8 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 
 - Toute étape peut être passée (`st.sk`), en deux appuis. Ses lettres sont données quand même : le mot final reste possible.
 - Si on passe la dernière, le coffre et l'énigme finale viennent là où on est (`st.ici`). On peut toujours revenir en arrière.
+
+## Retour d'expérience
+
+- Paramètres > « Copier les informations de l'aventure en cours » (`retour.js`) copie un message pour Claude : heures, durées, indices, mauvaises réponses, étapes passées, notes. Ni photo, ni position.
+- Si une étape, un ordre ou une distance change, mettre aussi à jour `AVENTURES` dans `retour.js`.

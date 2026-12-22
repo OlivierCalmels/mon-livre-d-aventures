@@ -296,7 +296,7 @@ function draw(){
 }
 const goto=i=>{arreter();st.c=i;sure=0;pmsg='';w=[];msg='';save();draw();if(innerWidth<821)$('map').scrollIntoView({block:'start'})};
 const BRAVOS=['Bravo !','Génial !','Trop forte !','Championne !','Quelle enquête !','Bien joué !','Magnifique !'];
-const win=vu=>{if(!st.ok.includes(st.c)){const i=st.c,n=don(i).length,last=i===FIN;st.ok.push(i);noter(i,'e');
+const win=vu=>{if(!st.ok.includes(st.c)){const i=st.c,n=don(i).length,last=i===FIN;st.ok.push(i);if(vu)(st.vu??=[]).push(i);noter(i,'e');
   // Une fois la page redessinée : la porte s'ouvre et les lettres sortent.
   setTimeout(()=>self.fete?.({signe:PIE,lettres:last?['★']:don(i),titre:last?'Sésame !':vu?'Et voilà !':BRAVOS[act().indexOf(i)%BRAVOS.length],
    texte:last?'Tu as trouvé le mot magique ! Il ne reste plus qu’à ouvrir le coffre…':`${vu?'La réponse était':'Tu as trouvé'} <strong>${S[i].a}</strong>. ${n>1?'Tu gagnes ces lettres':don(i)[0]==='!'?'Tu gagnes ce signe':'Tu gagnes cette lettre'} !`.replace(/ !/g,'\u00a0!'),
@@ -306,7 +306,7 @@ $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button,.mot');if(!b)return;const d=b.dataset,s=S[st.c];
  if(d.mot){let z=b.closest('p');while(z&&!z.classList.contains('sens'))z=z.nextElementSibling;const deja=b.classList.contains('vu');b.closest('p').querySelectorAll('.vu').forEach(x=>x.classList.remove('vu'));z.innerHTML='';
   if(!deja){b.classList.add('vu');const g=document.createElement('strong');g.textContent=d.mot[0].toUpperCase()+d.mot.slice(1);z.append(g,'\u00a0: '+MOTS[d.mot].replace(/ (?=[?!:;])/g,'\u00a0'))}return}
- if(d.passer!=null){const i=+d.passer;if(passe!==i)passe=i;else{passe=-1;w=[];msg='';if(i===FIN){if(!ready())st.c=i;ici(true);if(ready()){noter(i,'a');return goto(i)}}else st.sk.push(i);save()}return draw()}
+ if(d.passer!=null){const i=+d.passer;if(passe!==i)passe=i;else{passe=-1;w=[];msg='';if(i===FIN){if(!ready())st.c=i;ici(true);noter(i,'s');if(ready()){noter(i,'a');return goto(i)}}else{st.sk.push(i);noter(i,'s')}save()}return draw()}
  passe=-1;
  if('jouer'in d){st.sk=st.sk.filter(i=>i!==st.c);return goto(st.c)}
  if('loin'in d){ici(false);const A=act(),k=A.filter(i=>i!==FIN&&st.ok.includes(i)).at(-1);return goto(k??FIN)}
@@ -320,7 +320,7 @@ if(!('rep'in d))sure=0;
  if('etat'in d){const x=etat(),copier=()=>navigator.clipboard?.writeText(x).then(()=>b.textContent='État copié',()=>b.textContent='Partage impossible : fais une capture d’écran');
   if(MOBILE&&navigator.share)navigator.share({text:x}).catch(e=>{if(e.name!=='AbortError')copier()});else copier();return}
  if(d.t!=null){if(w.length<s.a.length)w.push(+d.t);msg='';
-  if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.'}}}
+  if(w.length===s.a.length){if(w.map(k=>s.t[k]).join('')===s.a)win();else{w=[];msg='Presque ! Essaie encore.';(st.er??={})[st.c]=(st.er[st.c]||0)+1;save()}}}
  else if('del'in d){w.pop();msg=''}
  else if('hint'in d){msg='';st.h.push(st.c);save()}
  else if('rep'in d){if(sure){sure=0;win(1)}else{sure=1;msg='Tu es sûre ? Appuie encore une fois.';draw();return}}
@@ -420,4 +420,4 @@ $('panel').addEventListener('change',e=>{if(e.target.type==='file'&&e.target.fil
  draw();if(ordre==='album')$('album').scrollIntoView()}catch(e){}})();
 draw();
 }
-</script><script src="../parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script><script src="../admin-lien.js"></script></body></html>
+</script><script src="../parametres.js" data-depot="OlivierCalmels/mon-livre-d-aventures" data-base="mon-livre-aventures"></script><script src="../retour.js"></script><script src="../admin-lien.js"></script></body></html>
