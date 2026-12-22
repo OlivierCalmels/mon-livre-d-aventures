@@ -77,14 +77,15 @@ header{background:var(--wood);color:#fff;padding:12px 16px 0}
 </style>
 <style>
 .go{position:relative}.go input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.go:focus-within{outline:4px solid var(--sun);outline-offset:2px}
-.ph{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.ph{display:block;width:100%;width:auto;max-width:100%;max-height:420px;border-radius:16px;margin-bottom:12px}
 #album{padding:30px 16px 40px;background:var(--bg)}#album h2{font-size:28px;margin-bottom:14px}
-#al-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:16px;max-width:900px}
-figure{margin:0}figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}figcaption{font-size:14px;font-weight:700}
+#al-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;align-items:end;margin-bottom:16px;max-width:900px}
+figure{margin:0}figure img{display:block;width:100%;border-radius:12px}figure button{width:100%;margin-top:6px;font-size:15px;padding:8px 6px}
+#al-inf{display:grid;gap:10px;max-width:520px;margin-bottom:18px}#al-inf label{font-weight:700;font-size:15px}#al-inf input{display:block;width:100%;min-width:0;min-height:46px;margin-top:4px;padding:8px 10px;font:17px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;-webkit-appearance:none;appearance:none}#al-inf div{display:grid;grid-template-columns:1fr 1fr;gap:10px}figcaption{font-size:14px;font-weight:700}
 #al-page img{display:block;width:100%;max-width:520px;margin-bottom:16px;border:2px solid var(--line)}
 </style>
-<section id="album" hidden><div class="in"><h2>Notre album</h2><div id="al-ph"></div><div id="al-page"></div><div class="acts" id="al-act"></div><p class="msg" id="al-msg" role="status"></p></div></section>
-<script src="../capteurs.js"></script><script src="../fete.js"></script>
+<section id="album" hidden><div class="in"><h2>Notre album</h2><div id="al-inf"><label>Participants<input id="i-pa" autocomplete="off" placeholder="Qui a fait la balade ?"></label><div><label>Départ<input id="i-de" type="time"></label><label>Retour<input id="i-re" type="time"></label></div><label>Kilomètres faits<input id="i-km" inputmode="decimal"></label></div><div id="al-ph"></div><div id="al-page"></div><div class="acts" id="al-act"></div><p class="msg" id="al-msg" role="status"></p></div></section>
+<script src="../capteurs.js"></script><script src="../fete.js"></script><script src="../recadrer.js"></script>
 <script>
 {
 const {boussole,arreter,montrer,tresor}=Capteurs;
@@ -346,14 +347,38 @@ async function ajouter(i,f){
  try{const m=await image(u),k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=toile(Math.round(m.naturalWidth*k),Math.round(m.naturalHeight*k));
   c.getContext('2d').drawImage(m,0,0,c.width,c.height);
   const buf=await(await jpeg(c,.86)).arrayBuffer(),t=Date.now();
-  poser(i,buf,t);ph[i].o=f;page=null;dire('');
+  poser(i,buf,t);ph[i].o=f;if(st.cr?.[i]){delete st.cr[i];save()}page=null;dire('');
   try{await bd('readwrite',s=>s.put({buf,t},CK+'/'+i))}catch(e){dire('Photo visible, mais pas gardée dans le jeu : enregistre-la dans Photos.')}
  }catch(e){pmsg='Cette photo ne s’ouvre pas. Essaie encore.'}
  URL.revokeObjectURL(u);draw()}
+// Infos de la balade, modifiables dans l'album. Gardées sur l'appareil : participants, kilomètres, heures.
+const km0=+M[NUM][0].match(/(\d+) km/)[1];
+const moments=()=>act().flatMap(i=>[...Object.values(st.t[i]||{}),ph[i]?.t]).concat(st.t.x?.d).filter(Boolean);
+function infos(){
+ const o=st.inf||{},l=moments(),de=o.de||(l.length?hm(Math.min(...l)):''),re=o.re||(l.length?hm(Math.max(...l)):''),m=h=>{const[a,b]=h.split(':');return a*60+ +b};
+ const n=de&&re?m(re)-m(de):0,jour=l.length?Math.min(...l):Date.now();
+ return{pa:(o.pa||'').trim(),km:o.km??String(km0),de,re,duree:n>0?(n>=60?Math.floor(n/60)+' h'+(n%60?' '+String(n%60).padStart(2,'0'):''):n+' min'):'',jour:new Date(jour).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}}
+for(const k of['pa','de','re','km'])$('i-'+k).addEventListener('change',e=>{(st.inf??={})[k]=e.target.value;save();if(page){URL.revokeObjectURL(page.url);page=null}album()});
+const heure=h=>h.replace(':',' h ');
+function lettre(){
+ const f=infos(),A=act(),T=i=>st.t[i]||{},mn=(a,b)=>a&&b&&b>=a?Math.max(1,Math.round((b-a)/6e4)):0;
+ const lignes=A.map((i,k)=>{const o=T(i),d=o.a||ph[i]?.t||o.e,x=mn(o.a,o.e),loin=st.ici&&i===FIN;
+  return`${k+1}. ${loin?'Le coffre de Filou':S[i].n}`+(!st.ok.includes(i)?(faite(i)?' : étape passée':' : pas faite'):(d?` : ${heure(hm(d))}`:'')+(x?`, énigme résolue en ${x} min`:'')+(st.mi.includes(i)&&!loin&&i!==FIN?', mission réussie':''))});
+ return{titre:`Notre aventure au bois de Vincennes, ${f.jour}`,texte:[
+  `${document.title}`,'',`Date : ${f.jour}`,f.pa&&`Participants : ${f.pa}`,f.de&&f.re&&`Horaires : de ${heure(f.de)} à ${heure(f.re)}`,f.duree&&`Durée totale : ${f.duree}`,`Promenade : ${M[NUM][0].replace(/,.*/,'')}`,f.km&&`Distance : ${f.km} km`,
+  `Énigmes réussies : ${st.ok.length} sur ${A.length}`,`Missions réussies : ${st.mi.filter(i=>i!==FIN).length}`,st.h.length?`Indices demandés : ${st.h.length}`:'Aucun indice demandé !',`Photos : ${nbPhotos()}`,
+  '','Notre parcours',...lignes,...(st.ok.includes(FIN)?['','Le mot magique a été retrouvé, et le coffre du vieux garde est ouvert !']:[]),...(st.n?['',st.n]:[])].filter(x=>x||x==='').join('\n')}}
+const fichiers=()=>act().map((i,k)=>ph[i]&&new File([ph[i].b],`aventure-${k+1}-${S[i].n.normalize('NFD').replace(/[^a-z ]/gi,'').trim().toLowerCase().replace(/ +/g,'-')}.jpg`,{type:'image/jpeg',lastModified:ph[i].t})).filter(Boolean);
+// Mail : la feuille de partage de l'iPhone joint les images. Un lien mailto ne peut pas joindre de fichier : il ne sert qu'en secours.
+function mail(){
+ const l=lettre(),F=[page.jpg,...fichiers()];
+ if(MOBILE&&navigator.canShare?.({files:F}))return navigator.share({title:l.titre,text:l.texte,files:F}).catch(()=>{});
+ toutes();donner(page.jpg);location.href='mailto:?subject='+encodeURIComponent(l.titre)+'&body='+encodeURIComponent(l.texte);
+ dire('Joins au mail les images qui viennent d’être téléchargées.')}
 // Toutes les photos de la promenade d'un coup : « Enregistrer les images » sur iPhone, téléchargements ailleurs.
 const nbPhotos=()=>act().filter(i=>ph[i]).length,titrePhotos=()=>nbPhotos()>1?`Récupérer les ${nbPhotos()} photos`:'Récupérer la photo';
 function toutes(){
- const F=act().map((i,k)=>ph[i]&&new File([ph[i].b],`aventure-${k+1}-${S[i].n.normalize('NFD').replace(/[^a-z ]/gi,'').trim().toLowerCase().replace(/ +/g,'-')}.jpg`,{type:'image/jpeg',lastModified:ph[i].t})).filter(Boolean);
+ const F=fichiers();
  if(MOBILE&&navigator.canShare?.({files:F}))return navigator.share({files:F}).catch(()=>{});
  F.forEach((f,k)=>setTimeout(()=>{const u=URL.createObjectURL(f);Object.assign(document.createElement('a'),{href:u,download:f.name}).click();setTimeout(URL.revokeObjectURL,6e4,u)},k*300))}
 // Feuille de partage sur téléphone, téléchargement ailleurs.
@@ -368,30 +393,37 @@ async function souvenir(){
  dire('Je prépare la page…');
  try{
  await Promise.all(['800 40px Nunito','800 40px Grandstander'].map(f=>document.fonts.load(f))).catch(()=>{});
- const W=1654,H=2339,c=toile(W,H),x=c.getContext('2d'),A=act(),B=50,L=W-2*B,G=30,Y=190;
+ const W=1654,H=2339,c=toile(W,H),x=c.getContext('2d'),A=act(),B=50,L=W-2*B,G=26,Y=232;
  const texte=(t,X,Yy,f,col,al='center')=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Yy)};
  x.fillStyle='#fff';x.fillRect(0,0,W,H);
  texte(document.title,W/2,92,'800 72px Grandstander,sans-serif','#2c7a4b');
  const quand=Math.min(...A.filter(i=>ph[i]).map(i=>ph[i].t));
  texte('Notre aventure à vélo du '+new Date(isFinite(quand)?quand:Date.now()).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),W/2,150,'800 36px Nunito,sans-serif','#12301f');
- // Les photos entourent la carte, à peu près là où se trouvent les lieux.
- const D=[{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[1,2,3],g:0,d:5,b:[7,6]},{h:[0,1],b:[7,6]},{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[3,4],b:[5]}][st.m],cote=D.g!=null;
- const mw=cote?760:1040,mh=mw*520/600,mx=(W-mw)/2,rh=(H-Y-100-mh-2*G)/2,my=Y+rh+G;
+ const inf=infos();texte([inf.pa,inf.km&&inf.km+' km',inf.duree,`${st.ok.length} énigmes réussies`].filter(Boolean).join('  •  ').slice(0,95),W/2,200,'700 32px Nunito,sans-serif','#12301f');
+ // Les photos entourent la carte, à peu près là où se trouvent les lieux. Elles gardent leur format (3:4 ou 4:3) ou le recadrage choisi.
+ const D=[{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[1,2,3],g:0,d:5,b:[7,6]},{h:[0,1],b:[7,6]},{h:[1,2,3],g:0,d:4,b:[7,6,5]},{h:[3,4],b:[5]}][st.m];
+ const IM={};for(const i of A)if(ph[i]){const m=await image(ph[i].url),q=st.cr?.[i]||{x:0,y:0,w:1,h:1};IM[i]={m,sx:q.x*m.naturalWidth,sy:q.y*m.naturalHeight,sw:q.w*m.naturalWidth,sh:q.h*m.naturalHeight,r:q.w*m.naturalWidth/(q.h*m.naturalHeight)}}
  const pastille=(n,X,Yy,r)=>{x.beginPath();x.arc(X,Yy,r,0,7);x.fillStyle='#ffd23f';x.fill();x.lineWidth=4;x.strokeStyle='#12301f';x.stroke();texte(n,X,Yy+r*.36,`800 ${r*1.05}px Nunito,sans-serif`,'#12301f')};
- const cell=async(i,X,Yy,w,h)=>{const ih=h-52;x.save();x.beginPath();x.roundRect(X,Yy,w,ih,26);x.clip();
-  if(ph[i]){const m=await image(ph[i].url),k=Math.max(w/m.naturalWidth,ih/m.naturalHeight),a=m.naturalWidth*k,b=m.naturalHeight*k;x.drawImage(m,X+(w-a)/2,Yy+(ih-b)/2,a,b)}
-  else{x.fillStyle='#dcefc6';x.fillRect(X,Yy,w,ih);texte(passee(i)?'Étape passée':'Pas de photo',X+w/2,Yy+ih/2+10,'800 32px Nunito,sans-serif','#2c7a4b')}
-  x.restore();pastille(A.indexOf(i)+1,X+46,Yy+46,32);texte(st.ici&&i===FIN?'Le trésor':S[i].n,X+w/2,Yy+ih+38,'800 32px Nunito,sans-serif','#12301f')};
- const rang=async(l,Yy)=>{const w=(L-G*(l.length-1))/l.length;for(let k=0;k<l.length;k++)await cell(l[k],B+k*(w+G),Yy,w,rh)};
- await rang(D.h,Y);await rang(D.b,my+mh+G);
- if(cote){const w=(L-mw-2*G)/2,h=Math.min(mh,w*4/3+52),yy=my+(mh-h)/2;await cell(D.g,B,yy,w,h);await cell(D.d,W-B-w,yy,w,h)}
+ const LEG=48,cell=(i,X,Yy,h)=>{const o=IM[i],w=h*o.r;x.save();x.beginPath();x.roundRect(X,Yy,w,h,26);x.clip();x.drawImage(o.m,o.sx,o.sy,o.sw,o.sh,X,Yy,w,h);x.restore();pastille(A.indexOf(i)+1,X+42,Yy+42,30);texte(st.ici&&i===FIN?'Le trésor':S[i].n,X+w/2,Yy+h+36,'800 30px Nunito,sans-serif','#12301f')};
+ const plein=l=>l.filter(i=>IM[i]),haut=plein(D.h),bas=plein(D.b),cotes=[D.g,D.d].filter(i=>IM[i]);
+ // Hauteur d'une rangée : toute la largeur, sans dépasser ce qui laisse sa place à la carte.
+ const RMAX=haut.length&&bas.length?640:900,hr=l=>l.length?Math.min(RMAX,(L-G*(l.length-1))/l.reduce((s,i)=>s+IM[i].r,0)):0;
+ const hh=hr(haut),hb=hr(bas),my=Y+(hh?hh+LEG+G:0),mil=H-100-(hb?hb+LEG+G:0)-my;
+ const rang=(l,Yy,h)=>{let X=(W-l.reduce((s,i)=>s+IM[i].r*h,0)-G*(l.length-1))/2;for(const i of l){cell(i,X,Yy,h);X+=IM[i].r*h+G}};
+ rang(haut,Y,hh);rang(bas,H-100-LEG-hb,hb);
+ // Au milieu : la carte, avec une photo de chaque côté si la promenade en a une. Tout est agrandi au maximum.
+ const lc=cotes.length?Math.min(420,(L-560-G*cotes.length)/cotes.length):0,hc=cotes.map(i=>Math.min(mil-LEG,lc/IM[i].r)),lp=cotes.reduce((s,i,k)=>s+hc[k]*IM[i].r+G,0);
+ const mw=Math.min(L-lp,mil*600/520),mh=mw*520/600,carteY=my+(mil-mh)/2;
+ let X0=(W-mw-lp)/2,mx=X0;
+ if(IM[D.g]){cell(D.g,X0,my+(mil-hc[0]-LEG)/2,hc[0]);mx=X0+hc[0]*IM[D.g].r+G}
+ if(IM[D.d]){const k=cotes.length-1;cell(D.d,mx+mw+G,my+(mil-hc[k]-LEG)/2,hc[k])}
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${mw}" height="${mh}" viewBox="0 0 600 520">${scene().replace(/var\(--(\w+)\)/g,(_,k)=>({tree:'#1f6239',water:'#8ad6f2'})[k])}</svg>`;
  const carte=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)),z=mw/600;
- x.save();x.beginPath();x.roundRect(mx,my,mw,mh,30);x.clip();x.fillStyle='#2c7a4b';x.fillRect(mx,my,mw,mh);x.drawImage(carte,mx,my,mw,mh);
- for(const i of A){const s=S[i];x.font=`800 ${21*z}px Nunito,sans-serif`;x.textAlign='left';x.lineJoin='round';x.lineWidth=5*z;x.strokeStyle='#2c7a4b';x.strokeText(s.n,mx+s.lx*z,my+s.ly*z);x.fillStyle='#fff';x.fillText(s.n,mx+s.lx*z,my+s.ly*z)}
- for(const i of A)pastille(A.indexOf(i)+1,mx+S[i].x*z,my+S[i].y*z,21*z);
+ x.save();x.beginPath();x.roundRect(mx,carteY,mw,mh,30);x.clip();x.fillStyle='#2c7a4b';x.fillRect(mx,carteY,mw,mh);x.drawImage(carte,mx,carteY,mw,mh);
+ for(const i of A){const s=S[i];x.font=`800 ${21*z}px Nunito,sans-serif`;x.textAlign='left';x.lineJoin='round';x.lineWidth=5*z;x.strokeStyle='#2c7a4b';x.strokeText(s.n,mx+s.lx*z,carteY+s.ly*z);x.fillStyle='#fff';x.fillText(s.n,mx+s.lx*z,carteY+s.ly*z)}
+ for(const i of A)pastille(A.indexOf(i)+1,mx+S[i].x*z,carteY+S[i].y*z,21*z);
  x.restore();
- texte(M[st.m][0].replace(', ',' de ')+(st.ok.includes(FIN)?', et le mot magique : Sésame !':''),W/2,H-48,'800 40px Grandstander,sans-serif','#c9341c');
+ texte(M[st.m][0].replace(/,.*/,'')+(st.ok.includes(FIN)?', et le mot magique : Sésame !':''),W/2,H-48,'800 40px Grandstander,sans-serif','#c9341c');
  const b=await jpeg(c,.9);if(page)URL.revokeObjectURL(page.url);
  page={url:URL.createObjectURL(b),jpg:new File([b],'mon-aventure.jpg',{type:'image/jpeg'}),pdf:new File([await pdf(b,W,H)],'mon-aventure-A4.pdf',{type:'application/pdf'})};
  dire(CADRE?'Garde ton doigt appuyé sur l’image pour l’enregistrer.':'');
@@ -409,11 +441,16 @@ async function pdf(b,w,h){
  return new Blob(p)}
 function album(){
  const l=act().filter(i=>ph[i]);$('album').hidden=!l.length||!(voir||st.ok.includes(FIN));
- $('al-ph').innerHTML=l.map(i=>`<figure><img src="${ph[i].url}" alt="Photo de l’étape ${S[i].n}"><figcaption>${S[i].n}</figcaption></figure>`).join('');
+ const f=infos();for(const k of['pa','de','re','km'])if(document.activeElement!==$('i-'+k))$('i-'+k).value=f[k];
+ $('al-ph').innerHTML=l.map(i=>`<figure><img src="${ph[i].url}" alt="Photo de l’étape ${S[i].n}"><figcaption>${S[i].n}</figcaption><button data-cr="${i}">${st.cr?.[i]?'Recadrée ✓':'Recadrer'}</button></figure>`).join('');
  $('al-page').innerHTML=page?`<img src="${page.url}" alt="Page souvenir avec la carte et les photos">`:'';
- $('al-act').innerHTML=(CADRE?'':`<button data-a="toutes">${titrePhotos()}</button>`)+`<button class="${page?'':'main'}" data-a="faire">${page?'Refaire la page':'Créer la page A4'}</button>`+(page&&!CADRE?'<button class="main" data-a="pdf">Enregistrer ou imprimer le PDF</button><button data-a="jpg">Enregistrer en image</button>':'');
+ $('al-act').innerHTML=(CADRE?'':`<button data-a="toutes">${titrePhotos()}</button>`)+`<button class="${page?'':'main'}" data-a="faire">${page?'Refaire la page':'Créer la page A4'}</button>`+(page&&!CADRE?'<button class="main" data-a="mail">Envoyer par mail</button><button data-a="copie">Copier le texte du mail</button><button data-a="pdf">Enregistrer ou imprimer le PDF</button><button data-a="jpg">Enregistrer en image</button>':'');
 }
-$('album').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='faire')souvenir();else if(a==='toutes')toutes();else if(a)donner(page[a])});
+$('album').addEventListener('click',async e=>{const b=e.target.closest('button'),a=b?.dataset.a;
+ if(b?.dataset.cr){const i=+b.dataset.cr,c=await recadrer({url:ph[i].url,cadre:st.cr?.[i],nom:S[i].n});if(c===undefined)return;st.cr??={};if(c)st.cr[i]=c;else delete st.cr[i];save();if(page){URL.revokeObjectURL(page.url);page=null}dire('Photo recadrée. Crée la page A4 pour voir le résultat.');return album()}
+ if(a==='mail')return mail();
+ if(a==='copie')return navigator.clipboard.writeText(lettre().texte).then(()=>dire('Texte copié : colle-le dans le mail.'),()=>dire('La copie ne marche pas ici.'));
+ if(a==='faire')souvenir();else if(a==='toutes')toutes();else if(a)donner(page[a])});
 $('panel').addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0]){pmsg='';ajouter(st.c,e.target.files[0])}});
 (async()=>{try{if(ordre==='recommencer')await bd('readwrite',s=>s.delete(IDBKeyRange.bound(CK+'/0',CK+'/9')));for(let i=0;i<8;i++){const r=await bd('readonly',s=>s.get(CK+'/'+i));if(r)poser(i,r.buf,r.t)}
  if(slug==='demo')for(const i of act())if(!ph[i]){const c=toile(600,800),x=c.getContext('2d');x.fillStyle=`hsl(${i*45} 45% 55%)`;x.fillRect(0,0,600,800);x.fillStyle='#fff';x.font='800 54px sans-serif';x.textAlign='center';x.fillText(S[i].n,300,400);poser(i,await(await jpeg(c,.8)).arrayBuffer(),Date.now())}

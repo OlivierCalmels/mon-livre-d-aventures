@@ -62,6 +62,7 @@
       `Avancement : ${etapes.filter(i => dans(s.ok, i)).length} énigmes réussies sur ${etapes.length}`,
       T.x?.d && `Départ vers la première étape : ${hm(T.x.d)}`,
       '', ...L.filter(Boolean),
+      s.inf && (s.inf.de || s.inf.re || s.inf.km) && `Corrigé à la main : ${[s.inf.de && 'départ ' + s.inf.de, s.inf.re && 'retour ' + s.inf.re, s.inf.km && s.inf.km + ' km faits'].filter(Boolean).join(', ')}`,
       '', `Mes notes : ${s.n || 'aucune'}`,
       manque && `À savoir : ${manque} étape${manque > 1 ? 's' : ''} sans heure complète. Pose-moi la question si tu en as besoin.`,
       'L’arrivée est notée quand on touche « Je suis arrivée ! », et le départ quand on ouvre l’itinéraire ou la boussole. Les pauses en route sont comptées dans les trajets.'

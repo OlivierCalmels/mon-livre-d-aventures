@@ -62,3 +62,9 @@ La page de jeu note les heures (`st.t` : arrivée, énigme, photo, mission, dép
 
 - Paramètres > « Copier les informations de l'aventure en cours » (`retour.js`) copie un message pour Claude : heures, durées, indices, mauvaises réponses, étapes passées, notes. Ni photo, ni position.
 - Si une étape, un ordre ou une distance change, mettre aussi à jour `AVENTURES` dans `retour.js`.
+
+## Page souvenir et mail
+
+- Les photos y gardent leur format d'iPhone (3:4 ou 4:3), sans être coupées. On peut les recadrer (`recadrer.js`, cadre gardé dans `st.cr`) : la photo d'origine n'est jamais modifiée.
+- Les infos de la balade (`st.inf` : participants, départ, retour, kilomètres) se corrigent dans l'album. Elles restent sur le téléphone : ne jamais les écrire dans le dépôt.
+- « Envoyer par mail » ouvre le partage du téléphone avec le texte, la page et les photos. C'est l'utilisateur qui choisit le destinataire et envoie.
