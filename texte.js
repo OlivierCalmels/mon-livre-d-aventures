@@ -7,8 +7,10 @@
   const poser = () => document.documentElement.style.setProperty('--zt', lire());
   poser();
   addEventListener('pageshow', poser);
-  document.head.insertAdjacentHTML('beforeend', `<style>@media screen{
+  document.head.insertAdjacentHTML('beforeend', `<style>*{touch-action:manipulation}@media screen{
     .panel>*,#album .in>*,.vue .in>*:not(.bar),#v-accueil .in>*:not(h1),main>*:not(.bar):not(.in):not(.panel>*),.fete p,.fete button{zoom:var(--zt,1)}}</style>`);
+  // Pas de zoom au double appui (voir aussi touch-action ci-dessus). Le zoom à deux doigts reste possible.
+  addEventListener('dblclick', e => e.preventDefault(), { passive: false });
   addEventListener('DOMContentLoaded', () => {
     const vue = [...document.body.children].map(e => e.shadowRoot).find(s => s?.getElementById('ouvrir')), boite = vue?.querySelector('dialog');
     if (!boite) return;

@@ -88,10 +88,10 @@ const {boussole,arreter,montrer,tresor}=Capteurs;
 const S=[
 {n:'Les barques',p:'l’embarcadère du lac',ll:'48.83299,2.41003',a:'DAUMESNIL',t:'LSDAEUINMO',
  q:'Mène l’enquête !\nCherche le nom de ce général.\nIl est écrit sur un panneau, une plaque de rue ou un plan, près du lac.\nComment s’appelle-t-il ?',h:'Son nom commence par DAU et finit par NIL.',
- m:'Compte les oiseaux sur l’eau pendant que l’adulte compte jusqu’à 20.',r:'Longe le lac jusqu’au grand rocher gris qui dépasse des arbres.'},
-{n:'Grand Rocher',p:'l’entrée du zoo',ll:'48.83342,2.41448',a:'BETON',t:'NOIBTER',
+ m:'Compte les oiseaux sur l’eau pendant que l’adulte compte jusqu’à 20.',r:'Longe le lac, avec l’eau à ta droite. Un petit chemin mène à une route rouge avec un passage piéton. Arrête-toi juste avant, sans traverser : le grand rocher gris est en face !'},
+{n:'Grand Rocher',p:'entre le lac et le bois',ll:'48.831307,2.416631',a:'BETON',t:'NOIBTER',
  q:'Regarde bien le rocher : ce n’est pas de la vraie pierre.\nOn verse cette matière toute molle et grise.\nElle sèche, et elle devient dure pour toujours.\nOn en fait des ponts et des immeubles.\nEn quoi est le rocher ?',h:'Les maçons la préparent dans un camion qui tourne.',
- m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Traverse l’avenue vélo à la main, puis rejoins le petit lac par le bois.'},
+ m:'Trouve une forme cachée dans le rocher : un visage, un animal, un géant qui dort…',r:'Fais le tour du zoo par le bois. Traverse l’avenue vélo à la main, puis rejoins le petit lac.'},
 {n:'Saint-Mandé',p:'le lac de Saint-Mandé',ll:'48.84186,2.42321',a:'CANARD',t:'NRCOADAIR',
  q:'Je marche, je nage et je vole.\nQuand il pleut, je suis content.\nMon cri est aussi un angle de la table.\nQui suis-je ?',h:'Mon cri, c’est « coin ».',
  m:'Trouve le plus gros tronc d’arbre au bord du lac. À deux, arrivez-vous à en faire le tour avec vos bras ?',r:'Rejoins l’avenue Daumesnil et suis-la jusqu’à la grande esplanade du château.'},
@@ -111,7 +111,7 @@ const S=[
  q:'Pose ton vélo et tourne autour du temple.\nCompte ses colonnes.\nAstuce : pose une feuille devant la première !\nCombien y en a-t-il ? Écris le nombre en lettres.',h:'Autant que tes doigts.',
  m:'Théâtre d’ombres dans la grotte ! L’adulte éclaire le mur avec la lampe de son téléphone. Croise tes pouces et bats des mains comme des ailes : Filou la pie s’envole ! Invente ensuite un autre animal et fais-le deviner. Reste sur le chemin, loin de l’eau.',r:'Quitte l’île par le pont, vélo à la main, puis longe le lac jusqu’aux barques.'}];
 // Positions sur la carte : point (x, y) et nom (lx, ly).
-[[50,275,10,240],[160,262,190,272],[250,70,118,46],[360,92,392,60],[545,190,474,248],[440,246,398,290],[178,460,206,500],[190,370,72,396]].forEach(([x,y,lx,ly],i)=>Object.assign(S[i],{x,y,lx,ly}));
+[[50,275,10,240],[252,305,72,210],[250,70,118,46],[360,92,392,60],[545,190,474,248],[440,246,398,290],[178,460,206,500],[190,370,72,396]].forEach(([x,y,lx,ly],i)=>Object.assign(S[i],{x,y,lx,ly}));
 // Promenades : titre, étapes, adresse (#grand-tour…). L'accueil utilise les mêmes adresses et la même clé.
 const M=[['Le grand tour, 10 km',[0,1,2,3,4,5,6,7],'grand-tour'],['La route du château, 8 km',[0,1,2,3,5,6,7],'route-du-chateau'],['Le tour du lac, 3 km',[0,1,6,7],'tour-du-lac'],
  ['La boucle côté Saint-Maur, 10 km',[5,6,7,0,1,2,3,4],'boucle-saint-maur',{5:{r:'C’est la plus longue étape : direction le grand lac, avec une pause en route !'}}],
@@ -186,12 +186,13 @@ const nav=s=>IOS?`href="comgooglemaps://?saddr=&daddr=${s.ll}&directionsmode=bic
 const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v14h-6z" fill="#6b4a2b"/><path d="M0-34 17 2h-34z" fill="var(--tree)"/></g>`;
 // Nord en haut. Positions tirées des coordonnées « ll », avec le lac Daumesnil agrandi pour rester lisible.
 // L'ordre ouest-est et nord-sud des étapes est exact : le garder si on déplace un point.
-const route=P=>'M'+P.map((s,k,l)=>(s===S[6]&&l[k-1]===S[1]?'262 340L':'')+s.x+' '+s.y).join('L'); // tracé ouvert, sans retour au départ ; du zoo à la pagode : par l'est du lac
+const VIA={'0>1':'165 258L','1>2':'296 206L','1>6':'262 404L'}; // détours : rive nord du lac, est du zoo, est du lac. Les mêmes dans l'accueil.
+const route=P=>'M'+P.map((s,k,l)=>(VIA[S.indexOf(l[k-1])+'>'+S.indexOf(s)]||'')+s.x+' '+s.y).join('L'); // tracé ouvert, sans retour au départ
 function scene(){
  const g=(x,y,h)=>`<g transform="translate(${x} ${y})">${h}</g>`;
  return `<path d="M62 306Q104 276 152 292 214 286 232 340 246 402 200 424 130 442 82 408 34 362 62 306Z" fill="var(--water)"/><path d="M134 374q46-34 90 2 6 26-42 30-52 0-48-32z" fill="var(--tree)"/>
  <ellipse cx="214" cy="84" rx="40" ry="22" fill="var(--water)"/><path d="M573 143q38 30 14 72-22 24-42-4-10-52 28-68z" fill="var(--water)"/>
- ${[[84,112],[122,184,.9],[56,196,.8],[312,160],[340,216,.9],[300,300],[362,372,1.1],[400,350,.8],[470,330,.9],[530,310,1.1],[566,370],[390,440,1.2],[446,400,.9],[508,430,1.2],[564,476],[330,486],[430,496,.8],[498,500,.9],[28,470],[84,484,.9],[128,500,.7],[30,410,.8],[528,70],[578,96,.8]].map(a=>tree(...a)).join('')}
+ ${[[84,112],[132,146,.9],[56,196,.8],[312,160],[340,216,.9],[338,266,.9],[362,372,1.1],[400,350,.8],[470,330,.9],[530,310,1.1],[566,370],[390,440,1.2],[446,400,.9],[508,430,1.2],[564,476],[330,486],[430,496,.8],[498,500,.9],[28,470],[84,484,.9],[128,500,.7],[30,410,.8],[528,70],[578,96,.8]].map(a=>tree(...a)).join('')}
  ${g(32,30,'<path d="M172 214 186 168 200 182 212 150 232 180 246 214z" fill="#b9b4a8"/><path d="M212 150 232 180 246 214H214z" fill="#8e897d"/>')}
  ${g(30,-20,'<g fill="#f3e6c4"><path d="M282 34h8v7h8v-7h9v7h8v-7h8v56h-41z"/><path d="M262 66h20v24h-20zM323 66h24v24h-24z"/></g><path d="M297 72h11v18h-11z" fill="#12301f"/>')}
  ${g(55,-66,'<path d="M379 290 383 230 387 226 391 230 395 290z" fill="#f3e6c4"/>')}
