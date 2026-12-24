@@ -8,7 +8,7 @@ const FICHIERS = [
   'fonts/grandstander-latin-700-normal.woff2', 'fonts/grandstander-latin-800-normal.woff2',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
   'fonts/nunito-latin-800-normal.woff2',
-  'icons/carte-tresor-180.png', 'icons/carte-tresor-192.png', 'icons/carte-tresor-512.png'
+  'icons/livre-ouvert-180.png', 'icons/livre-ouvert-192.png', 'icons/livre-ouvert-512.png'
 ].map(f => new URL(f, self.registration.scope).href);
 
 const CACHE = NOM, MODE = NOM + '-mode';
